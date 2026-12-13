@@ -43,6 +43,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        try {
         configureWindowForDevice();
 
         root = new FrameLayout(this);
@@ -169,6 +170,32 @@ public class MainActivity extends Activity {
         } else {
             Log.w(TAG, "local server unavailable, falling back to bundled file");
             web.loadUrl(INDEX_URL);
+        }
+        } catch (Throwable fatal) {
+            Log.e(TAG, "fatal startup failure", fatal);
+            showStartupFailure(fatal);
+        }
+    }
+
+    private void showStartupFailure(Throwable error) {
+        try {
+            FrameLayout failureRoot = new FrameLayout(this);
+            failureRoot.setBackgroundColor(Color.rgb(8, 12, 20));
+            TextView message = new TextView(this);
+            message.setTextColor(Color.WHITE);
+            message.setTextSize(16);
+            message.setPadding(40, 48, 40, 48);
+            String detail = error == null ? "Unknown startup error" :
+                    error.getClass().getSimpleName() + ": " +
+                    (error.getMessage() == null ? "No details" : error.getMessage());
+            message.setText("VYORA TV could not finish starting.\\n\\n" + detail +
+                    "\\n\\nPlease share this error with support.");
+            failureRoot.addView(message, new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            setContentView(failureRoot);
+        } catch (Throwable fallbackError) {
+            Log.e(TAG, "could not show startup diagnostic", fallbackError);
+            finish();
         }
     }
 
