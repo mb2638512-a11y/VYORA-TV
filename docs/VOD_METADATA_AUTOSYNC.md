@@ -16,7 +16,7 @@ VYORA keeps discovery metadata separate from playback providers. A title appeari
 - Public REST endpoint: https://api.tvmaze.com
 - Documentation and licensing: https://www.tvmaze.com/api
 - Categories: `cartoon-series`
-- Uses the paginated show index (up to 250 shows/page) and keeps shows tagged with the Animation genre.
+- Uses the paginated show index (up to 250 shows/page) and keeps shows whose TVmaze type is Animation or whose genres include Animation.
 - Scans 40 pages per run and stores its next page in `server/data/vod/tvmaze-state.json`; after the full index is scanned, daily runs process the TVmaze show-updates feed in resumable batches.
 - Japanese-language/Japan-origin animation is left to AniList to reduce duplicate anime entries.
 - TVmaze public API data is CC BY-SA: VYORA must retain attribution and comply with the ShareAlike terms. Each title links back to its TVmaze page.
