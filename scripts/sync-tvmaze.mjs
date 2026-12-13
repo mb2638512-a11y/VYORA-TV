@@ -120,12 +120,12 @@ function normalizeInternational(show) {
   const countryCode = String(show.network?.country?.code || show.webChannel?.country?.code || '').toUpperCase()
   const countryName = show.network?.country?.name || show.webChannel?.country?.name || null
   let contentType = 'international-series'
-  if (countryCode === 'KR' || languageLower === 'korean') contentType = 'k-drama'
+  if (genres.some(g => String(g).toLowerCase() === 'documentary')) contentType = 'documentary-series'
+  else if (countryCode === 'KR' || languageLower === 'korean') contentType = 'k-drama'
   else if (countryCode === 'TR' || languageLower === 'turkish') contentType = 'turkish-drama'
   else if (countryCode === 'PK' || languageLower === 'urdu') contentType = 'pakistani-drama'
   else if (countryCode === 'IN' || ['hindi','tamil','telugu','bengali','marathi','malayalam','kannada','punjabi'].includes(languageLower)) contentType = 'south-asian-series'
   else if (['CN','TW','HK'].includes(countryCode) || ['mandarin','chinese','cantonese'].includes(languageLower)) contentType = 'chinese-drama'
-  else if (genres.some(g => String(g).toLowerCase() === 'documentary')) contentType = 'documentary-series'
   return {
     id: `tvmaze-${show.id}`,
     source: 'tvmaze',
