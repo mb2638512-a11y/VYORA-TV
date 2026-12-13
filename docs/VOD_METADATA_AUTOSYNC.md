@@ -10,12 +10,14 @@ VYORA keeps discovery metadata separate from playback providers. A title appeari
 - Categories: `anime-movie`, `anime-series`
 - Includes titles, descriptions, genres, format/status, release dates, cover/banner artwork, studios, popularity and known upcoming episode data.
 - The sync queries public, non-adult anime metadata only.
+- It merges records by AniList ID rather than replacing the catalogue, refreshing release-date, updated-time and popularity feeds so the catalogue can grow over successive runs.
 
 ### Animated TV series — TVmaze
 - Public REST endpoint: https://api.tvmaze.com
 - Documentation and licensing: https://www.tvmaze.com/api
 - Categories: `cartoon-series`
 - Uses the paginated show index (up to 250 shows/page) and keeps shows tagged with the Animation genre.
+- Scans 40 pages per run and stores its next page in `server/data/vod/tvmaze-state.json`; after the full index is scanned, daily runs process the TVmaze show-updates feed in resumable batches.
 - Japanese-language/Japan-origin animation is left to AniList to reduce duplicate anime entries.
 - TVmaze public API data is CC BY-SA: VYORA must retain attribution and comply with the ShareAlike terms. Each title links back to its TVmaze page.
 
@@ -30,6 +32,7 @@ Each sync writes the same catalogue to:
 - `web/public/data/vod/cartoons.json`
 - `web/dist/data/vod/cartoons.json`
 - `android/app/assets/data/vod/cartoons.json`
+- `server/data/vod/tvmaze-state.json` (resumable scan/update cursor)
 
 ## API routes
 
