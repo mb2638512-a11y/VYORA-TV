@@ -4,6 +4,7 @@ import path from 'node:path'
 const ROOT = process.cwd()
 const BASE = 'https://api.tvmaze.com'
 const MAX_PAGES = Math.min(100, Math.max(1, Number.parseInt(process.env.TVMAZE_MAX_PAGES || '40', 10)))
+const MAX_UPDATES = Math.min(200, Math.max(1, Number.parseInt(process.env.TVMAZE_MAX_UPDATES || '120', 10)))
 const START_OVERRIDE = process.env.TVMAZE_START_PAGE
 const DELAY_MS = Math.max(600, Number.parseInt(process.env.TVMAZE_DELAY_MS || '650', 10))
 const CATALOGUE = 'server/data/vod/cartoons.json'
@@ -15,28 +16,29 @@ const MIRRORS = [
   'android/app/assets/data/vod/cartoons.json',
 ]
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
+const headers = {
+  accept: 'application/json',
+  'user-agent': 'VYORA-TV metadata sync (https://github.com/mb2638512-a11y/VYORA-TV)',
+}
 
 async function readJSON(file, fallback) {
   try { return JSON.parse(await fs.readFile(path.join(ROOT, file), 'utf8')) }
   catch { return fallback }
 }
 
-async function fetchPage(page) {
-  const url = \`\${BASE}/shows?page=\${page}\`
-  for (let attempt = 0; attempt < 4; attempt++) {
-    const response = await fetch(url, {
-      headers: { accept: 'application/json', 'user-agent': 'VYORA-TV metadata sync (https://github.com/mb2638512-a11y/VYORA-TV)' },
-      signal: AbortSignal.timeout(30000),
-    })
+async function requestJSON(url) {
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const response = await fetch(url, { headers, signal: AbortSignal.timeout(30000) })
     if (response.status === 404) return null
     if (response.status === 429 || response.status >= 500) {
-      await sleep(Math.max(3000, Number(response.headers.get('retry-after') || 3) * 1000) * (attempt + 1))
+      const retry = Number(response.headers.get('retry-after') || 3)
+      await sleep(Math.max(3000, retry * 1000) * (attempt + 1))
       continue
     }
-    if (!response.ok) throw new Error(\`TVMaze HTTP \${response.status} at page \${page}\`)
+    if (!response.ok) throw new Error(\`TVMaze HTTP \${response.status}: \${url}\`)
     return response.json()
   }
-  throw new Error(\`TVMaze retries exhausted at page \${page}\`)
+  throw new Error(\`TVMaze retries exhausted: \${url}\`)
 }
 
 function normalize(show) {
@@ -74,18 +76,20 @@ function normalize(show) {
 
 async function main() {
   const existing = await readJSON(CATALOGUE, { items: [] })
-  const state = await readJSON(STATE, { nextPage: 0, maxShowId: 0, scanComplete: false })
+  const state = await readJSON(STATE, { nextPage: 0, maxShowId: 0, scanComplete: false, pendingUpdateIds: [] })
   const byId = new Map((existing.items || []).map(item => [item.id, item]))
   const startPage = START_OVERRIDE === undefined ? (state.nextPage || 0) : Math.max(0, Number.parseInt(START_OVERRIDE, 10) || 0)
   let pagesFetched = 0
   let nextPage = startPage
   let scanComplete = !!state.scanComplete
   let maxShowId = Number(state.maxShowId || 0)
+  let pendingUpdateIds = Array.isArray(state.pendingUpdateIds) ? state.pendingUpdateIds.map(Number).filter(Number.isFinite) : []
+  let updatesFetched = 0
 
   if (!scanComplete) {
     for (let page = startPage; page < startPage + MAX_PAGES; page++) {
       if (pagesFetched) await sleep(DELAY_MS)
-      const shows = await fetchPage(page)
+      const shows = await requestJSON(\`\${BASE}/shows?page=\${page}\`)
       if (!shows || !shows.length) {
         scanComplete = true
         break
@@ -97,6 +101,24 @@ async function main() {
         const item = normalize(show)
         if (item) byId.set(item.id, item)
       }
+    }
+  } else {
+    const updates = await requestJSON(\`\${BASE}/updates/shows?since=day\`) || {}
+    const freshIds = Object.keys(updates).map(Number).filter(Number.isFinite)
+    pendingUpdateIds = [...new Set([...freshIds, ...pendingUpdateIds])]
+    const batch = pendingUpdateIds.slice(0, MAX_UPDATES)
+    pendingUpdateIds = pendingUpdateIds.slice(batch.length)
+    for (const id of batch) {
+      if (updatesFetched) await sleep(DELAY_MS)
+      const show = await requestJSON(\`\${BASE}/shows/\${id}\`)
+      if (!show) {
+        byId.delete(\`tvmaze-\${id}\`)
+        continue
+      }
+      const item = normalize(show)
+      if (item) byId.set(item.id, item)
+      else byId.delete(\`tvmaze-\${id}\`)
+      updatesFetched++
     }
   }
 
@@ -110,6 +132,8 @@ async function main() {
     license: 'CC BY-SA; attribution required. Link each title to TVmaze.',
     generatedAt: new Date().toISOString(),
     pagesFetchedThisRun: pagesFetched,
+    updatesFetchedThisRun: updatesFetched,
+    pendingUpdates: pendingUpdateIds.length,
     nextPage,
     scanComplete,
     total: items.length,
@@ -117,18 +141,26 @@ async function main() {
     items,
   }
   const json = JSON.stringify(payload, null, 2) + '\n'
-  for (const relative of MIRRORS) {
-    const target = path.join(ROOT, relative)
-    await fs.mkdir(path.dirname(target), { recursive: true })
-    const temp = target + '.tmp'
-    await fs.writeFile(temp, json, 'utf8')
-    await fs.rename(temp, target)
+  if (items.length > 0 || !existing.items?.length) {
+    for (const relative of MIRRORS) {
+      const target = path.join(ROOT, relative)
+      await fs.mkdir(path.dirname(target), { recursive: true })
+      const temp = target + '.tmp'
+      await fs.writeFile(temp, json, 'utf8')
+      await fs.rename(temp, target)
+    }
+  } else {
+    console.log('No matching animation records in this batch; existing catalogue preserved.')
   }
-  const nextState = { nextPage, maxShowId, scanComplete, updatedAt: new Date().toISOString() }
+
+  const nextState = {
+    nextPage, maxShowId, scanComplete, pendingUpdateIds,
+    updatedAt: new Date().toISOString(),
+  }
   const statePath = path.join(ROOT, STATE)
   await fs.mkdir(path.dirname(statePath), { recursive: true })
   await fs.writeFile(statePath, JSON.stringify(nextState, null, 2) + '\n', 'utf8')
-  console.log(\`TVMaze sync batch complete: \${items.length} animated series stored; \${pagesFetched} pages scanned this run; next page \${nextPage}; full index scan \${scanComplete ? 'complete' : 'in progress'}.\`)
+  console.log(\`TVMaze sync complete: \${items.length} animated series stored; \${pagesFetched} index pages and \${updatesFetched} show updates processed; next page \${nextPage}; full index scan \${scanComplete ? 'complete' : 'in progress'}.\`)
 }
 main().catch(error => {
   console.error('[tvmaze-sync] Failed:', error.message)
