@@ -315,62 +315,24 @@ export default function App() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const [spotlightIndex, setSpotlightIndex] = useState(0)
 
-  // Eagerly preload movies, series, and songs so entertainment rails have content immediately
+  // Load every entertainment catalogue once. Independent failures must not block
+  // the other rails; each loader already falls back to the mirrored static JSON.
   useEffect(() => {
     let alive = true
-    if (!movies.length) {
-      loadMovies()
-        .then((list) => {
-          if (alive && list) setMovies(list)
-        })
-        .catch(() => {})
-    }
-    if (!series.length) {
-      loadSeries()
-        .then((list) => {
-          if (alive && list) setSeries(list)
-        })
-        .catch(() => {})
-    }
-    if (!songs.length) {
-      loadSongs()
-        .then((list) => {
-          if (alive && list) setSongs(list)
-        })
-        .catch(() => {})
-    }
-    if (!anime.length) {
-      loadAnime()
-        .then((list) => {
-          if (alive && list) setAnime(list)
-        })
-        .catch(() => {})
-    }
-    if (!cartoons.length) {
-      loadCartoons()
-        .then((list) => {
-          if (alive && list) setCartoons(list)
-        })
-        .catch(() => {})
-    }
-    if (!cartoonMovies.length) {
-      loadCartoonMovies()
-        .then((list) => {
-          if (alive && list) setCartoonMovies(list)
-        })
-        .catch(() => {})
-    }
-    if (!internationalTV.length) {
-      loadInternationalTV()
-        .then((list) => {
-          if (alive && list) setInternationalTV(list)
-        })
-        .catch(() => {})
-    }
+    const tasks = [
+      loadMovies().then((list) => { if (alive) setMovies(list || []) }),
+      loadSeries().then((list) => { if (alive) setSeries(list || []) }),
+      loadSongs().then((list) => { if (alive) setSongs(list || []) }),
+      loadAnime().then((list) => { if (alive) setAnime(list || []) }),
+      loadCartoons().then((list) => { if (alive) setCartoons(list || []) }),
+      loadCartoonMovies().then((list) => { if (alive) setCartoonMovies(list || []) }),
+      loadInternationalTV().then((list) => { if (alive) setInternationalTV(list || []) }),
+    ]
+    void Promise.allSettled(tasks)
     return () => {
       alive = false
     }
-  }, [movies.length, series.length, songs.length])
+  }, [])
 
   useEffect(() => {
     fetchDownloads().then((items) => {
