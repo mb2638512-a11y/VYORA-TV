@@ -286,7 +286,7 @@ async function main() {
     items: internationalItems,
   }
   if (internationalItems.length > 0 || !internationalExisting.items?.length) {
-    const internationalJSON = JSON.stringify(internationalPayload, null, 2) + '\\n'
+    const internationalJSON = JSON.stringify(internationalPayload, null, 2) + '\n'
     for (const relative of INTERNATIONAL_MIRRORS) {
       const target = path.join(ROOT, relative)
       await fs.mkdir(path.dirname(target), { recursive: true })
