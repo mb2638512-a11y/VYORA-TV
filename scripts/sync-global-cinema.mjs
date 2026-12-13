@@ -105,9 +105,9 @@ function industryCategories(countries, languages, kind) {
 
 function normalize(row, kind) {
   const uri = value(row, 'item')
-  const qid = uri?.match(/\\/(Q\\d+)$/)?.[1]
+  const qid = uri?.match(/\/(Q\d+)$/)?.[1]
   const title = value(row, 'itemLabel')
-  if (!qid || !title || /^Q\\d+$/.test(title)) return null
+  if (!qid || !title || /^Q\d+$/.test(title)) return null
   const releaseDate = value(row, 'releaseDate')
   const countries = split(row, 'countries')
   const languages = split(row, 'languages')
