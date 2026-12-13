@@ -82,6 +82,14 @@ export function SettingsOverlay({
   const [pinError, setPinError] = useState(false)
   const [showPinModal, setShowPinModal] = useState(false)
 
+  const showToast = (msg: string) => {
+    setToastMsg(msg)
+    setTimeout(() => setToastMsg(''), 3200)
+  }
+
+  const setA11y = (patch: Partial<Accessibility>) =>
+    setSettings({ ...settings, a11y: { ...settings.a11y, ...patch } })
+
   const handleClearCache = async () => {
     try {
       // Purge any local temporary items and trigger garbage collection
