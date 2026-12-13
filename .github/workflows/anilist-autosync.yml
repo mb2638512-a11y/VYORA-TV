@@ -15,17 +15,6 @@ on:
       - scripts/sync-anilist.mjs
       - scripts/sync-tvmaze.mjs
       - .github/workflows/anilist-autosync.yml
-  push:
-    branches:
-      - feature/anilist-autosync
-    paths:
-      - scripts/sync-anilist.mjs
-      - scripts/sync-tvmaze.mjs
-      - .github/workflows/anilist-autosync.yml
-      - web/src/App.tsx
-      - web/src/lib/api.ts
-      - server-go/main.go
-      - server/src/index.js
 
 permissions:
   contents: write
