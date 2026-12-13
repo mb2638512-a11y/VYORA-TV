@@ -34,6 +34,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Validate metadata sync scripts
+        run: node --check scripts/sync-anilist.mjs && node --check scripts/sync-tvmaze.mjs
       - name: Fetch public AniList metadata and update mirrors
         env:
           ANILIST_MAX_PAGES: ${{ github.event.inputs.max_pages || '10' }}
