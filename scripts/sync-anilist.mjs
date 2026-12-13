@@ -4,7 +4,7 @@ import path from 'node:path'
 const ROOT = process.cwd()
 const ENDPOINT = 'https://graphql.anilist.co'
 const PER_PAGE = 25
-const MAX_PAGES = Math.min(20, Math.max(1, Number.parseInt(process.env.ANILIST_MAX_PAGES || '20', 10)))
+const MAX_PAGES = Math.min(20, Math.max(1, Number.parseInt(process.env.ANILIST_MAX_PAGES || '10', 10)))
 const DELAY_MS = Math.max(2100, Number.parseInt(process.env.ANILIST_DELAY_MS || '2200', 10))
 const MIRRORS = [
   'server/data/vod/anime.json',
@@ -17,7 +17,7 @@ query ($page: Int, $perPage: Int, $sort: [MediaSort]) {
   Page(page: $page, perPage: $perPage) {
     pageInfo { hasNextPage }
     media(type: ANIME, sort: $sort, isAdult: false) {
-      id idMal
+      id idMal updatedAt
       title { romaji english native }
       description(asHtml: false)
       format status episodes seasonYear
@@ -89,14 +89,15 @@ function normalize(media) {
     } : null,
     metadataUrl: media.siteUrl || `https://anilist.co/anime/${media.id}`,
     playback: { available: false, message: 'Metadata only; add a licensed playback source.' },
-    updatedAt: new Date().toISOString(),
+    updatedAt: media.updatedAt ? new Date(media.updatedAt * 1000).toISOString() : null,
   }
 }
 
 async function main() {
-  const byId = new Map()
+  const previous = await fs.readFile(path.join(ROOT, MIRRORS[0]), 'utf8').then(JSON.parse).catch(() => ({ items: [] }))
+  const byId = new Map((previous.items || []).map(item => [item.id, item]))
   let pagesFetched = 0
-  for (const sort of ['START_DATE_DESC', 'UPDATED_AT_DESC']) {
+  for (const sort of ['START_DATE_DESC', 'UPDATED_AT_DESC', 'POPULARITY_DESC']) {
     for (let page = 1; page <= MAX_PAGES; page++) {
       if (pagesFetched) await sleep(DELAY_MS)
       const result = await fetchPage(page, sort)
