@@ -54,7 +54,9 @@ async function requestJSON(url) {
 
 function normalize(show) {
   const genres = Array.isArray(show.genres) ? show.genres : []
-  if (!genres.some(g => String(g).toLowerCase() === 'animation')) return null
+  const animationType = String(show.type || '').toLowerCase() === 'animation'
+  const animationGenre = genres.some(g => String(g).toLowerCase() === 'animation')
+  if (!animationType && !animationGenre) return null
   if (String(show.language || '').toLowerCase() === 'japanese' ||
       String(show.network?.country?.code || show.webChannel?.country?.code || '').toUpperCase() === 'JP') return null
   if (!show.name) return null
