@@ -468,7 +468,7 @@ export function PlayerOverlay({
       ? buildProxyUrl(stream.url, stream.referer, stream.ua, channel.id)
       : stream.url
 
-    const isMpegTs = /\.ts(?:$|[?#])/i.test(stream.url)
+    const isMpegTs = /\.(?:ts|m2ts|mts)(?:$|[?#])/i.test(stream.url)
     const isHls = Boolean(
       stream.hls ||
       /\.m3u8(?:$|[?#])/i.test(stream.url) ||
@@ -642,7 +642,7 @@ export function PlayerOverlay({
     // mpegts.js demuxes the transport stream into MediaSource for browsers.
     if (isMpegTs && !isNative && activeEngineId !== 'html5' && mpegts.isSupported()) {
       const player = mpegts.createPlayer(
-        { type: 'mpegts', isLive: true, url: src, cors: true, withCredentials: false } as any,
+        { type: /\.m2ts(?:$|[?#])/i.test(stream.url) ? 'm2ts' : 'mpegts', isLive: true, url: src, cors: true, withCredentials: false } as any,
         {
           enableWorker: true,
           enableStashBuffer: false,
