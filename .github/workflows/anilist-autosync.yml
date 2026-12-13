@@ -25,13 +25,13 @@ permissions:
   contents: write
 
 concurrency:
-  group: vyora-vod-metadata-sync
-  cancel-in-progress: false
+  group: vyora-vod-metadata-sync-v2
+  cancel-in-progress: true
 
 jobs:
   sync:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -41,7 +41,11 @@ jobs:
           node-version: 20
       - name: Validate metadata sync scripts
         run: node --check scripts/sync-anilist.mjs && node --check scripts/sync-tvmaze.mjs && node --check scripts/sync-wikidata-cartoons.mjs && node --check scripts/validate-metadata-catalogues.mjs
+      - name: Validate existing catalogues on pull requests (no external API crawl)
+        if: github.event_name == 'pull_request'
+        run: node scripts/validate-metadata-catalogues.mjs
       - name: Refresh catalogues from the latest branch and commit safely
+        if: github.event_name != 'pull_request'
         env:
           TARGET_BRANCH: ${{ github.event.pull_request.head.ref || github.ref_name }}
           ANILIST_MAX_PAGES: ${{ github.event.inputs.max_pages || '20' }}
