@@ -6,6 +6,7 @@ import {
   type AnimeItem,
   type CartoonItem,
   type CartoonMovieItem,
+  type InternationalTVItem,
   deleteDownload,
   fetchDownloads,
   fetchNetwork,
@@ -23,6 +24,7 @@ import {
   loadAnime,
   loadCartoons,
   loadCartoonMovies,
+  loadInternationalTV,
   loadSongs,
   loadTop,
   loadVodIndex,
@@ -240,9 +242,11 @@ export default function App() {
   const [anime, setAnime] = useState<AnimeItem[]>([])
   const [cartoons, setCartoons] = useState<CartoonItem[]>([])
   const [cartoonMovies, setCartoonMovies] = useState<CartoonMovieItem[]>([])
+  const [internationalTV, setInternationalTV] = useState<InternationalTVItem[]>([])
   const [animeShownCount, setAnimeShownCount] = useState(24)
   const [cartoonShownCount, setCartoonShownCount] = useState(24)
   const [cartoonMovieShownCount, setCartoonMovieShownCount] = useState(24)
+  const [internationalTVShownCount, setInternationalTVShownCount] = useState(24)
   const [songs, setSongs] = useState<Channel[]>([])
   const [movieGenre, setMovieGenre] = useState('all')
   const [seriesGenre, setSeriesGenre] = useState('all')
@@ -353,6 +357,13 @@ export default function App() {
       loadCartoonMovies()
         .then((list) => {
           if (alive && list) setCartoonMovies(list)
+        })
+        .catch(() => {})
+    }
+    if (!internationalTV.length) {
+      loadInternationalTV()
+        .then((list) => {
+          if (alive && list) setInternationalTV(list)
         })
         .catch(() => {})
     }
@@ -2365,6 +2376,51 @@ export default function App() {
                   </section>
                 ) : null}
                 <p style={{ color: '#94a3b8', fontSize: 12, marginTop: 8 }}>AniList metadata and artwork. Playback requires a separately connected licensed source.</p>
+              </>
+            ) : null}
+
+            {internationalTV.length > 0 && homeCategoryFilter === 'all' ? (
+              <>
+                {([
+                  ['k-drama', 'Korean Dramas'],
+                  ['turkish-drama', 'Turkish Dramas'],
+                  ['pakistani-drama', 'Pakistani Dramas'],
+                  ['south-asian-series', 'Indian & South Asian Series'],
+                  ['chinese-drama', 'Chinese Dramas'],
+                  ['documentary-series', 'Documentaries'],
+                  ['international-series', 'International TV Series'],
+                ] as const).map(([category, label]) => {
+                  const items = internationalTV.filter((item) => item.contentType === category)
+                  if (!items.length) return null
+                  return (
+                    <section className="row" key={category}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
+                        <h2 className="row-title"><Icon name="globe" size={22} /> {label}</h2>
+                        <span className="chip">{items.length} titles</span>
+                      </div>
+                      <div className="grid grid-movies">
+                        {items.slice(0, internationalTVShownCount).map((item) => (
+                          <a key={item.id} className="movie-card" href={item.metadataUrl} target="_blank" rel="noreferrer" style={{ color: 'inherit', textDecoration: 'none' }}>
+                            <div className="movie-poster-wrap">
+                              {item.poster ? <img className="movie-poster" src={item.poster} alt={item.title} loading="lazy" /> : <div className="movie-poster" />}
+                              <span className="movie-quality">{item.contentType.toUpperCase().replaceAll('-', ' ')}</span>
+                            </div>
+                            <div className="movie-card-info">
+                              <div className="movie-card-title">{item.title}</div>
+                              <div className="movie-card-meta">{item.releaseYear || 'TV Series'} · {item.country || item.language || item.network || 'TVmaze'}</div>
+                            </div>
+                          </a>
+                        ))}
+                      </div>
+                      {items.length > internationalTVShownCount ? (
+                        <button className="chip" data-focusable onClick={() => setInternationalTVShownCount((count) => Math.min(count + 24, items.length))}>
+                          Load 24 more ({items.length - internationalTVShownCount} remaining)
+                        </button>
+                      ) : null}
+                    </section>
+                  )
+                })}
+                <p style={{ color: '#94a3b8', fontSize: 12, marginTop: 8 }}>TVmaze metadata is CC BY-SA; each title links to its source. Playback requires a licensed provider.</p>
               </>
             ) : null}
 
