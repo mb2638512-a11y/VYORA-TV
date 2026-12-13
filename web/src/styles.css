@@ -4021,7 +4021,7 @@ button {
   border: 1px solid rgba(255, 255, 255, 0.12);
   color: #cbd5e1;
   border-radius: 6px;
-
+}
 
 /* Provider-first playback: no VYORA video surface or transport controls. */
 .provider-handoff {

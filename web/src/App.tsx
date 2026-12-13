@@ -764,7 +764,10 @@ export default function App() {
       } else if (e.key === 'ArrowDown') {
         setChannelStep((d) => d - 1)
         e.preventDefault()
-      } else if (e.key === 'Enter' || e.key === ' ') {
+      } else if ((e.key === 'Enter' || e.key === ' ') &&
+        !(e.target instanceof HTMLElement && e.target.closest('.pro-player-toolbar, .provider-handoff-card'))) {
+        // Remote OK with nothing focused: swallow. Focused player buttons
+        // must still activate with Enter/Space (TV remote OK).
         e.preventDefault()
       }
     }
@@ -3443,7 +3446,7 @@ export default function App() {
       ) : null}
 
       {playing ? (
-        <PlayerOverlay channel={playing} onExit={closePlayer} />
+        <PlayerOverlay channel={playing} onExit={closePlayer} onNextChannel={() => stepChannel(1)} onPrevChannel={() => stepChannel(-1)} />
       ) : null}
     </div>
   )
