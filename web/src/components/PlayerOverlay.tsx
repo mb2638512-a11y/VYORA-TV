@@ -645,11 +645,13 @@ export function PlayerOverlay({
         { type: /\.m2ts(?:$|[?#])/i.test(stream.url) ? 'm2ts' : 'mpegts', isLive: true, url: src, cors: true, withCredentials: false } as any,
         {
           enableWorker: true,
-          enableStashBuffer: false,
-          stashInitialSize: 128,
+          // Keep a modest stash: disabling it is lower latency but can stall
+          // on mobile/Wi-Fi jitter, common with public IPTV transport streams.
+          enableStashBuffer: true,
+          stashInitialSize: 256 * 1024,
           liveBufferLatencyChasing: true,
-          liveBufferLatencyMaxLatency: 1.5,
-          liveBufferLatencyMinRemain: 0.5,
+          liveBufferLatencyMaxLatency: 3,
+          liveBufferLatencyMinRemain: 1,
         } as any,
       )
       player.on(mpegts.Events.ERROR, () => handleStreamFailure())
