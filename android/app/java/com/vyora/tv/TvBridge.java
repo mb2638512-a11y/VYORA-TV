@@ -31,17 +31,12 @@ public class TvBridge {
                     intent.putExtra("http-user-agent", ua);
                     intent.putExtra("User-Agent", ua);
                 }
+                intent.addCategory(Intent.CATEGORY_BROWSABLE);
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                if (intent.resolveActivity(act.getPackageManager()) == null) {
-                    Toast.makeText(act,
-                            "No installed app can open this provider source.",
-                            Toast.LENGTH_LONG).show();
-                    return;
-                }
                 act.startActivity(intent);
             } catch (Throwable error) {
                 Log.e(TAG, "Provider handoff failed", error);
-                Toast.makeText(act, "Could not open the provider source.", Toast.LENGTH_LONG).show();
+                Toast.makeText(act, "No installed app or browser could open this provider source.", Toast.LENGTH_LONG).show();
             }
         });
     }
