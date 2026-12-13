@@ -1,0 +1,17 @@
+{
+  "source": "Wikidata Query Service",
+  "license": "Wikidata structured data is CC0; Wikimedia Commons image files retain their own licenses.",
+  "generatedAt": null,
+  "coverage": "Worldwide films and television series with a recorded release/start date from 2025 onward; awaiting first scheduled/manual metadata sync.",
+  "policy": "Metadata only. No unauthorized playback URLs are created.",
+  "totals": {
+    "movies": 0,
+    "series": 0
+  },
+  "fetchedThisRun": {
+    "movies": 0,
+    "series": 0
+  },
+  "movies": [],
+  "series": []
+}
