@@ -2403,7 +2403,7 @@ export default function App() {
                           <a key={item.id} className="movie-card" href={item.metadataUrl} target="_blank" rel="noreferrer" style={{ color: 'inherit', textDecoration: 'none' }}>
                             <div className="movie-poster-wrap">
                               {item.poster ? <img className="movie-poster" src={item.poster} alt={item.title} loading="lazy" /> : <div className="movie-poster" />}
-                              <span className="movie-quality">{item.contentType.toUpperCase().replaceAll('-', ' ')}</span>
+                              <span className="movie-quality">{item.contentType.toUpperCase().replace(/-/g, ' ')}</span>
                             </div>
                             <div className="movie-card-info">
                               <div className="movie-card-title">{item.title}</div>
