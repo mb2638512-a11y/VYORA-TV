@@ -17,6 +17,13 @@ VYORA keeps discovery metadata separate from playback providers. A title appeari
 - Uses Wikidata animated-film and animated-feature-film classes, excluding records explicitly classified as anime or Japanese-origin.
 - Structured Wikidata data is CC0. Wikimedia Commons artwork is linked separately and may carry its own file license.
 
+### International live-action TV — TVmaze
+- Uses the same global, ID-paginated TVmaze show index as the cartoon catalogue; no second index crawl is needed.
+- Separates non-animation shows into Korean dramas, Turkish dramas, Pakistani dramas, Indian/South Asian series, Chinese dramas, documentaries, and a general international-TV collection using country, language and genre metadata.
+- Curated title searches seed widely known K-dramas, Turkish dramas, Pakistani/Indian series, Chinese dramas and documentary series while the full index scan catches additional titles.
+- Daily updates refresh both the animation and international-TV collections from the same TVmaze show-updates feed.
+- TVmaze data is CC BY-SA; each title links back to TVmaze and the derivative dataset retains source attribution.
+
 ### Animated TV series — TVmaze
 - Public REST endpoint: https://api.tvmaze.com
 - Documentation and licensing: https://www.tvmaze.com/api
@@ -33,6 +40,10 @@ Each sync writes the same catalogue to:
 - `web/public/data/vod/anime.json`
 - `web/dist/data/vod/anime.json`
 - `android/app/assets/data/vod/anime.json`
+- `server/data/vod/international-tv.json`
+- `web/public/data/vod/international-tv.json`
+- `web/dist/data/vod/international-tv.json`
+- `android/app/assets/data/vod/international-tv.json`
 - `server/data/vod/cartoons.json`
 - `web/public/data/vod/cartoons.json`
 - `web/dist/data/vod/cartoons.json`
@@ -49,6 +60,7 @@ Each sync writes the same catalogue to:
 - `GET /api/vod/anime?type=anime-movie`
 - `GET /api/vod/anime?type=anime-series`
 - `GET /api/vod/anime/upcoming`
+- `GET /api/vod/international-tv` (supports `type`, `genre`, `q`, and `limit`)
 - `GET /api/vod/cartoons`
 - `GET /api/vod/cartoon-movies`
 - Both catalogues support `genre`, `q` and `limit` query parameters where applicable.
