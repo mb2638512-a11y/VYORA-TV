@@ -23,6 +23,8 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      - name: Test live-channel health state coverage
+        run: node --test server/test/*.test.js
       - name: Validate stream audit script syntax
         run: node --check scripts/audit-streams.mjs
       - name: Validate AllSiteHub audit script syntax and catalogue
