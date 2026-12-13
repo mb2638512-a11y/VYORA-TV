@@ -132,8 +132,8 @@ public class MainActivity extends Activity {
             String detail = error == null ? "Unknown startup error"
                     : error.getClass().getSimpleName() + ": "
                     + (error.getMessage() == null ? "No details" : error.getMessage());
-            message.setText("VYORA TV could not finish starting.\\n\\n" + detail
-                    + "\\n\\nPlease share this error with support.");
+            message.setText("VYORA TV could not finish starting.\n\n" + detail
+                    + "\n\nPlease share this error with support.");
             root.addView(message, new FrameLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
             setContentView(root);
