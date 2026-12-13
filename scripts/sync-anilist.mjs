@@ -4,7 +4,7 @@ import path from 'node:path'
 const ROOT = process.cwd()
 const ENDPOINT = 'https://graphql.anilist.co'
 const PER_PAGE = 25
-const MAX_PAGES = Math.min(20, Math.max(1, Number.parseInt(process.env.ANILIST_MAX_PAGES || '10', 10)))
+const MAX_PAGES = Math.min(20, Math.max(1, Number.parseInt(process.env.ANILIST_MAX_PAGES || '20', 10)))
 const DELAY_MS = Math.max(2100, Number.parseInt(process.env.ANILIST_DELAY_MS || '2200', 10))
 const MIRRORS = [
   'server/data/vod/anime.json',
