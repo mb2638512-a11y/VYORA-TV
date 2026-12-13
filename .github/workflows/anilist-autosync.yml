@@ -14,6 +14,7 @@ on:
     paths:
       - scripts/sync-anilist.mjs
       - scripts/sync-tvmaze.mjs
+      - scripts/sync-wikidata-cartoons.mjs
       - .github/workflows/anilist-autosync.yml
 
 permissions:
@@ -35,7 +36,7 @@ jobs:
         with:
           node-version: 20
       - name: Validate metadata sync scripts
-        run: node --check scripts/sync-anilist.mjs && node --check scripts/sync-tvmaze.mjs
+        run: node --check scripts/sync-anilist.mjs && node --check scripts/sync-tvmaze.mjs && node --check scripts/sync-wikidata-cartoons.mjs
       - name: Fetch public AniList metadata and update mirrors
         env:
           ANILIST_MAX_PAGES: ${{ github.event.inputs.max_pages || '10' }}
@@ -45,7 +46,11 @@ jobs:
           TVMAZE_MAX_PAGES: '40'
           TVMAZE_MAX_UPDATES: '120'
         run: node scripts/sync-tvmaze.mjs
-      - name: Commit refreshed anime catalogue
+      - name: Fetch animated feature film metadata from Wikidata
+        env:
+          WIKIDATA_LIMIT: '500'
+        run: node scripts/sync-wikidata-cartoons.mjs
+      - name: Commit refreshed anime and animation catalogues
         if: always()
         env:
           TARGET_BRANCH: ${{ github.event.pull_request.head.ref || github.ref_name }}
