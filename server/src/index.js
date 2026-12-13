@@ -169,6 +169,25 @@ async function handleAPI(req, res, url) {
     return sendJSON(res, 200, { ok: false, error: 'all-streams-offline', channel: ch })
   }
 
+  if (p === '/vod/global-cinema') {
+    const file = path.join(config.dataDir, 'vod', 'global-cinema.json')
+    if (!fs.existsSync(file)) return sendJSON(res, 200, { total: 0, items: [], generatedAt: null })
+    const catalogue = JSON.parse(fs.readFileSync(file, 'utf8'))
+    const kind = (url.searchParams.get('type') || 'movie').toLowerCase()
+    const industry = (url.searchParams.get('industry') || '').trim().toLowerCase()
+    const genre = (url.searchParams.get('genre') || '').trim().toLowerCase()
+    const search = (url.searchParams.get('q') || '').trim().toLowerCase()
+    const limit = clampInt(url.searchParams.get('limit'), 1, 2000, 1000)
+    const source = kind === 'series' ? catalogue.series : catalogue.movies
+    const items = (source || []).filter(item => {
+      if (industry && !(item.industryCategories || []).some(value => String(value).toLowerCase() === industry)) return false
+      if (genre && !(item.genres || []).some(value => String(value).toLowerCase().includes(genre))) return false
+      if (search && ![item.title, item.description, ...(item.countries || []), ...(item.languages || []), ...(item.industryCategories || [])].filter(Boolean).join(' ').toLowerCase().includes(search)) return false
+      return true
+    }).slice(0, limit)
+    return sendJSON(res, 200, { type: kind, total: items.length, catalogueTotal: (source || []).length, items, generatedAt: catalogue.generatedAt || null })
+  }
+
   if (p === '/vod/anime' || p === '/vod/anime/upcoming') {
     const file = path.join(config.dataDir, 'vod', 'anime.json')
     if (!fs.existsSync(file)) return sendJSON(res, 200, { total: 0, items: [], generatedAt: null })
