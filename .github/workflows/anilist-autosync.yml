@@ -60,7 +60,7 @@ jobs:
               node scripts/sync-anilist.mjs
             fi
             TVMAZE_MAX_PAGES=40 TVMAZE_MAX_UPDATES=120 node scripts/sync-tvmaze.mjs
-            WIKIDATA_LIMIT=500 node scripts/sync-wikidata-cartoons.mjs
+            WIKIDATA_PAGE_SIZE=250 WIKIDATA_MAX_PAGES=8 node scripts/sync-wikidata-cartoons.mjs
             node scripts/validate-metadata-catalogues.mjs
             git add -A
             if git diff --cached --quiet; then
