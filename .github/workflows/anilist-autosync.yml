@@ -6,7 +6,7 @@ on:
       max_pages:
         description: Maximum pages per sort (25 entries per page)
         required: false
-        default: "10"
+        default: "20"
   schedule:
     - cron: "17 3 * * *"
   pull_request:
@@ -43,7 +43,7 @@ jobs:
         run: node --check scripts/sync-anilist.mjs && node --check scripts/sync-tvmaze.mjs && node --check scripts/sync-wikidata-cartoons.mjs
       - name: Fetch public AniList metadata and update mirrors
         env:
-          ANILIST_MAX_PAGES: ${{ github.event.inputs.max_pages || '10' }}
+          ANILIST_MAX_PAGES: ${{ github.event.inputs.max_pages || '20' }}
         run: node scripts/sync-anilist.mjs
       - name: Fetch next TVMaze catalogue batch (resumable 250-show pages)
         env:
