@@ -1,8 +1,8 @@
 {
   "source": "Wikidata Query Service",
   "license": "Wikidata structured data is CC0; linked Wikimedia Commons images retain their own file licenses.",
-  "generatedAt": "2026-12-13T17:58:55.461Z",
-  "total": 168,
+  "generatedAt": "2026-12-13T18:04:00.095Z",
+  "total": 167,
   "policy": "Metadata only. No unauthorized playback URLs are created.",
   "items": [
     {
@@ -462,28 +462,6 @@
       ],
       "poster": null,
       "metadataUrl": "http://www.wikidata.org/entity/Q128809323",
-      "playback": {
-        "available": false,
-        "message": "Metadata only; connect a licensed playback source."
-      }
-    },
-    {
-      "id": "wikidata-Q126305993",
-      "source": "wikidata",
-      "sourceId": "Q126305993",
-      "title": "Asterix: The Kingdom of Nubia",
-      "description": "2026 animated film",
-      "contentType": "cartoon-movie",
-      "format": "MOVIE",
-      "releaseDate": "2026-12-02",
-      "releaseYear": 2026,
-      "country": "France",
-      "imdbId": "tt32243339",
-      "genres": [
-        "Animation"
-      ],
-      "poster": null,
-      "metadataUrl": "http://www.wikidata.org/entity/Q126305993",
       "playback": {
         "available": false,
         "message": "Metadata only; connect a licensed playback source."
