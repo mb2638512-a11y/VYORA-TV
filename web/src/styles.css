@@ -4021,3 +4021,58 @@ button {
   border: 1px solid rgba(255, 255, 255, 0.12);
   color: #cbd5e1;
   border-radius: 6px;
+
+
+/* Provider-first playback: no VYORA video surface or transport controls. */
+.provider-handoff {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background: #05070d;
+  color: #f8fafc;
+}
+.provider-handoff-card {
+  display: flex;
+  width: min(560px, 100%);
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: clamp(22px, 5vw, 38px);
+  border: 1px solid rgba(148,163,184,.24);
+  border-radius: 22px;
+  background: rgba(15,23,42,.94);
+  text-align: center;
+  box-shadow: 0 24px 90px rgba(0,0,0,.42);
+}
+.provider-handoff-card h2 { margin: 0; font-size: clamp(20px, 4vw, 28px); }
+.provider-handoff-card p { max-width: 440px; margin: 0; color: #cbd5e1; line-height: 1.6; }
+.provider-handoff-card small { max-width: 100%; overflow-wrap: anywhere; color: #94a3b8; }
+.provider-handoff-actions { display: flex; width: 100%; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.provider-embed { display: block; padding: 0; }
+.provider-owned-frame { display: block; width: 100%; height: 100%; border: 0; background: #000; }
+.provider-handoff-toolbar {
+  position: absolute;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  left: max(12px, env(safe-area-inset-left));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid rgba(148,163,184,.22);
+  border-radius: 14px;
+  background: rgba(8,12,20,.88);
+  color: #f8fafc;
+  backdrop-filter: blur(16px);
+}
+.provider-handoff-toolbar span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 520px) {
+  .provider-handoff-toolbar { flex-wrap: wrap; }
+  .provider-handoff-toolbar span { flex: 1 1 100%; }
+  .provider-handoff-actions > .btn { width: 100%; justify-content: center; min-height: 44px; }
+}
