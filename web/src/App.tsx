@@ -237,6 +237,8 @@ export default function App() {
   const [series, setSeries] = useState<Series[]>([])
   const [anime, setAnime] = useState<AnimeItem[]>([])
   const [cartoons, setCartoons] = useState<CartoonItem[]>([])
+  const [animeShownCount, setAnimeShownCount] = useState(24)
+  const [cartoonShownCount, setCartoonShownCount] = useState(24)
   const [songs, setSongs] = useState<Channel[]>([])
   const [movieGenre, setMovieGenre] = useState('all')
   const [seriesGenre, setSeriesGenre] = useState('all')
@@ -2308,7 +2310,7 @@ export default function App() {
                         <span className="chip">{items.length} titles</span>
                       </div>
                       <div className="grid grid-movies">
-                        {items.slice(0, 12).map((item) => (
+                        {items.slice(0, animeShownCount).map((item) => (
                           <a key={item.id} className="movie-card" href={item.metadataUrl} target="_blank" rel="noreferrer" style={{ color: 'inherit', textDecoration: 'none' }}>
                             <div className="movie-poster-wrap">
                               {item.poster ? <img className="movie-poster" src={item.poster} alt={item.title} loading="lazy" /> : <div className="movie-poster" />}
@@ -2321,6 +2323,11 @@ export default function App() {
                           </a>
                         ))}
                       </div>
+                      {items.length > animeShownCount ? (
+                        <button className="chip" data-focusable onClick={() => setAnimeShownCount((count) => Math.min(count + 24, items.length))}>
+                          Load 24 more ({items.length - animeShownCount} remaining)
+                        </button>
+                      ) : null}
                     </section>
                   )
                 })}
@@ -2357,7 +2364,7 @@ export default function App() {
                   <span className="chip">{cartoons.length} titles</span>
                 </div>
                 <div className="grid grid-movies">
-                  {cartoons.slice(0, 12).map((item) => (
+                  {cartoons.slice(0, cartoonShownCount).map((item) => (
                     <a key={item.id} className="movie-card" href={item.metadataUrl} target="_blank" rel="noreferrer" style={{ color: 'inherit', textDecoration: 'none' }}>
                       <div className="movie-poster-wrap">
                         {item.poster ? <img className="movie-poster" src={item.poster} alt={item.title} loading="lazy" /> : <div className="movie-poster" />}
@@ -2370,6 +2377,11 @@ export default function App() {
                     </a>
                   ))}
                 </div>
+                {cartoons.length > cartoonShownCount ? (
+                  <button className="chip" data-focusable onClick={() => setCartoonShownCount((count) => Math.min(count + 24, cartoons.length))}>
+                    Load 24 more ({cartoons.length - cartoonShownCount} remaining)
+                  </button>
+                ) : null}
                 <p style={{ color: '#94a3b8', fontSize: 12, marginTop: 8 }}>Metadata by TVmaze · CC BY-SA · <a href="https://www.tvmaze.com" target="_blank" rel="noreferrer">Source</a>. Playback requires a licensed provider.</p>
               </section>
             ) : null}
