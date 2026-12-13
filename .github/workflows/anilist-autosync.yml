@@ -41,29 +41,31 @@ jobs:
           node-version: 20
       - name: Validate metadata sync scripts
         run: node --check scripts/sync-anilist.mjs && node --check scripts/sync-tvmaze.mjs && node --check scripts/sync-wikidata-cartoons.mjs
-      - name: Fetch public AniList metadata and update mirrors
-        if: github.event_name != 'pull_request'
-        env:
-          ANILIST_MAX_PAGES: ${{ github.event.inputs.max_pages || '20' }}
-        run: node scripts/sync-anilist.mjs
-      - name: Fetch next TVMaze catalogue batch (resumable 250-show pages)
-        env:
-          TVMAZE_MAX_PAGES: '40'
-          TVMAZE_MAX_UPDATES: '120'
-        run: node scripts/sync-tvmaze.mjs
-      - name: Fetch animated feature film metadata from Wikidata
-        env:
-          WIKIDATA_LIMIT: '500'
-        run: node scripts/sync-wikidata-cartoons.mjs
-      - name: Commit refreshed anime and international TV catalogues
-        if: always()
+      - name: Refresh catalogues from the latest branch and commit safely
         env:
           TARGET_BRANCH: ${{ github.event.pull_request.head.ref || github.ref_name }}
+          ANILIST_MAX_PAGES: ${{ github.event.inputs.max_pages || '10' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git diff --cached --quiet || git commit -m "chore(vod): sync AniList, TVmaze, Wikidata and international TV metadata"
-          git fetch origin "$TARGET_BRANCH"
-          git rebase "origin/$TARGET_BRANCH"
-          git push origin "HEAD:$TARGET_BRANCH"
+          for attempt in 1 2 3; do
+            git fetch origin "$TARGET_BRANCH"
+            git reset --hard "origin/$TARGET_BRANCH"
+            if [ "$GITHUB_EVENT_NAME" != "pull_request" ]; then
+              node scripts/sync-anilist.mjs
+            fi
+            TVMAZE_MAX_PAGES=40 TVMAZE_MAX_UPDATES=120 node scripts/sync-tvmaze.mjs
+            WIKIDATA_LIMIT=500 node scripts/sync-wikidata-cartoons.mjs
+            git add -A
+            if git diff --cached --quiet; then
+              echo "No catalogue changes to commit."
+              exit 0
+            fi
+            git commit -m "chore(vod): sync AniList, TVmaze, Wikidata and international TV metadata"
+            if git push origin "HEAD:$TARGET_BRANCH"; then
+              exit 0
+            fi
+            echo "Branch moved during push; retrying from latest branch (attempt $attempt)."
+          done
+          echo "Could not push catalogue update after three attempts."
+          exit 1
