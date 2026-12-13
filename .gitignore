@@ -25,3 +25,5 @@ server-go/*.log
 Thumbs.db
 .vscode/
 .idea/
+reports/stream-audit/
+web/dist/

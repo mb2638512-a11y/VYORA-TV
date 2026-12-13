@@ -4,6 +4,7 @@ import App from './App'
 import './styles.css'
 import './styles/player-pro.css'
 import './styles/mobile.css'
+import './styles/all-devices.css'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

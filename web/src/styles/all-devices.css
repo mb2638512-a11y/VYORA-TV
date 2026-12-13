@@ -1,0 +1,99 @@
+/* VYORA all-devices layer: phone, tablet, desktop and TV.
+   Imported last so it can correct overflow/touch/focus issues without
+   rewriting the base, mobile or player-pro stylesheets. */
+
+html, body { max-width: 100%; overflow-x: hidden; }
+img, iframe, canvas, svg { max-width: 100%; }
+button, a, [role="button"] { touch-action: manipulation; }
+:focus-visible {
+  outline: 3px solid var(--focus, #38bdf8);
+  outline-offset: 3px;
+}
+
+/* ---------- Professional player shell ---------- */
+.pro-player-toolbar {
+  transition: opacity .25s ease, transform .25s ease;
+  flex-wrap: wrap;
+}
+.pro-player-toolbar.controls-hidden {
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+}
+.pro-player-toolbar:focus-within { opacity: 1; transform: none; pointer-events: auto; }
+.pro-player-meta { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1 1 220px; }
+.pro-player-logo { width: 44px; height: 44px; object-fit: contain; border-radius: 10px; background: rgba(255,255,255,.06); flex: 0 0 auto; }
+.pro-player-titles { display: flex; flex-direction: column; min-width: 0; }
+.pro-player-name { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pro-player-sub { color: #94a3b8; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pro-live-badge {
+  display: inline-block; padding: 1px 7px; margin-right: 6px; border-radius: 999px;
+  background: #dc2626; color: #fff; font-size: 10px; font-weight: 800; letter-spacing: .08em;
+  vertical-align: 2px;
+}
+.pro-player-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.pro-btn { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.pro-btn:disabled { opacity: .35; cursor: not-allowed; }
+.pro-btn-wide { padding-inline: 14px; }
+.pro-player-status {
+  position: absolute; top: max(16px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center;
+  max-width: min(92vw, 640px); padding: 10px 16px; border-radius: 999px;
+  background: rgba(8,12,20,.9); border: 1px solid rgba(148,163,184,.25); color: #f8fafc; font-size: 14px;
+}
+.pro-spinner {
+  width: 16px; height: 16px; border-radius: 50%; flex: 0 0 auto;
+  border: 2px solid rgba(255,255,255,.25); border-top-color: #38bdf8;
+  animation: pro-spin .8s linear infinite;
+}
+@keyframes pro-spin { to { transform: rotate(360deg); } }
+.pro-source-list { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.pro-source-list .btn { min-height: 44px; }
+.pro-now { color: #7dd3fc; font-weight: 600; }
+
+/* ---------- Tablet (769–1180px): previously fell between phone & desktop ---------- */
+@media (min-width: 769px) and (max-width: 1180px) {
+  .topbar { padding: 12px 18px; gap: 12px; flex-wrap: wrap; }
+  .main { padding-inline: 18px; }
+  .grid-channels { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  .grid-movies { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .cinema-hero-title { font-size: clamp(28px, 4.5vw, 42px); }
+  .btn, .topnav-btn { min-height: 44px; }
+}
+
+/* ---------- Small phones ---------- */
+@media (max-width: 480px) {
+  .pro-player-toolbar { padding: 8px; gap: 8px; }
+  .pro-player-logo { width: 34px; height: 34px; }
+  .pro-btn { min-width: 42px; min-height: 42px; }
+  .pro-btn-wide { flex: 1 1 auto; }
+  .grid-channels { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)) !important; }
+}
+
+/* ---------- TV / large screens: overscan-safe, remote-first ---------- */
+@media (min-width: 1600px) {
+  .main { padding-inline: max(48px, 3.5vw); }
+  .topbar { padding-inline: max(48px, 3.5vw); }
+  .row-title { font-size: 26px; }
+  .grid-channels { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+  .pro-player-toolbar {
+    right: max(48px, 3.5vw); left: max(48px, 3.5vw);
+    bottom: max(36px, 4vh); padding: 16px 20px; border-radius: 18px;
+  }
+  .pro-player-name { font-size: 22px; }
+  .pro-player-sub { font-size: 15px; }
+  .pro-btn { min-width: 56px; min-height: 56px; }
+  :focus-visible { outline-width: 4px; outline-offset: 4px; }
+}
+
+/* Landscape phones / short screens: keep player controls reachable */
+@media (orientation: landscape) and (max-height: 500px) {
+  .provider-handoff-card { padding: 16px; gap: 10px; max-height: 96dvh; overflow-y: auto; }
+  .pro-player-toolbar { padding: 6px 10px; }
+  .pro-btn { min-height: 40px; min-width: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pro-player-toolbar { transition: none; }
+  .pro-spinner { animation-duration: 2s; }
+}

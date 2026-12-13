@@ -31,11 +31,11 @@ if (!has('--confirm-network')) {
   process.exit(2)
 }
 
-const concurrency = int('--concurrency', 2, 1, 4)
+const concurrency = int('--concurrency', 2, 1, 16)
 const timeoutMs = int('--timeout-ms', 8000, 1000, 20000)
 const limit = int('--limit', 0, 0, 50000)
 const countryFilter = String(value('--country', '')).toUpperCase()
-const delayMs = int('--delay-ms', 300, 100, 5000)
+const delayMs = int('--delay-ms', 300, 25, 5000)
 const MAX_BYTES = 128 * 1024
 
 function csvCell(v) {
@@ -199,6 +199,23 @@ async function main() {
     }
     saved.results.forEach((result, index) => { if (result && index < results.length) results[index] = result })
   }
+  // Probe order: round-robin across hosts so concurrent workers spread
+  // across providers instead of hammering whichever host sorts first.
+  const queue = (() => {
+    const byHost = new Map()
+    targets.forEach((item, index) => {
+      let host = 'unknown'
+      try { host = new URL(item.url).host } catch {}
+      if (!byHost.has(host)) byHost.set(host, [])
+      byHost.get(host).push(index)
+    })
+    const groups = [...byHost.values()]
+    const order = []
+    for (let round = 0; order.length < targets.length; round++) {
+      for (const group of groups) if (round < group.length) order.push(group[round])
+    }
+    return order
+  })()
   let cursor = 0
   let completed = results.filter(Boolean).length
   let sinceCheckpoint = 0
@@ -212,18 +229,19 @@ async function main() {
   }
   const workers = Array.from({ length: concurrency }, async () => {
     while (true) {
-      const index = cursor++
-      if (index >= targets.length) return
+      const queuePos = cursor++
+      if (queuePos >= queue.length) return
+      const index = queue[queuePos]
       if (results[index]) continue
       await waitForGlobalRequestSlot()
       results[index] = await probe(targets[index])
       completed++
       sinceCheckpoint++
-      if (sinceCheckpoint >= 25 || completed === targets.length) {
+      if (sinceCheckpoint >= 250 || completed === targets.length) {
         saveCheckpoint()
         sinceCheckpoint = 0
       }
-      if (completed % 25 === 0 || completed === targets.length) {
+      if (completed % 250 === 0 || completed === targets.length) {
         process.stdout.write(`\rAudited ${completed}/${targets.length}`)
       }
     }
