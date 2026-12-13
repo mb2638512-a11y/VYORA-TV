@@ -217,8 +217,7 @@ export function PlayerOverlay({
             setResolvedIdx((cur) => (cur === null ? initialIdx : cur))
             return
           }
-          if (!hasPlayedRef.current && idx !== initialIdx) {
-            triedRef.current.add(idx)
+          if (!hasPlayedRef.current && idx !== initialIdx) {            triedRef.current.add(idx)
             setStreamIndex(idx)
           }
           // Only the first result wins - a late answer must not restart a
@@ -437,8 +436,7 @@ export function PlayerOverlay({
           : allSources
         const candidates = orderedSources
           .filter((s) => typeof s?.url === 'string' && s.url.trim().length > 0)
-          .filter((s, i, all) => all.findIndex((item) => item.url === s.url) === i)
-          .map((s) => ({ url: s.url, referer: s.referer || '', ua: s.ua || '' }))
+          .filter((s, i, all) => all.findIndex((item) => item.url === s.url) === i)          .map((s) => ({ url: s.url, referer: s.referer || '', ua: s.ua || '' }))
         nativePlayMulti(candidates, channel.name, channel.logo)
       }
       setStatus('loading')
@@ -657,8 +655,7 @@ export function PlayerOverlay({
       player.on(mpegts.Events.ERROR, () => handleStreamFailure())
       player.attachMediaElement(video)
       player.load()
-      void Promise.resolve(player.play()).catch(() => attemptPlay())
-      return () => {
+      void Promise.resolve(player.play()).catch(() => attemptPlay())      return () => {
         if (watchdogRef.current) window.clearTimeout(watchdogRef.current)
         clearInterval(stallInterval)
         void notifyPlaybackInactive()
@@ -869,16 +866,14 @@ export function PlayerOverlay({
   const drawerChannels = useMemo(() => {
     if (drawerFilter === 'all') return channels
     if (drawerFilter === 'online') {
-      return channels.filter((c) => {
-        const rec = statuses[c.id]
-        return !(rec?.status === 'offline' && rec?.source === 'playback')
-      })
+      // "Online" is reserved for a positively verified health/playback result.
+      // Unknown channels must never be presented as healthy by a UI fallback.
+      return channels.filter((c) => statuses[c.id]?.status === 'online')
     }
     const target = drawerFilter.toLowerCase()
     return channels.filter((c) => {
       const cats = c.categories || []
-      return cats.some((cat) => {
-        const norm = (cat || '').toLowerCase()
+      return cats.some((cat) => {        const norm = (cat || '').toLowerCase()
         if (norm === target || norm.includes(target)) return true
         if (target === 'kids' && (norm.includes('animat') || norm.includes('cartoon') || norm.includes('child') || norm.includes('toon'))) return true
         if (target === 'movies' && (norm.includes('film') || norm.includes('cinema'))) return true
@@ -1097,8 +1092,7 @@ export function PlayerOverlay({
 
   const isEmbedStream = useMemo(() => {
     if (!stream?.url) return false
-    return Boolean(
-      (stream as any).embed ||
+    return Boolean(      (stream as any).embed ||
       /(\/embed\/|autoembed|vidsrc|vidlink|multiembed|player\.php)/i.test(stream.url)
     )
   }, [stream])
@@ -1318,7 +1312,6 @@ export function PlayerOverlay({
                     </span>
                   ) : null}
                 </div>
-
                 {/* Auto Quality Ladder (360p - 1080p Adaptive Switcher) */}
                 {availableLevels.length > 1 ? (
                   <div className="player-quality-ladder" role="group" aria-label="Quality selector">
@@ -1537,8 +1530,7 @@ export function PlayerOverlay({
             </div>
             <div className="volume-osd-body">
               <div className="volume-osd-info">
-                <span className="volume-osd-label">Volume</span>
-                <span className="volume-osd-pct">
+                <span className="volume-osd-label">Volume</span>                <span className="volume-osd-pct">
                   {volumeOsd.muted ? 'MUTED 🔇' : `${Math.round(volumeOsd.val * 100)}%`}
                 </span>
               </div>
@@ -1637,8 +1629,9 @@ export function PlayerOverlay({
               {drawerSearch.slice(drawerWindow.start, drawerWindow.end).map((c, i) => {
                 const idx = drawerWindow.start + i
                 const rec = statuses[c.id]
-                const st = rec?.status ?? 'online'
-                const isOff = st === 'offline' && rec?.source === 'playback'
+                const st = rec?.status ?? 'unknown'
+                const isOff = st === 'offline'
+                const isUnknown = st === 'unknown'
                 const isCurrent = c.id === channel.id
                 return (
                   <button
@@ -1664,10 +1657,11 @@ export function PlayerOverlay({
                       </span>
                     </span>
                     <span
-                      className={`drawer-state ${isOff ? 'off' : 'on'}`}
-                      title={isOff ? 'OFFLINE' : 'ONLINE'}
+                      className={`drawer-state ${isOff ? 'off' : isUnknown ? 'unknown' : 'on'}`}
+                      title={isOff ? 'OFFLINE' : isUnknown ? 'NOT CHECKED' : 'ONLINE'}
+                      aria-label={isOff ? 'Offline' : isUnknown ? 'Not checked' : 'Online'}
                     >
-                      <Icon name={isOff ? 'alert' : 'signal'} size={11} />
+                      <Icon name={isOff ? 'alert' : isUnknown ? 'help-circle' : 'signal'} size={11} />
                     </span>
                   </button>
                 )
