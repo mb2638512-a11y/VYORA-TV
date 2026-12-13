@@ -127,19 +127,16 @@ $aligned = Join-Path $build 'app-aligned.apk'
 if ($LASTEXITCODE -ne 0) { throw 'zipalign failed' }
 
 # ---------------------------------------------------------------- sign
-$ks = if ($env:GITHUB_ACTIONS -eq 'true') { Join-Path $outDir 'ci-vyora-test.jks' } else { Join-Path $root 'android\vyora-release.jks' }
-$storePass = if ($env:GITHUB_ACTIONS -eq 'true') { 'vyora-ci-test-only' } else { 'vyora2026' }
-if (-not (Test-Path $ks)) {
-  Write-Host '[sign] generating release keystore...'
-  & keytool -genkeypair -v -keystore $ks -storepass $storePass -keypass $storePass -alias vyora `
-    -keyalg RSA -keysize 2048 -validity 10000 `
-    -dname "CN=Vyora TV, OU=Vyora, O=Vyora, L=Dubai, S=Dubai, C=AE"
-  if ($LASTEXITCODE -ne 0) { throw 'keytool failed' }
-}
+$ks = if ($env:VYORA_SIGNING_KEYSTORE_PATH) { $env:VYORA_SIGNING_KEYSTORE_PATH } else { Join-Path $root 'android\vyora-release.jks' }
+$storePass = if ($env:VYORA_SIGNING_STORE_PASSWORD) { $env:VYORA_SIGNING_STORE_PASSWORD } else { $env:VYORA_RELEASE_STORE_PASSWORD }
+$keyPass = if ($env:VYORA_SIGNING_KEY_PASSWORD) { $env:VYORA_SIGNING_KEY_PASSWORD } else { $env:VYORA_RELEASE_KEY_PASSWORD }
+$keyAlias = if ($env:VYORA_SIGNING_KEY_ALIAS) { $env:VYORA_SIGNING_KEY_ALIAS } elseif ($env:VYORA_RELEASE_KEY_ALIAS) { $env:VYORA_RELEASE_KEY_ALIAS } else { 'vyora' }
+if (-not (Test-Path $ks)) { throw "Signing keystore not found: $ks. Configure the VYORA signing key before building a release." }
+if (-not $storePass -or -not $keyPass) { throw 'Signing passwords are required in VYORA_SIGNING_STORE_PASSWORD and VYORA_SIGNING_KEY_PASSWORD.' }
 
 $finalApk = Join-Path $outDir "Vyora-$Variant-$VersionName.apk"
-& "$bt\apksigner.bat" sign --ks $ks --ks-pass "pass:$storePass" --key-pass "pass:$storePass" `
-  --ks-key-alias vyora --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true `
+& "$bt\apksigner.bat" sign --ks $ks --ks-pass "pass:$storePass" --key-pass "pass:$keyPass" `
+  --ks-key-alias $keyAlias --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true `
   --out $finalApk $aligned
 if ($LASTEXITCODE -ne 0) { throw 'apksigner failed' }
 
