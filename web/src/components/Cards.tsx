@@ -9,7 +9,6 @@ export function ChannelCard({
   country,
   onPlay,
   onFavourite,
-  onPrefetch,
   favourite,
   status = 'unknown',
 }: {
@@ -17,7 +16,6 @@ export function ChannelCard({
   country?: Country
   onPlay: (ch: Channel) => void
   onFavourite?: (ch: Channel) => void
-  onPrefetch?: (ch: Channel) => void
   favourite?: boolean
   status?: HealthRecord['status']
 }) {
@@ -34,8 +32,6 @@ export function ChannelCard({
       data-focusable
       data-channel-id={channel.id}
       onClick={() => onPlay(channel)}
-      onPointerEnter={() => onPrefetch?.(channel)}
-      onFocus={() => onPrefetch?.(channel)}
       aria-label={`${channel.name}, ${country?.name ?? channel.country}${
         quality ? `, ${quality}` : ''
       }${status !== 'unknown' ? `, ${status}` : ''}`}
