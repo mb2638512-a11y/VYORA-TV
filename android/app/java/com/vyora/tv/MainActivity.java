@@ -27,6 +27,9 @@ public class MainActivity extends Activity {
     private static final String INDEX_URL = "file:///android_asset/index.html";
 
     private WebView web;
+    private FrameLayout root;
+    private View providerFullScreenView;
+    private WebChromeClient.CustomViewCallback providerFullScreenCallback;
     private LocalServer localServer;
     private TextToSpeech tts;
     private String defaultWebUserAgent;
@@ -38,7 +41,7 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
         try {
             configureWindowForDevice();
-            FrameLayout root = new FrameLayout(this);
+            root = new FrameLayout(this);
             root.setBackgroundColor(Color.BLACK);
             root.setLayoutParams(new ViewGroup.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
@@ -78,6 +81,27 @@ public class MainActivity extends Activity {
                     Log.d(TAG, "console: " + message.message() + " @"
                             + message.lineNumber());
                     return true;
+                }
+
+                // Allow the provider's own embedded player to use Android full-screen video.
+                @Override
+                public void onShowCustomView(View view, CustomViewCallback callback) {
+                    if (providerFullScreenView != null) {
+                        callback.onCustomViewHidden();
+                        return;
+                    }
+                    providerFullScreenView = view;
+                    providerFullScreenCallback = callback;
+                    web.setVisibility(View.GONE);
+                    root.addView(view, new FrameLayout.LayoutParams(
+                            ViewGroup.LayoutParams.MATCH_PARENT,
+                            ViewGroup.LayoutParams.MATCH_PARENT));
+                    view.bringToFront();
+                }
+
+                @Override
+                public void onHideCustomView() {
+                    hideProviderFullScreen();
                 }
             });
             web.addJavascriptInterface(new TvBridge(this), "VyoraBridge");
@@ -217,6 +241,10 @@ public class MainActivity extends Activity {
     }
 
     private void handleBackNavigation() {
+        if (providerFullScreenView != null) {
+            hideProviderFullScreen();
+            return;
+        }
         if (web == null) {
             finish();
             return;
@@ -226,6 +254,17 @@ public class MainActivity extends Activity {
                 value -> {
                     if (value == null || !"true".equals(value.replace("\\"", ""))) finish();
                 });
+    }
+
+    private void hideProviderFullScreen() {
+        if (providerFullScreenView == null) return;
+        root.removeView(providerFullScreenView);
+        providerFullScreenView = null;
+        web.setVisibility(View.VISIBLE);
+        if (providerFullScreenCallback != null) {
+            providerFullScreenCallback.onCustomViewHidden();
+            providerFullScreenCallback = null;
+        }
     }
 
     @Override
@@ -252,6 +291,7 @@ public class MainActivity extends Activity {
         if (tts != null) {
             try { tts.stop(); tts.shutdown(); } catch (Throwable ignored) { }
         }
+        if (providerFullScreenView != null) hideProviderFullScreen();
         if (web != null) {
             web.removeJavascriptInterface("VyoraBridge");
             web.destroy();
