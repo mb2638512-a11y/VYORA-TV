@@ -252,7 +252,7 @@ public class MainActivity extends Activity {
         web.evaluateJavascript(
                 "(function(){try{return window.__vyoraBack ? window.__vyoraBack() : 'exit';}catch(e){return 'exit';}})()",
                 value -> {
-                    if (value == null || !"true".equals(value.replace("\\"", ""))) finish();
+                    if (value == null || !"true".equals(value.replace("\"", ""))) finish();
                 });
     }
 
