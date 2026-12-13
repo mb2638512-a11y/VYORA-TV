@@ -13,6 +13,7 @@ on:
     types: [opened, synchronize, reopened]
     paths:
       - scripts/sync-anilist.mjs
+      - scripts/sync-tvmaze.mjs
       - .github/workflows/anilist-autosync.yml
   push:
     branches:
@@ -45,12 +46,16 @@ jobs:
           node-version: 20
       - name: Fetch public AniList metadata and update mirrors
         env:
-          ANILIST_MAX_PAGES: ${{ github.event.inputs.max_pages || '8' }}
+          ANILIST_MAX_PAGES: ${{ github.event.inputs.max_pages || '20' }}
         run: node scripts/sync-anilist.mjs
+      - name: Fetch animated TV metadata from TVMaze
+        env:
+          TVMAZE_MAX_PAGES: '12'
+        run: node scripts/sync-tvmaze.mjs
       - name: Commit refreshed anime catalogue
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add server/data/vod/anime.json web/public/data/vod/anime.json web/dist/data/vod/anime.json android/app/assets/data/vod/anime.json
+          git add server/data/vod/anime.json web/public/data/vod/anime.json web/dist/data/vod/anime.json android/app/assets/data/vod/anime.json server/data/vod/cartoons.json web/public/data/vod/cartoons.json web/dist/data/vod/cartoons.json android/app/assets/data/vod/cartoons.json
           git diff --cached --quiet || git commit -m "chore(vod): sync AniList anime metadata"
           git push origin "HEAD:${{ github.event.pull_request.head.ref || github.ref_name }}"
