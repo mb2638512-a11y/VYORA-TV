@@ -60,7 +60,7 @@ try {
   await duneCard.first().click()
   const embedFrame = page.locator('iframe.provider-owned-frame')
   await embedFrame.waitFor({ state: 'visible', timeout: 10000 })
-  await page.frameLocator('iframe.player-embed-frame').locator('#vyora-embed-smoke')
+  await page.frameLocator('iframe.provider-owned-frame').locator('#vyora-embed-smoke')
     .waitFor({ state: 'visible', timeout: 5000 })
   await page.locator('.provider-handoff').waitFor({ state: 'visible', timeout: 5000 })
   if (await page.locator('.provider-handoff video').count()) throw new Error('VYORA must not mount its own video element')
