@@ -790,3 +790,55 @@ export async function deleteDownload(id: string): Promise<boolean> {
 }
 
 export type { Bootstrap, Category, Channel, Country, Movie, Series }
+
+
+/** AniList-backed anime catalogue. Metadata is separate from playable VOD sources. */
+export type AnimeItem = {
+  id: string
+  source: 'anilist'
+  sourceId: number
+  malId?: number | null
+  title: string
+  titleRomaji?: string | null
+  titleNative?: string | null
+  description?: string
+  contentType: 'anime-movie' | 'anime-series'
+  format?: string
+  status?: string
+  episodes?: number | null
+  seasonYear?: number | null
+  releaseDate?: string | null
+  genres: string[]
+  averageScore?: number | null
+  popularity?: number
+  poster?: string | null
+  backdrop?: string | null
+  country?: string | null
+  studios?: string[]
+  nextEpisode?: { number: number; airingAt: number; secondsUntilAiring: number } | null
+  metadataUrl: string
+  playback: { available: boolean; message: string }
+}
+let cachedAnime: AnimeItem[] | null = null
+
+export async function loadAnime(options: { type?: 'anime-movie' | 'anime-series' | 'upcoming' | 'all'; genre?: string; q?: string; refresh?: boolean } = {}): Promise<AnimeItem[]> {
+  const { type = 'all', genre = 'all', q = '', refresh = false } = options
+  if (!refresh && cachedAnime && type === 'all' && genre === 'all' && !q) return cachedAnime
+  const params = new URLSearchParams()
+  if (type !== 'all') params.set('type', type)
+  if (genre !== 'all') params.set('genre', genre)
+  if (q.trim()) params.set('q', q.trim())
+  const query = params.toString() ? `?${params.toString()}` : ''
+  try {
+    const data = await getJSON<{ items: AnimeItem[] }>(`${API}/vod/anime${query}`)
+    if (type === 'all' && genre === 'all' && !q) cachedAnime = data.items || []
+    return data.items || []
+  } catch {
+    const data = await getJSON<{ items: AnimeItem[] }>(`./data/vod/anime.json`)
+    const items = data.items || []
+    if (type === 'all' && genre === 'all' && !q) cachedAnime = items
+    return items.filter(item => (type === 'all' || type === 'upcoming' ? type !== 'upcoming' || !!item.nextEpisode?.airingAt : item.contentType === type)
+      && (genre === 'all' || item.genres.some(g => g.toLowerCase().includes(genre.toLowerCase())))
+      && (!q.trim() || [item.title, item.titleRomaji, item.titleNative, item.description].filter(Boolean).join(' ').toLowerCase().includes(q.toLowerCase())))
+  }
+}
