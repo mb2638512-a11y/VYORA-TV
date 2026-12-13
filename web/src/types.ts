@@ -5,6 +5,8 @@ export type Stream = {
   label: string
   referer?: string
   ua?: string
+  /** true when this URL is a provider-owned embed page rather than a raw media URL */
+  embed?: boolean
   /** Original source position before network/health sorting. */
   sourceIndex?: number
   /** true when the source is an HLS playlist */
