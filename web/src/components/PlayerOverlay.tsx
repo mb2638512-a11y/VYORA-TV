@@ -1662,7 +1662,7 @@ export function PlayerOverlay({
                       title={isOff ? 'OFFLINE' : isUnknown ? 'NOT CHECKED' : 'ONLINE'}
                       aria-label={isOff ? 'Offline' : isUnknown ? 'Not checked' : 'Online'}
                     >
-                      <Icon name={isOff ? 'alert' : isUnknown ? 'help-circle' : 'signal'} size={11} />
+                      <Icon name={isOff ? 'alert' : isUnknown ? 'info' : 'signal'} size={11} />
                     </span>
                   </button>
                 )
