@@ -62,7 +62,6 @@ public class LocalServer {
     private static final int MAX_BODY = 24 * 1024 * 1024;
 
     private final Context ctx;
-    private final TvPlayer player;
     private final AssetManager assets;
     private final ExecutorService pool = Executors.newFixedThreadPool(16);
     private final Map<String, byte[]> iconCache = new ConcurrentHashMap<String, byte[]>();
@@ -76,9 +75,8 @@ public class LocalServer {
     private volatile boolean running = false;
     private int port = -1;
 
-    public LocalServer(Context ctx, TvPlayer player) {
+    public LocalServer(Context ctx) {
         this.ctx = ctx.getApplicationContext();
-        this.player = player;
         this.assets = this.ctx.getAssets();
         this.bridgeJs = readRaw("vyora_webproxy");
     }
@@ -236,7 +234,7 @@ public class LocalServer {
                     return;
                 }
                 if (path.equals("/api/network")) {
-                    json(player != null ? player.networkInfoJson() : "{\"kbps\":0,\"quality\":\"auto\",\"measured\":false}", out, keepAlive);
+                    json("{\"kbps\":0,\"quality\":\"auto\",\"measured\":false}", out, keepAlive);
                     return;
                 }
                 if (path.equals("/api/health")) {

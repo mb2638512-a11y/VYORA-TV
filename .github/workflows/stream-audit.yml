@@ -1,0 +1,89 @@
+name: Live stream source audit
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_network:
+        description: "Confirm that this run contacts third-party stream hosts at the configured rate"
+        required: true
+        type: boolean
+        default: false
+      resume:
+        description: "Resume from the matching saved checkpoint"
+        required: true
+        type: boolean
+        default: true
+      country:
+        description: "Optional country code (blank audits the full catalogue)"
+        required: false
+        type: string
+        default: ""
+      limit:
+        description: "Maximum source URLs (0 = all selected URLs)"
+        required: true
+        type: string
+        default: "0"
+      delay_ms:
+        description: "Global minimum gap between request starts (100–5000 ms)"
+        required: true
+        type: string
+        default: "300"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vyora-live-stream-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    name: Rate-limited source reachability audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Require explicit network confirmation
+        if: ${{ inputs.confirm_network != true }}
+        run: |
+          echo "Set confirm_network=true after reviewing the third-party request rate."
+          exit 1
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate audit script
+        run: node --check scripts/audit-streams.mjs
+
+      - name: Run resumable stream audit
+        shell: bash
+        env:
+          AUDIT_COUNTRY: ${{ inputs.country }}
+          AUDIT_LIMIT: ${{ inputs.limit }}
+          AUDIT_DELAY: ${{ inputs.delay_ms }}
+          AUDIT_RESUME: ${{ inputs.resume }}
+        run: |
+          set -euo pipefail
+          args=(--confirm-network --concurrency 2 --timeout-ms 8000 --delay-ms "$AUDIT_DELAY")
+          if [[ -n "$AUDIT_COUNTRY" ]]; then args+=(--country "$AUDIT_COUNTRY"); fi
+          if [[ "$AUDIT_LIMIT" != "0" ]]; then args+=(--limit "$AUDIT_LIMIT"); fi
+          if [[ "$AUDIT_RESUME" == "true" ]]; then args+=(--resume); fi
+          node scripts/audit-streams.mjs "${args[@]}"
+
+      - name: Upload audit reports and checkpoint
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vyora-stream-audit-${{ github.run_id }}
+          path: |
+            reports/stream-audit/
+          if-no-files-found: warn
+          retention-days: 30

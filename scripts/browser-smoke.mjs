@@ -35,22 +35,20 @@ try {
   await page.waitForTimeout(1200)
 
   // Exercise the newly integrated entertainment hubs against the local catalogue.
-  await page.getByRole('button', { name: 'Movies', exact: true }).click()
+  await page.locator('.topnav .topnav-btn').nth(1).click()
   const movieCards = page.locator('.movie-card')
   await movieCards.first().waitFor({ state: 'visible', timeout: 15000 })
-  if (await movieCards.count() !== 48) {
-    throw new Error('Movies hub should initially render 48 cards, found ' + await movieCards.count())
-  }
-  await page.locator('.load-more').click()
-  if (await movieCards.count() !== 96) {
-    throw new Error('Movies Load More should render 96 cards, found ' + await movieCards.count())
+  const initialMovieCount = await movieCards.count()
+  if (initialMovieCount < 48 || initialMovieCount > 2000) {
+    throw new Error('Movies hub should render the merged movie catalogues (48–2000 cards), found ' + initialMovieCount)
   }
   const movieSearch = page.locator('.moviebox-search-input').first()
+  const movieboxCards = page.locator('.movie-card').filter({ has: page.locator('.movie-card-sub') })
   await movieSearch.fill('Dune: Part Two')
-  await page.locator('.movie-card').filter({ hasText: 'Dune: Part Two' }).first()
-    .waitFor({ state: 'visible', timeout: 5000 })
-  if (await movieCards.count() !== 1) throw new Error('Movie search should return one Dune: Part Two result')
-  const duneMeta = await page.locator('.movie-card').filter({ hasText: 'Dune: Part Two' }).locator('.movie-card-sub').textContent()
+  const duneCard = movieboxCards.filter({ hasText: 'Dune: Part Two' })
+  await duneCard.first().waitFor({ state: 'visible', timeout: 5000 })
+  if (await duneCard.count() !== 1) throw new Error('MovieBox search should return one Dune: Part Two result')
+  const duneMeta = await duneCard.first().locator('.movie-card-sub').textContent()
   if (!duneMeta?.includes('2h 46m')) {
     throw new Error('Dune: Part Two duration should render as 2h 46m; got: ' + duneMeta)
   }
@@ -59,21 +57,23 @@ try {
     contentType: 'text/html',
     body: '<!doctype html><html><body><main id="vyora-embed-smoke">Embedded player loaded</main></body></html>',
   }))
-  await page.locator('.movie-card').filter({ hasText: 'Dune: Part Two' }).click()
-  const embedFrame = page.locator('iframe.player-embed-frame')
+  await duneCard.first().click()
+  const embedFrame = page.locator('iframe.provider-owned-frame')
   await embedFrame.waitFor({ state: 'visible', timeout: 10000 })
-  await page.frameLocator('iframe.player-embed-frame').locator('#vyora-embed-smoke')
+  await page.frameLocator('iframe.provider-owned-frame').locator('#vyora-embed-smoke')
     .waitFor({ state: 'visible', timeout: 5000 })
-  await page.locator('.player-loading-stage').waitFor({ state: 'hidden', timeout: 5000 })
-  await page.locator('.hud-btn-back').click()
+  await page.locator('.provider-handoff').waitFor({ state: 'visible', timeout: 5000 })
+  if (await page.locator('.provider-handoff video').count()) throw new Error('VYORA must not mount its own video element')
+  await page.locator('.provider-handoff-toolbar .btn-ghost').click()
   await page.locator('.player-overlay').waitFor({ state: 'hidden', timeout: 5000 })
   await movieSearch.fill('')
 
-  await page.getByRole('button', { name: 'Series', exact: true }).click()
+  await page.locator('.topnav .topnav-btn').nth(2).click()
   const seriesCards = page.locator('.series-card')
   await seriesCards.first().waitFor({ state: 'visible', timeout: 10000 })
-  if (await seriesCards.count() !== 23) {
-    throw new Error('Series hub expected 23 catalogue entries, found ' + await seriesCards.count())
+  const initialSeriesCount = await seriesCards.count()
+  if (initialSeriesCount < 23 || initialSeriesCount > 2000) {
+    throw new Error('Series hub should render the merged series catalogues (23–2000 cards), found ' + initialSeriesCount)
   }
   const seriesSearch = page.locator('.moviebox-search-input').first()
   await seriesSearch.fill('House of the Dragon')
@@ -82,7 +82,7 @@ try {
   }
   await seriesSearch.fill('')
 
-  await page.getByRole('button', { name: 'Songs', exact: true }).click()
+  await page.locator('.topnav .topnav-btn').nth(3).click()
   const songCards = page.locator('.channel-card')
   await songCards.first().waitFor({ state: 'visible', timeout: 10000 })
   if (await songCards.count() !== 240) {
@@ -98,7 +98,7 @@ try {
     throw new Error('Songs search should return exactly the Lo-Fi Chill Beats channel')
   }
   await songsSearch.fill('')
-  await page.getByRole('button', { name: 'Home', exact: true }).click()
+  await page.locator('.topnav .topnav-btn').nth(0).click()
 
   // Phone-first navigation: portrait viewport, persistent bottom navigation,
   // touch-sized controls, and a working Movies route without horizontal page overflow.
@@ -145,6 +145,109 @@ try {
       phoneMovieLayout.right > phoneMovieLayout.viewport + 2) {
     throw new Error('Movie card does not fit portrait phone viewport: ' + JSON.stringify(phoneMovieLayout))
   }
+  await movieSearch.fill('Dune: Part Two')
+  await duneCard.first().waitFor({ state: 'visible', timeout: 5000 })
+  await duneCard.first().click()
+  await page.locator('.player-overlay').waitFor({ state: 'visible', timeout: 10000 })
+  const phonePlayerLayout = await page.locator('.player-overlay').evaluate((element) => {
+    const rect = element.getBoundingClientRect()
+    return { left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom,
+      width: rect.width, height: rect.height, viewportWidth: innerWidth, viewportHeight: innerHeight }
+  })
+  if (phonePlayerLayout.left < -2 || phonePlayerLayout.top < -2 ||
+      phonePlayerLayout.right > phonePlayerLayout.viewportWidth + 2 ||
+      phonePlayerLayout.bottom > phonePlayerLayout.viewportHeight + 2) {
+    throw new Error('Phone player overlay exceeds the viewport: ' + JSON.stringify(phonePlayerLayout))
+  }
+  if (await page.locator('.provider-handoff video').count()) throw new Error('Phone provider handoff must not mount a VYORA video element')
+  await page.locator('.provider-handoff-toolbar .btn-ghost').click()
+  await page.locator('.player-overlay').waitFor({ state: 'hidden', timeout: 5000 })
+  await movieSearch.fill('')
+  // Exercise every primary phone route and assert the page never creates
+  // horizontal viewport overflow at a narrow Android portrait width.
+  const phoneRoutes = [
+    { index: 2, label: 'Series' }, { index: 3, label: 'Songs' },
+    { index: 4, label: 'Global' }, { index: 5, label: 'Favorites' },
+    { index: 6, label: 'Browser' }, { index: 7, label: 'Apps' },
+    { index: 8, label: 'AllSiteHub' }, { index: 9, label: 'Downloads' },
+    { index: 0, label: 'Home' },
+  ]
+  for (const route of phoneRoutes) {
+    const { label, index } = route
+    const routeButton = phoneNav.locator('.topnav-btn').nth(index)
+    await routeButton.scrollIntoViewIfNeeded()
+    await routeButton.click()
+    await routeButton.waitFor({ state: 'visible', timeout: 3000 })
+    await page.waitForTimeout(120)
+    if (!(await routeButton.evaluate((element) => element.classList.contains('active')))) {
+      throw new Error(label + ' phone navigation did not activate the expected route')
+    }
+    const routeLayout = await page.evaluate(() => {
+      const rect = (selector) => {
+        const element = document.querySelector(selector)
+        if (!element) return null
+        const r = element.getBoundingClientRect()
+        return { left:r.left, top:r.top, right:r.right, bottom:r.bottom, width:r.width, height:r.height }
+      }
+      return { viewportWidth:document.documentElement.clientWidth, viewportHeight:innerHeight,
+        documentWidth:document.documentElement.scrollWidth, bodyWidth:document.body.scrollWidth,
+        app:rect('.app'), topbar:rect('.topbar'), main:rect('.main'),
+        bottomNav:rect('.mobile-bottom-nav'), mainClientHeight:document.querySelector('.main')?.clientHeight || 0 }
+    })
+    const badRect = (r,w,h) => !r || r.left < -2 || r.top < -2 || r.right > w+2 ||
+      r.bottom > h+2 || r.width <= 0 || r.height <= 0
+    if (routeLayout.documentWidth > routeLayout.viewportWidth+2 ||
+        routeLayout.bodyWidth > routeLayout.viewportWidth+2 ||
+        badRect(routeLayout.app,routeLayout.viewportWidth,routeLayout.viewportHeight) ||
+        badRect(routeLayout.topbar,routeLayout.viewportWidth,routeLayout.viewportHeight) ||
+        badRect(routeLayout.main,routeLayout.viewportWidth,routeLayout.viewportHeight) ||
+        badRect(routeLayout.bottomNav,routeLayout.viewportWidth,routeLayout.viewportHeight) ||
+        routeLayout.mainClientHeight < 100) {
+      throw new Error(label + ' phone route escapes visible screen: ' + JSON.stringify(routeLayout))
+    }
+  }
+  // Stress-test compact, tall and landscape Android-like viewports on every primary route.
+  for (const viewport of [
+    { width:320, height:640 }, { width:360, height:740 },
+    { width:393, height:852 }, { width:412, height:915 },
+    { width:720, height:1280 }, { width:800, height:360 },
+  ]) {
+    await page.setViewportSize(viewport)
+    await page.waitForTimeout(80)
+    const screen = await page.evaluate(() => {
+      const selectors = ['.app','.topbar','.main','.mobile-bottom-nav']
+      const boxes = Object.fromEntries(selectors.map(selector => {
+        const el = document.querySelector(selector)
+        if (!el) return [selector,null]
+        const r = el.getBoundingClientRect()
+        return [selector,{left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:r.width,height:r.height}]
+      }))
+      return {width:innerWidth,height:innerHeight,scrollWidth:document.documentElement.scrollWidth,
+        bodyWidth:document.body.scrollWidth,boxes}
+    })
+    const outside = Object.entries(screen.boxes).filter(([selector,r]) => !r ||
+      r.left < -2 || r.top < -2 || r.right > screen.width+2 || r.bottom > screen.height+2 ||
+      r.width <= 0 || r.height <= 0)
+    if (screen.scrollWidth > screen.width+2 || screen.bodyWidth > screen.width+2 || outside.length) {
+      throw new Error('Phone viewport containment failed at '+viewport.width+'x'+viewport.height+
+        ': '+JSON.stringify({screen,outside}))
+    }
+  }
+  await page.setViewportSize({width:390,height:844})
+
+  // Settings and search overlays must remain usable inside the phone viewport.
+  await page.getByRole('button', { name: 'System Settings' }).click()
+  await page.locator('.settings-overlay').waitFor({ state: 'visible', timeout: 5000 })
+  const settingsLayout = await page.locator('.settings-overlay').evaluate((el) => {
+    const r = el.getBoundingClientRect()
+    return { width: r.width, right: r.right, viewport: innerWidth, height: r.height, viewportHeight: innerHeight }
+  })
+  if (settingsLayout.width > settingsLayout.viewport + 2 || settingsLayout.right > settingsLayout.viewport + 2) {
+    throw new Error('Phone settings overlay exceeds viewport: ' + JSON.stringify(settingsLayout))
+  }
+  await page.locator('.cinema-settings-close').click()
+  await page.locator('.settings-overlay').waitFor({ state: 'hidden', timeout: 5000 })
+
   await fs.mkdir('artifacts/browser-smoke', { recursive: true })
   await page.screenshot({ path: 'artifacts/browser-smoke/android-phone-portrait.png', fullPage: true })
   await page.setViewportSize({ width: 1440, height: 900 })

@@ -1,0 +1,79 @@
+name: VYORA metadata auto-sync (AniList + TVmaze + Wikidata + International TV)
+
+on:
+  workflow_dispatch:
+    inputs:
+      max_pages:
+        description: Maximum pages per sort (25 entries per page)
+        required: false
+        default: "30"
+  schedule:
+    - cron: "17 3 * * *"
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - scripts/sync-anilist.mjs
+      - scripts/sync-tvmaze.mjs
+      - web/src/App.tsx
+      - web/src/lib/api.ts
+      - server-go/main.go
+      - server/src/index.js
+      - scripts/sync-wikidata-cartoons.mjs
+      - scripts/validate-metadata-catalogues.mjs
+      - scripts/sync-global-cinema.mjs
+      - .github/workflows/anilist-autosync.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vyora-vod-metadata-sync-v2
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate metadata sync scripts
+        run: node --check scripts/sync-anilist.mjs && node --check scripts/sync-tvmaze.mjs && node --check scripts/sync-wikidata-cartoons.mjs && node --check scripts/sync-global-cinema.mjs && node --check scripts/validate-metadata-catalogues.mjs
+      - name: Validate existing catalogues on pull requests (no external API crawl)
+        if: github.event_name == 'pull_request'
+        run: node scripts/validate-metadata-catalogues.mjs
+      - name: Refresh catalogues from the latest branch and commit safely
+        if: github.event_name != 'pull_request'
+        env:
+          TARGET_BRANCH: ${{ github.event.pull_request.head.ref || github.ref_name }}
+          ANILIST_MAX_PAGES: ${{ github.event.inputs.max_pages || '30' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch origin "$TARGET_BRANCH"
+            git reset --hard "origin/$TARGET_BRANCH"
+            if [ "$GITHUB_EVENT_NAME" != "pull_request" ]; then
+              node scripts/sync-anilist.mjs
+            fi
+            TVMAZE_MAX_PAGES=40 TVMAZE_MAX_UPDATES=120 node scripts/sync-tvmaze.mjs
+            WIKIDATA_PAGE_SIZE=250 WIKIDATA_MAX_PAGES=8 node scripts/sync-wikidata-cartoons.mjs
+            WIKIDATA_CINEMA_PAGE_SIZE=250 WIKIDATA_CINEMA_MAX_PAGES=20 node scripts/sync-global-cinema.mjs
+            node scripts/validate-metadata-catalogues.mjs
+            git add -A
+            if git diff --cached --quiet; then
+              echo "No catalogue changes to commit."
+              exit 0
+            fi
+            git commit -m "chore(vod): sync AniList, TVmaze, Wikidata and international TV metadata"
+            if git push origin "HEAD:$TARGET_BRANCH"; then
+              exit 0
+            fi
+            echo "Branch moved during push; retrying from latest branch (attempt $attempt)."
+          done
+          echo "Could not push catalogue update after three attempts."
+          exit 1

@@ -1,13 +1,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import type { Bootstrap, BrowserEngineId, Channel, Country, CustomPlaylist, DownloadItem, InstalledApp, Movie, PlayerEngineId, Series, Stream, View } from './types'
-import { TOP_STREAMING_PLAYERS } from './types'
+import type { Bootstrap, BrowserEngineId, Channel, Country, CustomPlaylist, DownloadItem, InstalledApp, Movie, Series, Stream, View } from './types'
 import {
   currentMode,
+  type AnimeItem,
+  type CartoonItem,
+  type CartoonMovieItem,
+  type InternationalTVItem,
+  type GlobalCinemaItem,
   deleteDownload,
   fetchDownloads,
-  fetchNetwork,
   fetchXtreamChannels,
-  getHealthRecord,
   importM3UPlaylist,
   loadBootstrap,
   loadByIds,
@@ -17,17 +19,18 @@ import {
   loadGlobalChannels,
   loadMovies,
   loadSeries,
+  loadAnime,
+  loadCartoons,
+  loadCartoonMovies,
+  loadInternationalTV,
+  loadGlobalCinema,
   loadSongs,
   loadTop,
   loadVodIndex,
   logoUrl,
   orderStreams,
-  prefetchNow,
-  prefetchParams,
-  queuePrefetch,
   startDownload,
   trackStatuses,
-  warmChannels,
 } from './lib/api'
 import { installNavigation } from './lib/nav'
 import { categoryName, translate } from './lib/i18n'
@@ -96,7 +99,7 @@ function AppBadgeLogo({ app, size = 28 }: { app: InstalledApp; size?: number }) 
   )
 }
 
-const APP_VERSION = '1.0.0'
+const APP_VERSION = '1.0.6'
 const PAGE_SIZE = 240
 const FAV_KEY = 'vyora.favourites'
 const SETTINGS_KEY = 'vyora.settings'
@@ -113,22 +116,10 @@ const DEFAULT_SETTINGS: Settings = {
     audioDescription: false,
     announceFocus: true,
   },
-  autoPlayBest: true,
-  autoSkipOffline: false,
   verifiedOnly: false,
-  defaultPlayer: 'internal',
-  channelsPlayer: 'internal',
-  moviesPlayer: 'internal',
-  seriesPlayer: 'internal',
-  downloadsPlayer: 'internal',
   channelPanelLayout: 'cards',
   vodPanelLayout: 'poster',
   startupScreen: 'home',
-  bufferDepth: 'balanced',
-  tunnelMode: 'auto',
-  pruneDeadVariants: true,
-  videoScaling: 'fit',
-  audioMode: 'standard',
   parentalLock: false,
   parentalPin: '0000',
   hiddenCategories: [],
@@ -226,16 +217,28 @@ export default function App() {
   const [recentList, setRecentList] = useState<Channel[]>([])
   const [queue, setQueue] = useState<string[]>(() => readJSON<string[]>(QUEUE_KEY, []))
   const [shownCount, setShownCount] = useState(240)
+  const [catalogShownCount, setCatalogShownCount] = useState(48)
   const [movieShownCount, setMovieShownCount] = useState(48)
   const [songsShownCount, setSongsShownCount] = useState(240)
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [movies, setMovies] = useState<Movie[]>([])
   const [series, setSeries] = useState<Series[]>([])
+  const [anime, setAnime] = useState<AnimeItem[]>([])
+  const [cartoons, setCartoons] = useState<CartoonItem[]>([])
+  const [cartoonMovies, setCartoonMovies] = useState<CartoonMovieItem[]>([])
+  const [internationalTV, setInternationalTV] = useState<InternationalTVItem[]>([])
+  const [globalMovies, setGlobalMovies] = useState<GlobalCinemaItem[]>([])
+  const [globalSeries, setGlobalSeries] = useState<GlobalCinemaItem[]>([])
+  const [animeShownCount, setAnimeShownCount] = useState(24)
+  const [cartoonShownCount, setCartoonShownCount] = useState(24)
+  const [cartoonMovieShownCount, setCartoonMovieShownCount] = useState(24)
+  const [internationalTVShownCount, setInternationalTVShownCount] = useState(24)
   const [songs, setSongs] = useState<Channel[]>([])
   const [movieGenre, setMovieGenre] = useState('all')
   const [seriesGenre, setSeriesGenre] = useState('all')
   const [songsGenre, setSongsGenre] = useState('all')
   const [selectedSeries, setSelectedSeries] = useState<Series | null>(null)
+  const [selectedCatalogItem, setSelectedCatalogItem] = useState<Record<string, any> | null>(null)
   const [vodLoading, setVodLoading] = useState(false)
   const [songsLoading, setSongsLoading] = useState(false)
   const [movieboxSearch, setMovieboxSearch] = useState('')
@@ -244,14 +247,6 @@ export default function App() {
   const [movieSort, setMovieSort] = useState<'trending' | 'rating' | 'year' | 'title'>('trending')
   const [seriesSearch, setSeriesSearch] = useState('')
   const [songsSearch, setSongsSearch] = useState('')
-  const [network, setNetwork] = useState<{
-    kbps: number
-    quality: string
-    maxLevel?: number
-  }>({
-    kbps: 0,
-    quality: 'auto',
-  })
   const [installedApps, setInstalledApps] = useState<InstalledApp[]>(() => {
     try {
       const raw = localStorage.getItem('vyora_installed_apps_v1')
@@ -299,34 +294,26 @@ export default function App() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const [spotlightIndex, setSpotlightIndex] = useState(0)
 
-  // Eagerly preload movies, series, and songs so entertainment rails have content immediately
+  // Load every entertainment catalogue once. Independent failures must not block
+  // the other rails; each loader already falls back to the mirrored static JSON.
   useEffect(() => {
     let alive = true
-    if (!movies.length) {
-      loadMovies()
-        .then((list) => {
-          if (alive && list) setMovies(list)
-        })
-        .catch(() => {})
-    }
-    if (!series.length) {
-      loadSeries()
-        .then((list) => {
-          if (alive && list) setSeries(list)
-        })
-        .catch(() => {})
-    }
-    if (!songs.length) {
-      loadSongs()
-        .then((list) => {
-          if (alive && list) setSongs(list)
-        })
-        .catch(() => {})
-    }
+    const tasks = [
+      loadMovies().then((list) => { if (alive) setMovies(list || []) }),
+      loadSeries().then((list) => { if (alive) setSeries(list || []) }),
+      loadSongs().then((list) => { if (alive) setSongs(list || []) }),
+      loadAnime().then((list) => { if (alive) setAnime(list || []) }),
+      loadCartoons().then((list) => { if (alive) setCartoons(list || []) }),
+      loadCartoonMovies().then((list) => { if (alive) setCartoonMovies(list || []) }),
+      loadInternationalTV().then((list) => { if (alive) setInternationalTV(list || []) }),
+      loadGlobalCinema('movie').then((list) => { if (alive) setGlobalMovies(list || []) }),
+      loadGlobalCinema('series').then((list) => { if (alive) setGlobalSeries(list || []) }),
+    ]
+    void Promise.allSettled(tasks)
     return () => {
       alive = false
     }
-  }, [movies.length, series.length, songs.length])
+  }, [])
 
   useEffect(() => {
     fetchDownloads().then((items) => {
@@ -673,6 +660,7 @@ export default function App() {
   /* reset the page size when the view changes */
   useEffect(() => {
     setShownCount(240)
+    setCatalogShownCount(48)
   }, [view, categoryFilter])
   useEffect(() => {
     const root = document.documentElement
@@ -697,7 +685,7 @@ export default function App() {
 
   const play = useCallback(
     (ch: Channel) => {
-      const ordered = orderStreams(ch, network.quality)
+      const ordered = orderStreams(ch)
       setRecent((list) => [ch.id, ...list.filter((x) => x !== ch.id)].slice(0, 30))
 
       if (settings.a11y.audioDescription) {
@@ -711,7 +699,7 @@ export default function App() {
 
       setPlaying(ordered)
     },
-    [settings.a11y.audioDescription, settings.lang, countryByCode, network.quality],
+    [settings.a11y.audioDescription, settings.lang, countryByCode],
   )
 
   const closePlayer = useCallback(() => {
@@ -719,74 +707,6 @@ export default function App() {
     setDrawerOpen(false)
     mainRef.current?.focus()
   }, [])
-
-  /** Warm the manifest cache for a channel (fast start). */
-  const prefetchChannel = useCallback(
-    async (channelOrId: Channel | string) => {
-      try {
-        const ch =
-          typeof channelOrId === 'string'
-            ? channels.find((c) => c.id === channelOrId)
-            : channelOrId
-        if (!ch?.streams?.length) return
-        const bestIdx = getHealthRecord(ch.id)?.bestStream ?? 0
-        const stream = ch.streams[bestIdx] || ch.streams[0]
-        if (!stream) return
-        await fetch(`/api/prefetch?${prefetchParams(stream, ch.id)}`)
-        // Warm the runner-up source too, so the race always has a hot backup.
-        const backup = ch.streams.find((s, i) => i !== bestIdx && s.url !== stream.url)
-        if (backup) {
-          void fetch(`/api/prefetch?${prefetchParams(backup, ch.id)}`).catch(() => undefined)
-        }
-      } catch {
-        /* prefetch is best effort */
-      }
-    },
-    [channels],
-  )
-
-  /** Priority prefetch: the user is pointing at this channel right now. */
-  const prefetchChannelNow = useCallback(
-    (channelOrId: Channel | string) => {
-      void prefetchNow(async () => {
-        await prefetchChannel(channelOrId)
-      })
-    },
-    [prefetchChannel],
-  )
-
-  /* warm the visible channels of the current view so a click is instant */
-  useEffect(() => {
-    if (!channels.length) return
-    let cancelled = false
-    // Background lane: only the first rows, one source each. The server
-    // throttles the rest so the live stream keeps its bandwidth.
-    const ids = channels.slice(0, 24).map((c) => c.id)
-    void warmChannels(ids, 1)
-    // The first few get the full treatment (manifest + first segments).
-    for (const ch of channels.slice(0, 10)) {
-      if (cancelled) return
-      queuePrefetch(async () => {
-        await prefetchChannel(ch.id)
-      })
-    }
-    return () => {
-      cancelled = true
-    }
-  }, [channels, prefetchChannel])
-
-  /* warm the next channels so channel up/down is instant */
-  useEffect(() => {
-    if (!playing || !channels.length) return
-    const i = channels.findIndex((c) => c.id === playing.id)
-    if (i === -1) return
-    const neighbors = [
-      channels[(i + 1) % channels.length],
-      channels[(i + 2) % channels.length],
-      channels[(i - 1 + channels.length) % channels.length],
-    ].filter(Boolean)
-    void Promise.all(neighbors.map((ch) => prefetchChannel(ch.id)))
-  }, [playing, channels, prefetchChannel])
 
   /* ---------------- remote navigation ---------------- */
   useEffect(() => {
@@ -808,8 +728,6 @@ export default function App() {
         if (!settings.a11y.announceFocus) return
         const label = el.getAttribute('aria-label') || el.textContent?.trim() || ''
         if (label) setLiveRegion(label)
-        const id = el.getAttribute('data-channel-id')
-        if (id) prefetchChannelNow(id)
       },
       onChannelUp: () => {
         if (!playing) return
@@ -821,7 +739,7 @@ export default function App() {
       },
     })
     return uninstall
-  }, [playing, overlay, view, channels, settings.a11y.announceFocus, prefetchChannel])
+  }, [playing, overlay, view, settings.a11y.announceFocus])
 
   /* ---------------- player keys (remote only, no on-screen buttons) ------ */
   const [streamDelta, setStreamDelta] = useState(0)
@@ -1050,21 +968,6 @@ export default function App() {
     return () => clearInterval(id)
   }, [queue])
 
-  /* ---------------- network quality (auto 4K / 2K / 1080) ---------------- */
-  useEffect(() => {
-    let alive = true
-    const poll = async () => {
-      const info = await fetchNetwork()
-      if (alive) setNetwork(info)
-    }
-    void poll()
-    const id = setInterval(poll, 15000)
-    return () => {
-      alive = false
-      clearInterval(id)
-    }
-  }, [])
-
   /* ---------------- visible channels for the current view ---------------- */
   const rawVisibleChannels = useMemo(() => {
     if (view.name === 'home' || view.name === 'global' || view.name === 'movies' || view.name === 'series') return []
@@ -1124,6 +1027,52 @@ export default function App() {
     const sorted = Array.from(counts.keys()).sort((a, b) => (counts.get(b) || 0) - (counts.get(a) || 0))
     return { counts, list: ['all', ...sorted] }
   }, [movies])
+
+  const globalMovieGroups = useMemo(() => {
+    const groups = new Map<string, GlobalCinemaItem[]>()
+    for (const item of globalMovies) {
+      for (const category of item.industryCategories || []) {
+        if (category === 'World Cinema') continue
+        const list = groups.get(category) || []
+        list.push(item)
+        groups.set(category, list)
+      }
+    }
+    return [...groups.entries()].sort((a, b) => b[1].length - a[1].length)
+  }, [globalMovies])
+
+  const globalSeriesGroups = useMemo(() => {
+    const groups = new Map<string, GlobalCinemaItem[]>()
+    for (const item of globalSeries) {
+      for (const category of item.industryCategories || []) {
+        if (category === 'International Series') continue
+        const list = groups.get(category) || []
+        list.push(item)
+        groups.set(category, list)
+      }
+    }
+    return [...groups.entries()].sort((a, b) => b[1].length - a[1].length)
+  }, [globalSeries])
+
+  // Unique IDs prevent titles listed in multiple industry rails inflating totals.
+  const catalogueCounts = useMemo(() => {
+    const uniqueCount = (items: Array<{ id: string }>) => new Set(items.map((item) => item.id)).size
+    const animeMovies = anime.filter((item) => item.contentType === 'anime-movie')
+    const animeSeries = anime.filter((item) => item.contentType === 'anime-series')
+    const movieTotal = uniqueCount([...movies, ...globalMovies, ...animeMovies, ...cartoonMovies])
+    const seriesTotal = uniqueCount([...series, ...globalSeries, ...animeSeries, ...internationalTV, ...cartoons])
+    const liveChannels = boot?.totals.channels || 0
+    const musicChannels = songs.length
+    return {
+      liveChannels, movieBase: movies.length, globalMovies: globalMovies.length,
+      animeMovies: animeMovies.length, cartoonMovies: cartoonMovies.length, movieTotal,
+      seriesBase: series.length, globalSeries: globalSeries.length, animeSeries: animeSeries.length,
+      internationalTV: internationalTV.length, cartoonSeries: cartoons.length, seriesTotal,
+      musicChannels, vodTotal: movieTotal + seriesTotal,
+      allTotal: liveChannels + movieTotal + seriesTotal + musicChannels,
+      countries: boot?.totals.countries || 0, streamSources: boot?.totals.streams || 0,
+    }
+  }, [boot, movies, globalMovies, anime, cartoonMovies, series, globalSeries, internationalTV, cartoons, songs])
 
   const visibleMovies = useMemo(() => {
     if (movieGenre === 'all') return movies
@@ -1564,6 +1513,60 @@ export default function App() {
       />
 
       <main className="main" ref={mainRef} tabIndex={-1}>
+        {view.name === 'home' || view.name === 'global' ? (
+          <section className="row" aria-label="VYORA catalogue totals" style={{ display: 'flex', flexDirection: 'column', gap: 12, marginBottom: 24 }}>
+            <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
+              <h2 className="row-title">VYORA Global Catalogue</h2>
+              <span className="chip">All categories · unique title counts</span>
+            </div>
+            <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(145px, 1fr))', gap: 12 }}>
+              {[
+                ['All records', catalogueCounts.allTotal],
+                ['Live TV channels', catalogueCounts.liveChannels],
+                ['Movies', catalogueCounts.movieTotal],
+                ['Series & dramas', catalogueCounts.seriesTotal],
+                ['VOD total', catalogueCounts.vodTotal],
+                ['Music channels', catalogueCounts.musicChannels],
+                ['Stream sources', catalogueCounts.streamSources],
+                ['Countries', catalogueCounts.countries],
+              ].map(([label, count]) => (
+                <div key={String(label)} className="stat-card" style={{ padding: 16, borderRadius: 12, background: 'var(--surface, rgba(255,255,255,0.04))', border: '1px solid var(--border, rgba(255,255,255,0.08))' }}>
+                  <div style={{ fontSize: 12, opacity: 0.72 }}>{label}</div>
+                  <div style={{ fontSize: 24, fontWeight: 800, marginTop: 5 }}>{Number(count).toLocaleString()}</div>
+                </div>
+              ))}
+            </div>
+            <div style={{ fontSize: 12, opacity: 0.72 }}>
+              Movies: {catalogueCounts.movieBase.toLocaleString()} base · {catalogueCounts.globalMovies.toLocaleString()} global · {catalogueCounts.animeMovies.toLocaleString()} anime · {catalogueCounts.cartoonMovies.toLocaleString()} animated.{' '}
+              Series: {catalogueCounts.seriesBase.toLocaleString()} base · {catalogueCounts.globalSeries.toLocaleString()} global · {catalogueCounts.animeSeries.toLocaleString()} anime · {catalogueCounts.internationalTV.toLocaleString()} international dramas · {catalogueCounts.cartoonSeries.toLocaleString()} animated.
+            </div>
+            <details style={{ borderTop: '1px solid var(--border, rgba(255,255,255,0.08))', paddingTop: 10 }}>
+              <summary style={{ cursor: 'pointer', fontWeight: 700 }}>Live TV channel counts by category and country</summary>
+              <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 16, marginTop: 12 }}>
+                <div>
+                  <h3 style={{ margin: '0 0 8px' }}>Channel categories ({boot?.categories.length || 0})</h3>
+                  <div style={{ display: 'grid', gap: 6 }}>
+                    {(boot?.categories || []).slice().sort((a, b) => b.count - a.count).map((category) => (
+                      <div key={category.id} style={{ display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: 13 }}>
+                        <span>{category.name}</span><strong>{category.count.toLocaleString()}</strong>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div>
+                  <h3 style={{ margin: '0 0 8px' }}>Countries ({boot?.countries.length || 0})</h3>
+                  <div style={{ display: 'grid', gap: 6 }}>
+                    {(boot?.countries || []).slice().sort((a, b) => b.count - a.count).map((country) => (
+                      <div key={country.code} style={{ display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: 13 }}>
+                        <span>{country.flag} {country.name}</span><strong>{country.count.toLocaleString()}</strong>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </details>
+          </section>
+        ) : null}
         {view.name === 'home' ? (
           <>
             <section className="cinema-hero" aria-label="Featured Cinema Spotlight">
@@ -1595,7 +1598,7 @@ export default function App() {
 
                   <p className="cinema-hero-desc">
                     {currentSpotlight
-                      ? `${currentSpotlight.network || currentSpotlight.owner || 'Premium live streaming'} • Instant zero-buffer dual-lane turbo playback with dynamic failover.`
+                      ? `${currentSpotlight.network || currentSpotlight.owner || 'Premium live streaming'} • Provider-owned playback; availability depends on the selected source.`
                       : t('tagline')}
                   </p>
 
@@ -1721,7 +1724,6 @@ export default function App() {
                       country={countryByCode.get(ch.country)}
                       onPlay={play}
                       onFavourite={toggleFavourite}
-                      onPrefetch={prefetchChannelNow}
                       status={statusOf(statuses, ch.id)}
                       favourite={favourites.includes(ch.id)}
                     />
@@ -2148,7 +2150,6 @@ export default function App() {
                         country={countryByCode.get(ch.country)}
                         onPlay={play}
                         onFavourite={toggleFavourite}
-                        onPrefetch={prefetchChannelNow}
                         status={statusOf(statuses, ch.id)}
                         favourite={favourites.includes(ch.id)}
                       />
@@ -2222,7 +2223,6 @@ export default function App() {
                       channel={ch}
                       country={countryByCode.get(ch.country)}
                       onPlay={play}
-                      onPrefetch={prefetchChannelNow}
                       status={statusOf(statuses, ch.id)}
                     />
                   ))}
@@ -2276,6 +2276,8 @@ export default function App() {
               </section>
             ) : null}
 
+            {/* VOD catalogues are grouped in Movies and Series views; live channels stay separate. */}
+
             {songs.length > 0 && homeCategoryFilter === 'all' ? (
               <section className="row">
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
@@ -2299,7 +2301,6 @@ export default function App() {
                       country={countryByCode.get(ch.country)}
                       onPlay={play}
                       onFavourite={toggleFavourite}
-                      onPrefetch={prefetchChannelNow}
                       status={statusOf(statuses, ch.id)}
                       favourite={favourites.includes(ch.id)}
                     />
@@ -2425,6 +2426,31 @@ export default function App() {
                 </button>
               </div>
             ) : null}
+
+            {globalMovieGroups.map(([category, items]) => <div key={category} className="row">
+              <h2 className="row-title">{category} Movies <span className="chip">{items.length}</span></h2>
+              <div className="grid grid-movies">{items.slice(0, catalogShownCount).map((item) => <a key={item.id} className="movie-card" href={item.metadataUrl} onClick={(event) => { event.preventDefault(); setSelectedCatalogItem(item as unknown as Record<string, any>) }} style={{ color: 'inherit', textDecoration: 'none' }}>
+                <div className="movie-poster-wrap">{item.poster ? <img className="movie-poster" src={item.poster} alt={item.title} loading="lazy" /> : <div className="movie-poster" />}<span className="movie-quality">{item.releaseYear || 'FILM'}</span></div>
+                <div className="movie-card-info"><div className="movie-card-title">{item.title}</div><div className="movie-card-meta">{item.releaseYear || '—'} · {(item.countries || []).slice(0,2).join(', ')}</div></div>
+              </a>)}</div>
+              {items.length > catalogShownCount ? <div className="loader-anchor"><button className="btn btn-primary load-more" data-focusable onClick={() => setCatalogShownCount((n) => n + 48)}>Load more ({Math.min(catalogShownCount, items.length)}/{items.length})</button></div> : null}
+            </div>)}
+            {anime.some((item) => item.contentType === 'anime-movie') ? <div className="row">
+              <h2 className="row-title">Anime Movies <span className="chip">{anime.filter((item) => item.contentType === 'anime-movie').length}</span></h2>
+              <div className="grid grid-movies">{anime.filter((item) => item.contentType === 'anime-movie').slice(0, catalogShownCount).map((item) => <a key={item.id} className="movie-card" href={item.metadataUrl} onClick={(event) => { event.preventDefault(); setSelectedCatalogItem(item as unknown as Record<string, any>) }} style={{ color: 'inherit', textDecoration: 'none' }}>
+                <div className="movie-poster-wrap">{item.poster ? <img className="movie-poster" src={item.poster} alt={item.title} loading="lazy" /> : <div className="movie-poster" />}<span className="movie-quality">{item.seasonYear || 'ANIME'}</span></div>
+                <div className="movie-card-info"><div className="movie-card-title">{item.title}</div><div className="movie-card-meta">{item.format || 'Anime Film'} · {item.seasonYear || '—'}</div></div>
+              </a>)}</div>
+              {anime.filter((item) => item.contentType === 'anime-movie').length > catalogShownCount ? <div className="loader-anchor"><button className="btn btn-primary load-more" data-focusable onClick={() => setCatalogShownCount((n) => n + 48)}>Load more ({Math.min(catalogShownCount, anime.filter((item) => item.contentType === 'anime-movie').length)}/{anime.filter((item) => item.contentType === 'anime-movie').length})</button></div> : null}
+            </div> : null}
+            {cartoonMovies.length ? <div className="row">
+              <h2 className="row-title">Cartoon & Animated Movies <span className="chip">{cartoonMovies.length}</span></h2>
+              <div className="grid grid-movies">{cartoonMovies.slice(0, catalogShownCount).map((item) => <a key={item.id} className="movie-card" href={item.metadataUrl} onClick={(event) => { event.preventDefault(); setSelectedCatalogItem(item as unknown as Record<string, any>) }} style={{ color: 'inherit', textDecoration: 'none' }}>
+                <div className="movie-poster-wrap">{item.poster ? <img className="movie-poster" src={item.poster} alt={item.title} loading="lazy" /> : <div className="movie-poster" />}<span className="movie-quality">{item.releaseYear || 'ANIMATION'}</span></div>
+                <div className="movie-card-info"><div className="movie-card-title">{item.title}</div><div className="movie-card-meta">{item.releaseYear || '—'} · {item.country || 'Animation'}</div></div>
+              </a>)}</div>
+              {cartoonMovies.length > catalogShownCount ? <div className="loader-anchor"><button className="btn btn-primary load-more" data-focusable onClick={() => setCatalogShownCount((n) => n + 48)}>Load more ({Math.min(catalogShownCount, cartoonMovies.length)}/{cartoonMovies.length})</button></div> : null}
+            </div> : null}
           </section>
         ) : null}
 
@@ -2513,6 +2539,39 @@ export default function App() {
                 ))}
               </div>
             )}
+
+            {globalSeriesGroups.map(([category, items]) => <div key={category} className="row">
+              <h2 className="row-title">{category} Series <span className="chip">{items.length}</span></h2>
+              <div className="grid grid-movies">{items.slice(0, catalogShownCount).map((item) => <a key={item.id} className="movie-card" href={item.metadataUrl} onClick={(event) => { event.preventDefault(); setSelectedCatalogItem(item as unknown as Record<string, any>) }} style={{ color: 'inherit', textDecoration: 'none' }}>
+                <div className="movie-poster-wrap">{item.poster ? <img className="movie-poster" src={item.poster} alt={item.title} loading="lazy" /> : <div className="movie-poster" />}<span className="movie-quality">{item.releaseYear || 'TV'}</span></div>
+                <div className="movie-card-info"><div className="movie-card-title">{item.title}</div><div className="movie-card-meta">{item.releaseYear || '—'} · {(item.countries || []).slice(0,2).join(', ')}</div></div>
+              </a>)}</div>
+              {items.length > catalogShownCount ? <div className="loader-anchor"><button className="btn btn-primary load-more" data-focusable onClick={() => setCatalogShownCount((n) => n + 48)}>Load more ({Math.min(catalogShownCount, items.length)}/{items.length})</button></div> : null}
+            </div>)}
+            {anime.some((item) => item.contentType === 'anime-series') ? <div className="row">
+              <h2 className="row-title">Anime Series <span className="chip">{anime.filter((item) => item.contentType === 'anime-series').length}</span></h2>
+              <div className="grid grid-movies">{anime.filter((item) => item.contentType === 'anime-series').slice(0, catalogShownCount).map((item) => <a key={item.id} className="movie-card" href={item.metadataUrl} onClick={(event) => { event.preventDefault(); setSelectedCatalogItem(item as unknown as Record<string, any>) }} style={{ color: 'inherit', textDecoration: 'none' }}>
+                <div className="movie-poster-wrap">{item.poster ? <img className="movie-poster" src={item.poster} alt={item.title} loading="lazy" /> : <div className="movie-poster" />}<span className="movie-quality">{item.seasonYear || 'ANIME'}</span></div>
+                <div className="movie-card-info"><div className="movie-card-title">{item.title}</div><div className="movie-card-meta">{item.format || 'Anime'} · {item.seasonYear || '—'}</div></div>
+              </a>)}</div>
+              {anime.filter((item) => item.contentType === 'anime-series').length > catalogShownCount ? <div className="loader-anchor"><button className="btn btn-primary load-more" data-focusable onClick={() => setCatalogShownCount((n) => n + 48)}>Load more ({Math.min(catalogShownCount, anime.filter((item) => item.contentType === 'anime-series').length)}/{anime.filter((item) => item.contentType === 'anime-series').length})</button></div> : null}
+            </div> : null}
+            {internationalTV.length ? <div className="row">
+              <h2 className="row-title">International TV & Dramas <span className="chip">{internationalTV.length}</span></h2>
+              <div className="grid grid-movies">{internationalTV.slice(0, catalogShownCount).map((item) => <a key={item.id} className="movie-card" href={item.metadataUrl} onClick={(event) => { event.preventDefault(); setSelectedCatalogItem(item as unknown as Record<string, any>) }} style={{ color: 'inherit', textDecoration: 'none' }}>
+                <div className="movie-poster-wrap">{item.poster ? <img className="movie-poster" src={item.poster} alt={item.title} loading="lazy" /> : <div className="movie-poster" />}<span className="movie-quality">{item.releaseYear || 'SERIES'}</span></div>
+                <div className="movie-card-info"><div className="movie-card-title">{item.title}</div><div className="movie-card-meta">{item.releaseYear || '—'} · {item.country || item.language || item.network || 'International'}</div></div>
+              </a>)}</div>
+              {internationalTV.length > catalogShownCount ? <div className="loader-anchor"><button className="btn btn-primary load-more" data-focusable onClick={() => setCatalogShownCount((n) => n + 48)}>Load more ({Math.min(catalogShownCount, internationalTV.length)}/{internationalTV.length})</button></div> : null}
+            </div> : null}
+            {cartoons.length ? <div className="row">
+              <h2 className="row-title">Cartoon & Animated Series <span className="chip">{cartoons.length}</span></h2>
+              <div className="grid grid-movies">{cartoons.slice(0, catalogShownCount).map((item) => <a key={item.id} className="movie-card" href={item.metadataUrl} onClick={(event) => { event.preventDefault(); setSelectedCatalogItem(item as unknown as Record<string, any>) }} style={{ color: 'inherit', textDecoration: 'none' }}>
+                <div className="movie-poster-wrap">{item.poster ? <img className="movie-poster" src={item.poster} alt={item.title} loading="lazy" /> : <div className="movie-poster" />}<span className="movie-quality">{item.releaseYear || 'CARTOON'}</span></div>
+                <div className="movie-card-info"><div className="movie-card-title">{item.title}</div><div className="movie-card-meta">{item.releaseYear || '—'} · {item.network || item.language || 'Animation'}</div></div>
+              </a>)}</div>
+              {cartoons.length > catalogShownCount ? <div className="loader-anchor"><button className="btn btn-primary load-more" data-focusable onClick={() => setCatalogShownCount((n) => n + 48)}>Load more ({Math.min(catalogShownCount, cartoons.length)}/{cartoons.length})</button></div> : null}
+            </div> : null}
           </section>
         ) : null}
 
@@ -2604,7 +2663,6 @@ export default function App() {
                     country={countryByCode.get(ch.country)}
                     onPlay={play}
                     onFavourite={toggleFavourite}
-                    onPrefetch={prefetchChannelNow}
                     status={statusOf(statuses, ch.id)}
                     favourite={favourites.includes(ch.id)}
                   />
@@ -2641,7 +2699,6 @@ export default function App() {
                     country={countryByCode.get(ch.country)}
                     onPlay={play}
                     onFavourite={toggleFavourite}
-                    onPrefetch={prefetchChannelNow}
                       status={statusOf(statuses, ch.id)}
                     favourite={favourites.includes(ch.id)}
                   />
@@ -2754,7 +2811,6 @@ export default function App() {
                               country={c}
                               onPlay={play}
                               onFavourite={toggleFavourite}
-                              onPrefetch={prefetchChannelNow}
                       status={statusOf(statuses, ch.id)}
                               favourite={favourites.includes(ch.id)}
                             />
@@ -2805,7 +2861,6 @@ export default function App() {
                     country={countryByCode.get(ch.country)}
                     onPlay={play}
                     onFavourite={toggleFavourite}
-                    onPrefetch={prefetchChannelNow}
                       status={statusOf(statuses, ch.id)}
                     favourite={favourites.includes(ch.id)}
                   />
@@ -2934,7 +2989,6 @@ export default function App() {
                     country={countryByCode.get(ch.country)}
                     onPlay={play}
                     onFavourite={toggleFavourite}
-                    onPrefetch={prefetchChannelNow}
                     status={statusOf(statuses, ch.id)}
                     favourite={favourites.includes(ch.id)}
                   />
@@ -3282,7 +3336,7 @@ export default function App() {
           t={t}
           settings={settings}
           setSettings={setSettings}
-          mode={isNative ? 'Android TV app' : currentMode()}
+          mode={isNative ? 'Android app' : currentMode()}
           version={APP_VERSION}
           totals={boot?.totals}
           theme={theme}
@@ -3312,6 +3366,44 @@ export default function App() {
           onClose={() => setOverlay('none')}
           t={t}
         />
+      ) : null}
+
+      {selectedCatalogItem ? (
+        <div className="episodes-modal-backdrop" onClick={() => setSelectedCatalogItem(null)}>
+          <section className="episodes-modal" role="dialog" aria-modal="true" aria-label={String(selectedCatalogItem.title || 'Title details')} onClick={(event) => event.stopPropagation()}>
+            <div className="episodes-modal-header">
+              <div className="episodes-modal-title"><Icon name="clapperboard" size={22} /> {String(selectedCatalogItem.title || 'Title details')}</div>
+              <button className="episodes-modal-close" data-focusable onClick={() => setSelectedCatalogItem(null)} aria-label="Close details"><Icon name="close" size={18} /></button>
+            </div>
+            <div className="episodes-list" style={{ padding: 18, gap: 12 }}>
+              {selectedCatalogItem.poster ? <img src={String(selectedCatalogItem.poster)} alt="" style={{ width: 150, maxHeight: 220, objectFit: 'cover', borderRadius: 10 }} /> : null}
+              {selectedCatalogItem.description ? <p style={{ color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0 }}>{String(selectedCatalogItem.description).replace(/<[^>]*>/g, ' ').slice(0, 1600)}</p> : null}
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: 10 }}>
+                {([
+                  ['Release', selectedCatalogItem.releaseDate || selectedCatalogItem.premiered || selectedCatalogItem.seasonYear || selectedCatalogItem.releaseYear],
+                  ['Type', selectedCatalogItem.contentType || selectedCatalogItem.format],
+                  ['Country', selectedCatalogItem.country || (Array.isArray(selectedCatalogItem.countries) ? selectedCatalogItem.countries.join(', ') : '')],
+                  ['Language', selectedCatalogItem.language],
+                  ['Genre', Array.isArray(selectedCatalogItem.genres) ? selectedCatalogItem.genres.join(', ') : selectedCatalogItem.genre],
+                  ['Status', selectedCatalogItem.status],
+                  ['Episodes', selectedCatalogItem.episodes],
+                  ['Score', selectedCatalogItem.averageScore ? (Number(selectedCatalogItem.averageScore) / 10).toFixed(1) + '/10' : selectedCatalogItem.rating],
+                  ['Network', selectedCatalogItem.network],
+                  ['Source', selectedCatalogItem.source],
+                ] as Array<[string, unknown]>).filter(([, value]) => value !== undefined && value !== null && value !== '').map(([label, value]) => (
+                  <div key={label} style={{ padding: 10, borderRadius: 8, background: 'var(--surface-secondary, rgba(127,127,127,.10))' }}>
+                    <div style={{ fontSize: 11, opacity: .65, marginBottom: 4 }}>{label}</div>
+                    <div style={{ fontSize: 13, overflowWrap: 'anywhere' }}>{String(value)}</div>
+                  </div>
+                ))}
+              </div>
+              <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                {selectedCatalogItem.metadataUrl ? <a className="btn btn-primary" href={String(selectedCatalogItem.metadataUrl)} target="_blank" rel="noreferrer">Open full source details ↗</a> : null}
+                <span className="chip">Metadata only · playback depends on a licensed source</span>
+              </div>
+            </div>
+          </section>
+        </div>
       ) : null}
 
       {selectedSeries ? (
@@ -3351,62 +3443,7 @@ export default function App() {
       ) : null}
 
       {playing ? (
-        <PlayerOverlay
-          channel={playing}
-          country={countryByCode.get(playing.country)}
-          channels={currentChannelList()}
-          t={t}
-          audioDescription={settings.a11y.audioDescription}
-          filterSummary={filterSummary}
-          statuses={statuses}
-          networkQuality={network.quality}
-          networkMaxLevel={network.maxLevel ?? 0}
-          networkKbps={network.kbps ?? 0}
-          drawer={drawerOpen}
-          onDrawer={setDrawerOpen}
-          onExit={closePlayer}
-          onSwitch={(ch) => play(ch)}
-          onCycleStream={() => undefined}
-          onQueue={addToQueue}
-          autoSkipOffline={settings.autoSkipOffline ?? false}
-          assignedPlayerId={
-            playing.id.startsWith('download-')
-              ? settings.downloadsPlayer || settings.defaultPlayer || 'internal'
-              : playing.categories?.includes('movies')
-                ? settings.moviesPlayer || settings.defaultPlayer || 'internal'
-                : playing.categories?.includes('series')
-                  ? settings.seriesPlayer || settings.defaultPlayer || 'internal'
-                  : settings.channelsPlayer || settings.defaultPlayer || 'internal'
-          }
-          assignedPlayerName={
-            TOP_STREAMING_PLAYERS.find((p) => p.id === (
-              playing.id.startsWith('download-') ? settings.downloadsPlayer || settings.defaultPlayer || 'internal'
-                : playing.categories?.includes('movies') ? settings.moviesPlayer || settings.defaultPlayer || 'internal'
-                  : playing.categories?.includes('series') ? settings.seriesPlayer || settings.defaultPlayer || 'internal'
-                    : settings.channelsPlayer || settings.defaultPlayer || 'internal'
-            ))?.name
-          }
-          assignedPlayerBadge={
-            TOP_STREAMING_PLAYERS.find((p) => p.id === (
-              playing.id.startsWith('download-') ? settings.downloadsPlayer || settings.defaultPlayer || 'internal'
-                : playing.categories?.includes('movies') ? settings.moviesPlayer || settings.defaultPlayer || 'internal'
-                  : playing.categories?.includes('series') ? settings.seriesPlayer || settings.defaultPlayer || 'internal'
-                    : settings.channelsPlayer || settings.defaultPlayer || 'internal'
-            ))?.badge
-          }
-          onSelectPlayer={(playerId) => {
-            const key = playing.id.startsWith('download-')
-              ? 'downloadsPlayer'
-              : playing.categories?.includes('movies')
-                ? 'moviesPlayer'
-                : playing.categories?.includes('series')
-                  ? 'seriesPlayer'
-                  : 'channelsPlayer'
-            const updated = { ...settings, [key]: playerId }
-            setSettings(updated)
-            try { localStorage.setItem('vyora.settings', JSON.stringify(updated)) } catch {}
-          }}
-        />
+        <PlayerOverlay channel={playing} onExit={closePlayer} />
       ) : null}
     </div>
   )

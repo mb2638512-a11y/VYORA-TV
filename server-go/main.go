@@ -478,6 +478,190 @@ func main() {
 				writeJSON(w, http.StatusNotFound, map[string]string{"error": "vod-index-not-found"})
 			}
 
+		case path == "/vod/global-cinema":
+			globalCinemaPath := filepath.Join(dataDir, "vod", "global-cinema.json")
+			data, err := os.ReadFile(globalCinemaPath)
+			if err != nil { writeJSON(w, http.StatusOK, map[string]interface{}{"total": 0, "items": []interface{}{}, "generatedAt": nil}); return }
+			var catalogue map[string]interface{}
+			if err := json.Unmarshal(data, &catalogue); err != nil { writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "invalid-global-cinema-catalog"}); return }
+			kind := strings.ToLower(r.URL.Query().Get("type")); if kind == "" { kind = "movie" }
+			key := "movies"; if kind == "series" { key = "series" }
+			items, _ := catalogue[key].([]interface{})
+			industry := strings.ToLower(strings.TrimSpace(r.URL.Query().Get("industry")))
+			genre := strings.ToLower(strings.TrimSpace(r.URL.Query().Get("genre")))
+			query := strings.ToLower(strings.TrimSpace(r.URL.Query().Get("q")))
+			limit, _ := strconv.Atoi(r.URL.Query().Get("limit")); if limit <= 0 || limit > 10000 { limit = 10000 }
+			filtered := make([]interface{}, 0, len(items))
+			for _, raw := range items {
+				item, ok := raw.(map[string]interface{}); if !ok { continue }
+				categories, _ := item["industryCategories"].([]interface{}); genres, _ := item["genres"].([]interface{})
+				if industry != "" { matched := false; for _, value := range categories { if strings.ToLower(fmt.Sprint(value)) == industry { matched = true; break } }; if !matched { continue } }
+				if genre != "" { matched := false; for _, value := range genres { if strings.Contains(strings.ToLower(fmt.Sprint(value)), genre) { matched = true; break } }; if !matched { continue } }
+				if query != "" { parts := []string{fmt.Sprint(item["title"]), fmt.Sprint(item["description"])}; for _, field := range []string{"countries", "languages", "industryCategories"} { if values, ok := item[field].([]interface{}); ok { for _, value := range values { parts = append(parts, fmt.Sprint(value)) } } }; if !strings.Contains(strings.ToLower(strings.Join(parts, " ")), query) { continue } }
+				filtered = append(filtered, item); if len(filtered) >= limit { break }
+			}
+			writeJSON(w, http.StatusOK, map[string]interface{}{"type": kind, "total": len(filtered), "catalogueTotal": len(items), "items": filtered, "generatedAt": catalogue["generatedAt"]})
+			return
+		case path == "/vod/anime" || path == "/vod/anime/upcoming":
+			animePath := filepath.Join(dataDir, "vod", "anime.json")
+			data, err := os.ReadFile(animePath)
+			if err != nil {
+				writeJSON(w, http.StatusNotFound, map[string]string{"error": "anime-catalog-not-found"})
+				return
+			}
+			var catalogue struct { Items []map[string]interface{} `json:"items"` }
+			if err := json.Unmarshal(data, &catalogue); err != nil {
+				writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "invalid-anime-catalog"})
+				return
+			}
+			kind := strings.ToLower(r.URL.Query().Get("type"))
+			genre := strings.ToLower(r.URL.Query().Get("genre"))
+			search := strings.ToLower(strings.TrimSpace(r.URL.Query().Get("q")))
+			limit := 0
+			if n, err := strconv.Atoi(r.URL.Query().Get("limit")); err == nil && n > 0 { limit = n }
+			items := make([]map[string]interface{}, 0, len(catalogue.Items))
+			for _, item := range catalogue.Items {
+				contentType, _ := item["contentType"].(string)
+				if (path == "/vod/anime/upcoming" || kind == "upcoming") {
+					next, ok := item["nextEpisode"].(map[string]interface{})
+					if !ok || next["airingAt"] == nil { continue }
+				} else if kind != "" && kind != "all" && !strings.EqualFold(contentType, kind) { continue }
+				if genre != "" && genre != "all" {
+					matched := false
+					if genres, ok := item["genres"].([]interface{}); ok { for _, g := range genres { if gs, ok := g.(string); ok && strings.Contains(strings.ToLower(gs), genre) { matched = true; break } } }
+					if !matched { continue }
+				}
+				if search != "" {
+					title, _ := item["title"].(string); desc, _ := item["description"].(string)
+					if !strings.Contains(strings.ToLower(title+" "+desc), search) { continue }
+				}
+				items = append(items, item)
+				if limit > 0 && len(items) >= limit { break }
+			}
+			var meta map[string]interface{}; _ = json.Unmarshal(data, &meta)
+			writeJSON(w, http.StatusOK, map[string]interface{}{"total": len(items), "items": items, "generatedAt": meta["generatedAt"]})
+			return
+
+		case path == "/vod/cartoons" || path == "/vod/cartoons/upcoming":
+			cartoonsPath := filepath.Join(dataDir, "vod", "cartoons.json")
+			data, err := os.ReadFile(cartoonsPath)
+			if err != nil {
+				writeJSON(w, http.StatusNotFound, map[string]string{"error": "cartoon-catalog-not-found"})
+				return
+			}
+			var catalogue struct { Items []map[string]interface{} `json:"items"` }
+			if err := json.Unmarshal(data, &catalogue); err != nil {
+				writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "invalid-cartoon-catalog"})
+				return
+			}
+			kind := strings.ToLower(r.URL.Query().Get("type"))
+			genre := strings.ToLower(r.URL.Query().Get("genre"))
+			search := strings.ToLower(strings.TrimSpace(r.URL.Query().Get("q")))
+			limit := 0
+			if n, err := strconv.Atoi(r.URL.Query().Get("limit")); err == nil && n > 0 { limit = n }
+			items := make([]map[string]interface{}, 0, len(catalogue.Items))
+			for _, item := range catalogue.Items {
+				contentType, _ := item["contentType"].(string)
+				if (path == "/vod/cartoons/upcoming" || kind == "upcoming") {
+					next, ok := item["nextEpisode"].(map[string]interface{})
+					if !ok || next["airingAt"] == nil { continue }
+				} else if kind != "" && kind != "all" && !strings.EqualFold(contentType, kind) { continue }
+				if genre != "" && genre != "all" {
+					matched := false
+					if genres, ok := item["genres"].([]interface{}); ok { for _, g := range genres { if gs, ok := g.(string); ok && strings.Contains(strings.ToLower(gs), genre) { matched = true; break } } }
+					if !matched { continue }
+				}
+				if search != "" {
+					title, _ := item["title"].(string); desc, _ := item["description"].(string)
+					if !strings.Contains(strings.ToLower(title+" "+desc), search) { continue }
+				}
+				items = append(items, item)
+				if limit > 0 && len(items) >= limit { break }
+			}
+			var meta map[string]interface{}; _ = json.Unmarshal(data, &meta)
+			writeJSON(w, http.StatusOK, map[string]interface{}{"total": len(items), "items": items, "generatedAt": meta["generatedAt"]})
+			return
+
+		case path == "/vod/international-tv" || path == "/vod/international-tv/upcoming":
+			internationalTVPath := filepath.Join(dataDir, "vod", "international-tv.json")
+			data, err := os.ReadFile(internationalTVPath)
+			if err != nil {
+				writeJSON(w, http.StatusNotFound, map[string]string{"error": "international-tv-catalog-not-found"})
+				return
+			}
+			var catalogue struct { Items []map[string]interface{} `json:"items"` }
+			if err := json.Unmarshal(data, &catalogue); err != nil {
+				writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "invalid-international-tv-catalog"})
+				return
+			}
+			kind := strings.ToLower(r.URL.Query().Get("type"))
+			genre := strings.ToLower(r.URL.Query().Get("genre"))
+			search := strings.ToLower(strings.TrimSpace(r.URL.Query().Get("q")))
+			limit := 0
+			if n, err := strconv.Atoi(r.URL.Query().Get("limit")); err == nil && n > 0 { limit = n }
+			items := make([]map[string]interface{}, 0, len(catalogue.Items))
+			for _, item := range catalogue.Items {
+				contentType, _ := item["contentType"].(string)
+				if (path == "/vod/international-tv/upcoming" || kind == "upcoming") {
+					next, ok := item["nextEpisode"].(map[string]interface{})
+					if !ok || next["airingAt"] == nil { continue }
+				} else if kind != "" && kind != "all" && !strings.EqualFold(contentType, kind) { continue }
+				if genre != "" && genre != "all" {
+					matched := false
+					if genres, ok := item["genres"].([]interface{}); ok { for _, g := range genres { if gs, ok := g.(string); ok && strings.Contains(strings.ToLower(gs), genre) { matched = true; break } } }
+					if !matched { continue }
+				}
+				if search != "" {
+					title, _ := item["title"].(string); desc, _ := item["description"].(string)
+					if !strings.Contains(strings.ToLower(title+" "+desc), search) { continue }
+				}
+				items = append(items, item)
+				if limit > 0 && len(items) >= limit { break }
+			}
+			var meta map[string]interface{}; _ = json.Unmarshal(data, &meta)
+			writeJSON(w, http.StatusOK, map[string]interface{}{"total": len(items), "items": items, "generatedAt": meta["generatedAt"]})
+			return
+
+		case path == "/vod/cartoon-movies" || path == "/vod/cartoon-movies/upcoming":
+			cartoonMoviesPath := filepath.Join(dataDir, "vod", "cartoon-movies.json")
+			data, err := os.ReadFile(cartoonMoviesPath)
+			if err != nil {
+				writeJSON(w, http.StatusNotFound, map[string]string{"error": "cartoon-movie-catalog-not-found"})
+				return
+			}
+			var catalogue struct { Items []map[string]interface{} `json:"items"` }
+			if err := json.Unmarshal(data, &catalogue); err != nil {
+				writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "invalid-cartoon-movie-catalog"})
+				return
+			}
+			kind := strings.ToLower(r.URL.Query().Get("type"))
+			genre := strings.ToLower(r.URL.Query().Get("genre"))
+			search := strings.ToLower(strings.TrimSpace(r.URL.Query().Get("q")))
+			limit := 0
+			if n, err := strconv.Atoi(r.URL.Query().Get("limit")); err == nil && n > 0 { limit = n }
+			items := make([]map[string]interface{}, 0, len(catalogue.Items))
+			for _, item := range catalogue.Items {
+				contentType, _ := item["contentType"].(string)
+				if (path == "/vod/cartoon-movies/upcoming" || kind == "upcoming") {
+					next, ok := item["nextEpisode"].(map[string]interface{})
+					if !ok || next["airingAt"] == nil { continue }
+				} else if kind != "" && kind != "all" && !strings.EqualFold(contentType, kind) { continue }
+				if genre != "" && genre != "all" {
+					matched := false
+					if genres, ok := item["genres"].([]interface{}); ok { for _, g := range genres { if gs, ok := g.(string); ok && strings.Contains(strings.ToLower(gs), genre) { matched = true; break } } }
+					if !matched { continue }
+				}
+				if search != "" {
+					title, _ := item["title"].(string); desc, _ := item["description"].(string)
+					if !strings.Contains(strings.ToLower(title+" "+desc), search) { continue }
+				}
+				items = append(items, item)
+				if limit > 0 && len(items) >= limit { break }
+			}
+			var meta map[string]interface{}; _ = json.Unmarshal(data, &meta)
+			writeJSON(w, http.StatusOK, map[string]interface{}{"total": len(items), "items": items, "generatedAt": meta["generatedAt"]})
+			return
+
 		case path == "/vod/movies":
 			moviesPath := filepath.Join(dataDir, "vod", "movies.json")
 			if data, err := os.ReadFile(moviesPath); err == nil {

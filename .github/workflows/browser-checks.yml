@@ -23,6 +23,8 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      - name: Test live-channel health state coverage
+        run: node --test server/test/*.test.js
       - name: Validate stream audit script syntax
         run: node --check scripts/audit-streams.mjs
       - name: Validate AllSiteHub audit script syntax and catalogue
@@ -64,12 +66,6 @@ jobs:
         with:
           packages: "platforms;android-36"
           accept-android-sdk-licenses: true
-      - name: Download pinned Media3 DASH module
-        shell: bash
-        run: |
-          set -euo pipefail
-          curl -fsSL 'https://dl.google.com/dl/android/maven2/androidx/media3/media3-exoplayer-dash/1.4.1/media3-exoplayer-dash-1.4.1.aar' \
-            -o android/libs/media3-exoplayer-dash-1.4.1.aar
       - name: Extract AAR class libraries
         shell: bash
         run: |
