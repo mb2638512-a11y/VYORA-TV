@@ -61,7 +61,7 @@ async function main() {
   const byId = new Map()
   for (const row of bindings) {
     const uri = field(row, 'item')
-    const qid = uri && uri.match(/\/(Q\\d+)$/)?.[1]
+    const qid = uri && uri.match(/\/(Q\d+)$/)?.[1]
     const title = field(row, 'itemLabel')
     if (!qid || !title) continue
     const releaseDate = field(row, 'releaseDate')
