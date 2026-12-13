@@ -19,7 +19,7 @@ export function PlayerOverlay({ channel, onExit }: Props) {
   const providerEmbed = useMemo(() => {
     if (!stream?.url) return false
     return Boolean(
-      (stream as any).embed ||
+      stream.embed ||
       /(\/embed\/|autoembed|vidsrc|vidlink|multiembed|player\\.php)/i.test(stream.url),
     )
   }, [stream])
