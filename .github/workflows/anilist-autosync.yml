@@ -1,0 +1,45 @@
+name: VYORA AniList metadata auto-sync
+
+on:
+  workflow_dispatch:
+    inputs:
+      max_pages:
+        description: Maximum pages per sort (25 entries per page)
+        required: false
+        default: "8"
+  schedule:
+    - cron: "17 3 * * *"
+  push:
+    branches:
+      - feature/anilist-autosync
+    paths:
+      - scripts/sync-anilist.mjs
+      - .github/workflows/anilist-autosync.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vyora-anilist-catalog
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Fetch public AniList metadata and update mirrors
+        env:
+          ANILIST_MAX_PAGES: ${{ github.event.inputs.max_pages || '8' }}
+        run: node scripts/sync-anilist.mjs
+      - name: Commit refreshed anime catalogue
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add server/data/vod/anime.json web/public/data/vod/anime.json web/dist/data/vod/anime.json android/app/assets/data/vod/anime.json
+          git diff --cached --quiet || git commit -m "chore(vod): sync AniList anime metadata"
+          git push
