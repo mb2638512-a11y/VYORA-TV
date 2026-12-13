@@ -1206,9 +1206,12 @@ export function PlayerOverlay({
                       onClick={() => {
                         triedRef.current.clear()
                         triedRef.current.add(idx)
+                        cycleCountRef.current = 0
+                        networkFailsRef.current = 0
                         setStreamIndex(idx)
                         setStatus('loading')
                         setOffline(false)
+                        setRetryNonce((n) => n + 1)
                         setToast(`Testing Source #${idx + 1}${s.label ? ' (' + s.label + ')' : ''}`)
                         window.setTimeout(() => setToast(''), 2200)
                       }}
@@ -1226,8 +1229,15 @@ export function PlayerOverlay({
                 data-focusable
                 onClick={() => {
                   triedRef.current.clear()
+                  triedRef.current.add(streamIndex)
+                  cycleCountRef.current = 0
+                  networkFailsRef.current = 0
+                  attemptRef.current = 0
                   setStatus('loading')
                   setOffline(false)
+                  // Changing only React status does not restart the media effect;
+                  // bump its nonce so Retry really reloads the selected source.
+                  setRetryNonce((n) => n + 1)
                 }}
               >
                 <Icon name="refresh" size={18} /> {t('retry')}
