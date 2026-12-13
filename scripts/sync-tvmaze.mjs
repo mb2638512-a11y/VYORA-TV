@@ -93,7 +93,7 @@ async function main() {
     policy: 'Metadata only. No unauthorized playback URLs are created.',
     items,
   }
-  const json = JSON.stringify(payload, null, 2) + '\\n'
+  const json = JSON.stringify(payload, null, 2) + '\n'
   for (const relative of MIRRORS) {
     const target = path.join(ROOT, relative)
     await fs.mkdir(path.dirname(target), { recursive: true })
