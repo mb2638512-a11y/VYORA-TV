@@ -12,6 +12,11 @@ VYORA keeps discovery metadata separate from playback providers. A title appeari
 - The sync queries public, non-adult anime metadata only.
 - It merges records by AniList ID rather than replacing the catalogue, refreshing release-date, updated-time and popularity feeds so the catalogue can grow over successive runs.
 
+### Animated feature films — Wikidata
+- Public Wikidata Query Service endpoint: https://query.wikidata.org and its current QLever endpoint: https://query-next.wikidata.org/sparql
+- Uses Wikidata animated-film and animated-feature-film classes, excluding records explicitly classified as anime or Japanese-origin.
+- Structured Wikidata data is CC0. Wikimedia Commons artwork is linked separately and may carry its own file license.
+
 ### Animated TV series — TVmaze
 - Public REST endpoint: https://api.tvmaze.com
 - Documentation and licensing: https://www.tvmaze.com/api
@@ -32,6 +37,10 @@ Each sync writes the same catalogue to:
 - `web/public/data/vod/cartoons.json`
 - `web/dist/data/vod/cartoons.json`
 - `android/app/assets/data/vod/cartoons.json`
+- `server/data/vod/cartoon-movies.json`
+- `web/public/data/vod/cartoon-movies.json`
+- `web/dist/data/vod/cartoon-movies.json`
+- `android/app/assets/data/vod/cartoon-movies.json`
 - `server/data/vod/tvmaze-state.json` (resumable scan/update cursor)
 
 ## API routes
@@ -41,6 +50,7 @@ Each sync writes the same catalogue to:
 - `GET /api/vod/anime?type=anime-series`
 - `GET /api/vod/anime/upcoming`
 - `GET /api/vod/cartoons`
+- `GET /api/vod/cartoon-movies`
 - Both catalogues support `genre`, `q` and `limit` query parameters where applicable.
 
 Both the Go and Node servers expose these routes. The web client also falls back to the static JSON files when the API is unavailable.
