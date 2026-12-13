@@ -177,7 +177,7 @@ async function handleAPI(req, res, url) {
     const industry = (url.searchParams.get('industry') || '').trim().toLowerCase()
     const genre = (url.searchParams.get('genre') || '').trim().toLowerCase()
     const search = (url.searchParams.get('q') || '').trim().toLowerCase()
-    const limit = clampInt(url.searchParams.get('limit'), 1, 2000, 1000)
+    const limit = clampInt(url.searchParams.get('limit'), 1, 10000, 10000)
     const source = kind === 'series' ? catalogue.series : catalogue.movies
     const items = (source || []).filter(item => {
       if (industry && !(item.industryCategories || []).some(value => String(value).toLowerCase() === industry)) return false
