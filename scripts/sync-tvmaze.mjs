@@ -32,6 +32,15 @@ const INTERNATIONAL_SEARCH_TERMS = [
   'Three-Body', 'Story of Yanxi Palace', 'Love Between Fairy and Devil',
   'Planet Earth', 'Blue Planet', 'Cosmos', 'Our Planet', 'The World at War',
   'Making a Murderer', 'The Last Dance', 'Wild China', 'Life',
+  'Hospital Playlist', 'My Mister', 'Signal', 'Mr. Sunshine', 'Vincenzo',
+  'Alchemy of Souls', 'Business Proposal', 'All of Us Are Dead', 'Lovely Runner',
+  'Sen Cal Kapimi', 'Yargi', 'Kizilcik Serbeti', 'The Tailor',
+  'First Love', 'Hana Yori Dango', 'Alice in Borderland', 'Midnight Diner',
+  'F4 Thailand', 'Bad Buddy', '2gether', 'The Gifted',
+  'Al Hayba', 'The Exchange', 'Finding Ola',
+  'The Blue Planet II', 'Frozen Planet', 'Planet Earth III', 'The Vietnam War',
+  'The Jinx', 'Chef’s Table', 'The Keepers', 'The Staircase',
+  'The Rescue', 'The Act of Killing', 'Formula 1 Drive to Survive', 'The Last Czars',
 ]
 const CATALOGUE = 'server/data/vod/cartoons.json'
 const INTERNATIONAL_CATALOGUE = 'server/data/vod/international-tv.json'
@@ -126,6 +135,10 @@ function normalizeInternational(show) {
   else if (countryCode === 'PK' || languageLower === 'urdu') contentType = 'pakistani-drama'
   else if (countryCode === 'IN' || ['hindi','tamil','telugu','bengali','marathi','malayalam','kannada','punjabi'].includes(languageLower)) contentType = 'south-asian-series'
   else if (['CN','TW','HK'].includes(countryCode) || ['mandarin','chinese','cantonese'].includes(languageLower)) contentType = 'chinese-drama'
+  else if (countryCode === 'JP' || languageLower === 'japanese') contentType = 'japanese-drama'
+  else if (countryCode === 'TH' || languageLower === 'thai') contentType = 'thai-drama'
+  else if (['ES','MX','AR','CO','CL','PE'].includes(countryCode) || languageLower === 'spanish') contentType = 'spanish-series'
+  else if (['SA','AE','EG','MA','QA','KW','JO','LB','IQ','SY','DZ','TN'].includes(countryCode) || languageLower === 'arabic') contentType = 'arabic-series'
   return {
     id: `tvmaze-${show.id}`,
     source: 'tvmaze',
