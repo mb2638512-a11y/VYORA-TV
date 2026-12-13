@@ -1,8 +1,8 @@
 {
   "source": "Wikidata Query Service",
   "license": "Wikidata structured data is CC0; linked Wikimedia Commons images retain their own file licenses.",
-  "generatedAt": "2026-12-13T17:39:48.152Z",
-  "total": 196,
+  "generatedAt": "2026-12-13T17:44:29.653Z",
+  "total": 168,
   "policy": "Metadata only. No unauthorized playback URLs are created.",
   "items": [
     {
@@ -28,28 +28,6 @@
       }
     },
     {
-      "id": "wikidata-Q139578193",
-      "source": "wikidata",
-      "sourceId": "Q139578193",
-      "title": "Q139578193",
-      "description": "2029 animated film by Eymen Başar",
-      "contentType": "cartoon-movie",
-      "format": "MOVIE",
-      "releaseDate": "2029-01-01",
-      "releaseYear": 2029,
-      "country": "Turkey",
-      "imdbId": "tt39277458",
-      "genres": [
-        "Animation"
-      ],
-      "poster": null,
-      "metadataUrl": "http://www.wikidata.org/entity/Q139578193",
-      "playback": {
-        "available": false,
-        "message": "Metadata only; connect a licensed playback source."
-      }
-    },
-    {
       "id": "wikidata-Q139149167",
       "source": "wikidata",
       "sourceId": "Q139149167",
@@ -59,7 +37,7 @@
       "format": "MOVIE",
       "releaseDate": "2028-11-03",
       "releaseYear": 2028,
-      "country": "United States",
+      "country": "United Kingdom",
       "imdbId": "tt17423726",
       "genres": [
         "Animation"
@@ -160,28 +138,6 @@
       }
     },
     {
-      "id": "wikidata-Q138818281",
-      "source": "wikidata",
-      "sourceId": "Q138818281",
-      "title": "Q138818281",
-      "description": null,
-      "contentType": "cartoon-movie",
-      "format": "MOVIE",
-      "releaseDate": "2027-10-08",
-      "releaseYear": 2027,
-      "country": "Canada",
-      "imdbId": "tt43136190",
-      "genres": [
-        "Animation"
-      ],
-      "poster": null,
-      "metadataUrl": "http://www.wikidata.org/entity/Q138818281",
-      "playback": {
-        "available": false,
-        "message": "Metadata only; connect a licensed playback source."
-      }
-    },
-    {
       "id": "wikidata-Q141762309",
       "source": "wikidata",
       "sourceId": "Q141762309",
@@ -235,7 +191,7 @@
       "format": "MOVIE",
       "releaseDate": "2027-08-06",
       "releaseYear": 2027,
-      "country": "Australia",
+      "country": "United Kingdom",
       "imdbId": "tt35050152",
       "genres": [
         "Animation"
@@ -251,7 +207,7 @@
       "id": "wikidata-Q30750216",
       "source": "wikidata",
       "sourceId": "Q30750216",
-      "title": "Q30750216",
+      "title": "Shrek 5",
       "description": "upcoming animated film directed by Walt Dohrn and Conrad Vernon",
       "contentType": "cartoon-movie",
       "format": "MOVIE",
@@ -273,7 +229,7 @@
       "id": "wikidata-Q110152284",
       "source": "wikidata",
       "sourceId": "Q110152284",
-      "title": "Q110152284",
+      "title": "Spider-Man: Beyond the Spider-Verse",
       "description": "2027 animated film directed by Bob Persichetti and Justin K. Thompson",
       "contentType": "cartoon-movie",
       "format": "MOVIE",
@@ -301,7 +257,7 @@
       "format": "MOVIE",
       "releaseDate": "2027-05-21",
       "releaseYear": 2027,
-      "country": "United Kingdom",
+      "country": "United States",
       "imdbId": "tt28018076",
       "genres": [
         "Animation"
@@ -336,28 +292,6 @@
       }
     },
     {
-      "id": "wikidata-Q138722268",
-      "source": "wikidata",
-      "sourceId": "Q138722268",
-      "title": "Gatto",
-      "description": null,
-      "contentType": "cartoon-movie",
-      "format": "MOVIE",
-      "releaseDate": "2027-03-05",
-      "releaseYear": 2027,
-      "country": "United States",
-      "imdbId": null,
-      "genres": [
-        "Animation"
-      ],
-      "poster": null,
-      "metadataUrl": "http://www.wikidata.org/entity/Q138722268",
-      "playback": {
-        "available": false,
-        "message": "Metadata only; connect a licensed playback source."
-      }
-    },
-    {
       "id": "wikidata-Q135001892",
       "source": "wikidata",
       "sourceId": "Q135001892",
@@ -374,6 +308,28 @@
       ],
       "poster": null,
       "metadataUrl": "http://www.wikidata.org/entity/Q135001892",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q138722268",
+      "source": "wikidata",
+      "sourceId": "Q138722268",
+      "title": "Gatto",
+      "description": null,
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2027-03-05",
+      "releaseYear": 2027,
+      "country": "United States",
+      "imdbId": null,
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q138722268",
       "playback": {
         "available": false,
         "message": "Metadata only; connect a licensed playback source."
@@ -468,28 +424,6 @@
       }
     },
     {
-      "id": "wikidata-Q142532321",
-      "source": "wikidata",
-      "sourceId": "Q142532321",
-      "title": "Q142532321",
-      "description": null,
-      "contentType": "cartoon-movie",
-      "format": "MOVIE",
-      "releaseDate": "2026-12-25",
-      "releaseYear": 2026,
-      "country": "Norway",
-      "imdbId": null,
-      "genres": [
-        "Animation"
-      ],
-      "poster": null,
-      "metadataUrl": "http://www.wikidata.org/entity/Q142532321",
-      "playback": {
-        "available": false,
-        "message": "Metadata only; connect a licensed playback source."
-      }
-    },
-    {
       "id": "wikidata-Q137761539",
       "source": "wikidata",
       "sourceId": "Q137761539",
@@ -534,32 +468,10 @@
       }
     },
     {
-      "id": "wikidata-Q126680766",
-      "source": "wikidata",
-      "sourceId": "Q126680766",
-      "title": "Q126680766",
-      "description": null,
-      "contentType": "cartoon-movie",
-      "format": "MOVIE",
-      "releaseDate": "2026-12-11",
-      "releaseYear": 2026,
-      "country": "Spain",
-      "imdbId": "tt38991864",
-      "genres": [
-        "Animation"
-      ],
-      "poster": null,
-      "metadataUrl": "http://www.wikidata.org/entity/Q126680766",
-      "playback": {
-        "available": false,
-        "message": "Metadata only; connect a licensed playback source."
-      }
-    },
-    {
       "id": "wikidata-Q126305993",
       "source": "wikidata",
       "sourceId": "Q126305993",
-      "title": "Q126305993",
+      "title": "Asterix: The Kingdom of Nubia",
       "description": "2026 animated film",
       "contentType": "cartoon-movie",
       "format": "MOVIE",
@@ -776,28 +688,6 @@
       }
     },
     {
-      "id": "wikidata-Q140911531",
-      "source": "wikidata",
-      "sourceId": "Q140911531",
-      "title": "Q140911531",
-      "description": null,
-      "contentType": "cartoon-movie",
-      "format": "MOVIE",
-      "releaseDate": "2026-10-23",
-      "releaseYear": 2026,
-      "country": "Spain",
-      "imdbId": "tt43600835",
-      "genres": [
-        "Animation"
-      ],
-      "poster": null,
-      "metadataUrl": "http://www.wikidata.org/entity/Q140911531",
-      "playback": {
-        "available": false,
-        "message": "Metadata only; connect a licensed playback source."
-      }
-    },
-    {
       "id": "wikidata-Q123058740",
       "source": "wikidata",
       "sourceId": "Q123058740",
@@ -895,35 +785,13 @@
       "format": "MOVIE",
       "releaseDate": "2026-10-08",
       "releaseYear": 2026,
-      "country": "France",
+      "country": "Belgium",
       "imdbId": "tt29497084",
       "genres": [
         "Animation"
       ],
       "poster": null,
       "metadataUrl": "http://www.wikidata.org/entity/Q136647519",
-      "playback": {
-        "available": false,
-        "message": "Metadata only; connect a licensed playback source."
-      }
-    },
-    {
-      "id": "wikidata-Q142018818",
-      "source": "wikidata",
-      "sourceId": "Q142018818",
-      "title": "Q142018818",
-      "description": "2026 Russian animated film, remake of the 1981 short",
-      "contentType": "cartoon-movie",
-      "format": "MOVIE",
-      "releaseDate": "2026-10-01",
-      "releaseYear": 2026,
-      "country": "Russia",
-      "imdbId": null,
-      "genres": [
-        "Animation"
-      ],
-      "poster": null,
-      "metadataUrl": "http://www.wikidata.org/entity/Q142018818",
       "playback": {
         "available": false,
         "message": "Metadata only; connect a licensed playback source."
@@ -1106,28 +974,6 @@
       }
     },
     {
-      "id": "wikidata-Q141078509",
-      "source": "wikidata",
-      "sourceId": "Q141078509",
-      "title": "Q141078509",
-      "description": "2026 Chinese animated film directed by Xin Yumeng",
-      "contentType": "cartoon-movie",
-      "format": "MOVIE",
-      "releaseDate": "2026-08-05",
-      "releaseYear": 2026,
-      "country": "People's Republic of China",
-      "imdbId": "tt44146991",
-      "genres": [
-        "Animation"
-      ],
-      "poster": null,
-      "metadataUrl": "http://www.wikidata.org/entity/Q141078509",
-      "playback": {
-        "available": false,
-        "message": "Metadata only; connect a licensed playback source."
-      }
-    },
-    {
       "id": "wikidata-Q138856983",
       "source": "wikidata",
       "sourceId": "Q138856983",
@@ -1247,7 +1093,7 @@
       "format": "MOVIE",
       "releaseDate": "2026-06-22",
       "releaseYear": 2026,
-      "country": "United Kingdom",
+      "country": "United States",
       "imdbId": "tt8707622",
       "genres": [
         "Animation"
@@ -1269,7 +1115,7 @@
       "format": "MOVIE",
       "releaseDate": "2026-06-22",
       "releaseYear": 2026,
-      "country": "France",
+      "country": "Belgium",
       "imdbId": "tt20259240",
       "genres": [
         "Animation"
@@ -1291,7 +1137,7 @@
       "format": "MOVIE",
       "releaseDate": "2026-06-22",
       "releaseYear": 2026,
-      "country": "Italy",
+      "country": "Spain",
       "imdbId": "tt30388264",
       "genres": [
         "Animation"
@@ -1329,7 +1175,7 @@
       "id": "wikidata-Q113641997",
       "source": "wikidata",
       "sourceId": "Q113641997",
-      "title": "Q113641997",
+      "title": "Toy Story 5",
       "description": "2026 animated film directed by Andrew Stanton",
       "contentType": "cartoon-movie",
       "format": "MOVIE",
@@ -1423,7 +1269,7 @@
       "format": "MOVIE",
       "releaseDate": "2026-05-19",
       "releaseYear": 2026,
-      "country": "Belgium",
+      "country": "France",
       "imdbId": "tt36639956",
       "genres": [
         "Animation"
@@ -1445,7 +1291,7 @@
       "format": "MOVIE",
       "releaseDate": "2026-05-18",
       "releaseYear": 2026,
-      "country": "France",
+      "country": "Belgium",
       "imdbId": "tt36955518",
       "genres": [
         "Animation"
@@ -1533,7 +1379,7 @@
       "format": "MOVIE",
       "releaseDate": "2026-05-13",
       "releaseYear": 2026,
-      "country": "France",
+      "country": "Belgium",
       "imdbId": "tt27672817",
       "genres": [
         "Animation"
@@ -1703,7 +1549,7 @@
       "id": "wikidata-Q128798957",
       "source": "wikidata",
       "sourceId": "Q128798957",
-      "title": "Q128798957",
+      "title": "Hoppers",
       "description": "2026 animated film directed by Daniel Chong",
       "contentType": "cartoon-movie",
       "format": "MOVIE",
@@ -1731,79 +1577,13 @@
       "format": "MOVIE",
       "releaseDate": "2026-02-20",
       "releaseYear": 2026,
-      "country": "Austria",
+      "country": "Germany",
       "imdbId": "tt31259487",
       "genres": [
         "Animation"
       ],
       "poster": null,
       "metadataUrl": "http://www.wikidata.org/entity/Q124808467",
-      "playback": {
-        "available": false,
-        "message": "Metadata only; connect a licensed playback source."
-      }
-    },
-    {
-      "id": "wikidata-Q138349016",
-      "source": "wikidata",
-      "sourceId": "Q138349016",
-      "title": "Q138349016",
-      "description": null,
-      "contentType": "cartoon-movie",
-      "format": "MOVIE",
-      "releaseDate": "2026-02-18",
-      "releaseYear": 2026,
-      "country": "Slovakia",
-      "imdbId": "tt39371349",
-      "genres": [
-        "Animation"
-      ],
-      "poster": null,
-      "metadataUrl": "http://www.wikidata.org/entity/Q138349016",
-      "playback": {
-        "available": false,
-        "message": "Metadata only; connect a licensed playback source."
-      }
-    },
-    {
-      "id": "wikidata-Q138333065",
-      "source": "wikidata",
-      "sourceId": "Q138333065",
-      "title": "Q138333065",
-      "description": null,
-      "contentType": "cartoon-movie",
-      "format": "MOVIE",
-      "releaseDate": "2026-02-17",
-      "releaseYear": 2026,
-      "country": "Switzerland",
-      "imdbId": "tt39206685",
-      "genres": [
-        "Animation"
-      ],
-      "poster": null,
-      "metadataUrl": "http://www.wikidata.org/entity/Q138333065",
-      "playback": {
-        "available": false,
-        "message": "Metadata only; connect a licensed playback source."
-      }
-    },
-    {
-      "id": "wikidata-Q138349774",
-      "source": "wikidata",
-      "sourceId": "Q138349774",
-      "title": "Q138349774",
-      "description": null,
-      "contentType": "cartoon-movie",
-      "format": "MOVIE",
-      "releaseDate": "2026-02-17",
-      "releaseYear": 2026,
-      "country": "Germany",
-      "imdbId": "tt39371363",
-      "genres": [
-        "Animation"
-      ],
-      "poster": null,
-      "metadataUrl": "http://www.wikidata.org/entity/Q138349774",
       "playback": {
         "available": false,
         "message": "Metadata only; connect a licensed playback source."
@@ -1826,28 +1606,6 @@
       ],
       "poster": null,
       "metadataUrl": "http://www.wikidata.org/entity/Q138281628",
-      "playback": {
-        "available": false,
-        "message": "Metadata only; connect a licensed playback source."
-      }
-    },
-    {
-      "id": "wikidata-Q138339277",
-      "source": "wikidata",
-      "sourceId": "Q138339277",
-      "title": "Q138339277",
-      "description": null,
-      "contentType": "cartoon-movie",
-      "format": "MOVIE",
-      "releaseDate": "2026-02-14",
-      "releaseYear": 2026,
-      "country": "Italy",
-      "imdbId": "tt39385928",
-      "genres": [
-        "Animation"
-      ],
-      "poster": null,
-      "metadataUrl": "http://www.wikidata.org/entity/Q138339277",
       "playback": {
         "available": false,
         "message": "Metadata only; connect a licensed playback source."
@@ -1914,28 +1672,6 @@
       ],
       "poster": null,
       "metadataUrl": "http://www.wikidata.org/entity/Q138048273",
-      "playback": {
-        "available": false,
-        "message": "Metadata only; connect a licensed playback source."
-      }
-    },
-    {
-      "id": "wikidata-Q138908830",
-      "source": "wikidata",
-      "sourceId": "Q138908830",
-      "title": "Q138908830",
-      "description": null,
-      "contentType": "cartoon-movie",
-      "format": "MOVIE",
-      "releaseDate": "2026-01-14",
-      "releaseYear": 2026,
-      "country": "South Korea",
-      "imdbId": null,
-      "genres": [
-        "Animation"
-      ],
-      "poster": null,
-      "metadataUrl": "http://www.wikidata.org/entity/Q138908830",
       "playback": {
         "available": false,
         "message": "Metadata only; connect a licensed playback source."
@@ -2024,116 +1760,6 @@
       ],
       "poster": null,
       "metadataUrl": "http://www.wikidata.org/entity/Q140922184",
-      "playback": {
-        "available": false,
-        "message": "Metadata only; connect a licensed playback source."
-      }
-    },
-    {
-      "id": "wikidata-Q104897712",
-      "source": "wikidata",
-      "sourceId": "Q104897712",
-      "title": "Q104897712",
-      "description": "film",
-      "contentType": "cartoon-movie",
-      "format": "MOVIE",
-      "releaseDate": "2026-01-01",
-      "releaseYear": 2026,
-      "country": "Slovakia",
-      "imdbId": "tt11312412",
-      "genres": [
-        "Animation"
-      ],
-      "poster": null,
-      "metadataUrl": "http://www.wikidata.org/entity/Q104897712",
-      "playback": {
-        "available": false,
-        "message": "Metadata only; connect a licensed playback source."
-      }
-    },
-    {
-      "id": "wikidata-Q113362766",
-      "source": "wikidata",
-      "sourceId": "Q113362766",
-      "title": "Q113362766",
-      "description": "film directed by Cyril Podolský",
-      "contentType": "cartoon-movie",
-      "format": "MOVIE",
-      "releaseDate": "2026-01-01",
-      "releaseYear": 2026,
-      "country": "Czech Republic",
-      "imdbId": null,
-      "genres": [
-        "Animation"
-      ],
-      "poster": null,
-      "metadataUrl": "http://www.wikidata.org/entity/Q113362766",
-      "playback": {
-        "available": false,
-        "message": "Metadata only; connect a licensed playback source."
-      }
-    },
-    {
-      "id": "wikidata-Q140307824",
-      "source": "wikidata",
-      "sourceId": "Q140307824",
-      "title": "Q140307824",
-      "description": null,
-      "contentType": "cartoon-movie",
-      "format": "MOVIE",
-      "releaseDate": "2026-01-01",
-      "releaseYear": 2026,
-      "country": "Armenia",
-      "imdbId": null,
-      "genres": [
-        "Animation"
-      ],
-      "poster": null,
-      "metadataUrl": "http://www.wikidata.org/entity/Q140307824",
-      "playback": {
-        "available": false,
-        "message": "Metadata only; connect a licensed playback source."
-      }
-    },
-    {
-      "id": "wikidata-Q141978617",
-      "source": "wikidata",
-      "sourceId": "Q141978617",
-      "title": "Q141978617",
-      "description": null,
-      "contentType": "cartoon-movie",
-      "format": "MOVIE",
-      "releaseDate": "2026-01-01",
-      "releaseYear": 2026,
-      "country": "Georgia",
-      "imdbId": null,
-      "genres": [
-        "Animation"
-      ],
-      "poster": null,
-      "metadataUrl": "http://www.wikidata.org/entity/Q141978617",
-      "playback": {
-        "available": false,
-        "message": "Metadata only; connect a licensed playback source."
-      }
-    },
-    {
-      "id": "wikidata-Q141978820",
-      "source": "wikidata",
-      "sourceId": "Q141978820",
-      "title": "Q141978820",
-      "description": null,
-      "contentType": "cartoon-movie",
-      "format": "MOVIE",
-      "releaseDate": "2026-01-01",
-      "releaseYear": 2026,
-      "country": "Poland",
-      "imdbId": null,
-      "genres": [
-        "Animation"
-      ],
-      "poster": null,
-      "metadataUrl": "http://www.wikidata.org/entity/Q141978820",
       "playback": {
         "available": false,
         "message": "Metadata only; connect a licensed playback source."
@@ -2259,7 +1885,7 @@
       "format": "MOVIE",
       "releaseDate": "2026-01-01",
       "releaseYear": 2026,
-      "country": "United States",
+      "country": "Australia",
       "imdbId": "tt12824390",
       "genres": [
         "Animation"
@@ -2316,28 +1942,6 @@
       }
     },
     {
-      "id": "wikidata-Q125473414",
-      "source": "wikidata",
-      "sourceId": "Q125473414",
-      "title": "Q125473414",
-      "description": null,
-      "contentType": "cartoon-movie",
-      "format": "MOVIE",
-      "releaseDate": "2025-12-25",
-      "releaseYear": 2025,
-      "country": "Russia",
-      "imdbId": "tt37244653",
-      "genres": [
-        "Animation"
-      ],
-      "poster": null,
-      "metadataUrl": "http://www.wikidata.org/entity/Q125473414",
-      "playback": {
-        "available": false,
-        "message": "Metadata only; connect a licensed playback source."
-      }
-    },
-    {
       "id": "wikidata-Q113296873",
       "source": "wikidata",
       "sourceId": "Q113296873",
@@ -2369,35 +1973,13 @@
       "format": "MOVIE",
       "releaseDate": "2025-12-19",
       "releaseYear": 2025,
-      "country": "South Africa",
+      "country": "United States",
       "imdbId": "tt15678738",
       "genres": [
         "Animation"
       ],
       "poster": null,
       "metadataUrl": "http://www.wikidata.org/entity/Q136565787",
-      "playback": {
-        "available": false,
-        "message": "Metadata only; connect a licensed playback source."
-      }
-    },
-    {
-      "id": "wikidata-Q130472085",
-      "source": "wikidata",
-      "sourceId": "Q130472085",
-      "title": "Q130472085",
-      "description": null,
-      "contentType": "cartoon-movie",
-      "format": "MOVIE",
-      "releaseDate": "2025-12-19",
-      "releaseYear": 2025,
-      "country": "Sweden",
-      "imdbId": "tt32140230",
-      "genres": [
-        "Animation"
-      ],
-      "poster": null,
-      "metadataUrl": "http://www.wikidata.org/entity/Q130472085",
       "playback": {
         "available": false,
         "message": "Metadata only; connect a licensed playback source."
@@ -2514,28 +2096,6 @@
       }
     },
     {
-      "id": "wikidata-Q119492579",
-      "source": "wikidata",
-      "sourceId": "Q119492579",
-      "title": "Q119492579",
-      "description": "2025 animated film directed by John Andreas Andersen",
-      "contentType": "cartoon-movie",
-      "format": "MOVIE",
-      "releaseDate": "2025-12-01",
-      "releaseYear": 2025,
-      "country": "Norway",
-      "imdbId": "tt26680826",
-      "genres": [
-        "Animation"
-      ],
-      "poster": null,
-      "metadataUrl": "http://www.wikidata.org/entity/Q119492579",
-      "playback": {
-        "available": false,
-        "message": "Metadata only; connect a licensed playback source."
-      }
-    },
-    {
       "id": "wikidata-Q136672261",
       "source": "wikidata",
       "sourceId": "Q136672261",
@@ -2583,7 +2143,7 @@
       "id": "wikidata-Q116764712",
       "source": "wikidata",
       "sourceId": "Q116764712",
-      "title": "Q116764712",
+      "title": "Zootopia 2",
       "description": "2025 animated film directed by Jared Bush and Byron Howard",
       "contentType": "cartoon-movie",
       "format": "MOVIE",
@@ -2787,7 +2347,7 @@
       "format": "MOVIE",
       "releaseDate": "2025-10-15",
       "releaseYear": 2025,
-      "country": "France",
+      "country": "Belgium",
       "imdbId": "tt13968662",
       "genres": [
         "Animation"
@@ -2809,7 +2369,7 @@
       "format": "MOVIE",
       "releaseDate": "2025-10-10",
       "releaseYear": 2025,
-      "country": "Norway",
+      "country": "Belgium",
       "imdbId": "tt32267711",
       "genres": [
         "Animation"
@@ -2838,28 +2398,6 @@
       ],
       "poster": null,
       "metadataUrl": "http://www.wikidata.org/entity/Q136664507",
-      "playback": {
-        "available": false,
-        "message": "Metadata only; connect a licensed playback source."
-      }
-    },
-    {
-      "id": "wikidata-Q138339358",
-      "source": "wikidata",
-      "sourceId": "Q138339358",
-      "title": "Q138339358",
-      "description": null,
-      "contentType": "cartoon-movie",
-      "format": "MOVIE",
-      "releaseDate": "2025-10-01",
-      "releaseYear": 2025,
-      "country": "United States",
-      "imdbId": "tt6480214",
-      "genres": [
-        "Animation"
-      ],
-      "poster": null,
-      "metadataUrl": "http://www.wikidata.org/entity/Q138339358",
       "playback": {
         "available": false,
         "message": "Metadata only; connect a licensed playback source."
@@ -2897,7 +2435,7 @@
       "format": "MOVIE",
       "releaseDate": "2025-10-01",
       "releaseYear": 2025,
-      "country": "Russia",
+      "country": "United Kingdom",
       "imdbId": "tt33337952",
       "genres": [
         "Animation"
@@ -2919,7 +2457,7 @@
       "format": "MOVIE",
       "releaseDate": "2025-09-28",
       "releaseYear": 2025,
-      "country": "Germany",
+      "country": "Czech Republic",
       "imdbId": "tt13518550",
       "genres": [
         "Animation"
@@ -2941,7 +2479,7 @@
       "format": "MOVIE",
       "releaseDate": "2025-09-26",
       "releaseYear": 2025,
-      "country": "Spain",
+      "country": "Belgium",
       "imdbId": "tt21909824",
       "genres": [
         "Animation"
@@ -2985,7 +2523,7 @@
       "format": "MOVIE",
       "releaseDate": "2025-09-21",
       "releaseYear": 2025,
-      "country": "Portugal",
+      "country": "Spain",
       "imdbId": "tt26923383",
       "genres": [
         "Animation"
@@ -3095,35 +2633,13 @@
       "format": "MOVIE",
       "releaseDate": "2025-08-21",
       "releaseYear": 2025,
-      "country": "France",
+      "country": "Luxembourg",
       "imdbId": "tt6930962",
       "genres": [
         "Animation"
       ],
       "poster": null,
       "metadataUrl": "http://www.wikidata.org/entity/Q138690867",
-      "playback": {
-        "available": false,
-        "message": "Metadata only; connect a licensed playback source."
-      }
-    },
-    {
-      "id": "wikidata-Q135705485",
-      "source": "wikidata",
-      "sourceId": "Q135705485",
-      "title": "Q135705485",
-      "description": null,
-      "contentType": "cartoon-movie",
-      "format": "MOVIE",
-      "releaseDate": "2025-08-16",
-      "releaseYear": 2025,
-      "country": "Indonesian",
-      "imdbId": null,
-      "genres": [
-        "Animation"
-      ],
-      "poster": null,
-      "metadataUrl": "http://www.wikidata.org/entity/Q135705485",
       "playback": {
         "available": false,
         "message": "Metadata only; connect a licensed playback source."
@@ -3161,7 +2677,7 @@
       "format": "MOVIE",
       "releaseDate": "2025-08-13",
       "releaseYear": 2025,
-      "country": "Malaysia",
+      "country": "France",
       "imdbId": "tt14813764",
       "genres": [
         "Animation"
@@ -3196,28 +2712,6 @@
       }
     },
     {
-      "id": "wikidata-Q133500414",
-      "source": "wikidata",
-      "sourceId": "Q133500414",
-      "title": "Captain Sabertooth and the Countess of Grel",
-      "description": "2025 animated film",
-      "contentType": "cartoon-movie",
-      "format": "MOVIE",
-      "releaseDate": "2025-07-24",
-      "releaseYear": 2025,
-      "country": "Norway",
-      "imdbId": "tt33540970",
-      "genres": [
-        "Animation"
-      ],
-      "poster": null,
-      "metadataUrl": "http://www.wikidata.org/entity/Q133500414",
-      "playback": {
-        "available": false,
-        "message": "Metadata only; connect a licensed playback source."
-      }
-    },
-    {
       "id": "wikidata-Q128208470",
       "source": "wikidata",
       "sourceId": "Q128208470",
@@ -3227,35 +2721,13 @@
       "format": "MOVIE",
       "releaseDate": "2025-07-18",
       "releaseYear": 2025,
-      "country": "Germany",
+      "country": "United Kingdom",
       "imdbId": "tt32897929",
       "genres": [
         "Animation"
       ],
       "poster": null,
       "metadataUrl": "http://www.wikidata.org/entity/Q128208470",
-      "playback": {
-        "available": false,
-        "message": "Metadata only; connect a licensed playback source."
-      }
-    },
-    {
-      "id": "wikidata-Q135420006",
-      "source": "wikidata",
-      "sourceId": "Q135420006",
-      "title": "Q135420006",
-      "description": "2025 animated action adventure film",
-      "contentType": "cartoon-movie",
-      "format": "MOVIE",
-      "releaseDate": "2025-07-18",
-      "releaseYear": 2025,
-      "country": "People's Republic of China",
-      "imdbId": "tt37284198",
-      "genres": [
-        "Animation"
-      ],
-      "poster": null,
-      "metadataUrl": "http://www.wikidata.org/entity/Q135420006",
       "playback": {
         "available": false,
         "message": "Metadata only; connect a licensed playback source."
@@ -3381,7 +2853,7 @@
       "format": "MOVIE",
       "releaseDate": "2025-06-26",
       "releaseYear": 2025,
-      "country": "Belgium",
+      "country": "Spain",
       "imdbId": "tt14260876",
       "genres": [
         "Animation"
@@ -3485,7 +2957,7 @@
       "id": "wikidata-Q113879962",
       "source": "wikidata",
       "sourceId": "Q113879962",
-      "title": "Q113879962",
+      "title": "Elio",
       "description": "2025 animated film directed by Adrian Molina, Madeline Sharafian and Domee Shi",
       "contentType": "cartoon-movie",
       "format": "MOVIE",
@@ -3504,28 +2976,6 @@
       }
     },
     {
-      "id": "wikidata-Q134972085",
-      "source": "wikidata",
-      "sourceId": "Q134972085",
-      "title": "Q134972085",
-      "description": null,
-      "contentType": "cartoon-movie",
-      "format": "MOVIE",
-      "releaseDate": "2025-06-14",
-      "releaseYear": 2025,
-      "country": "Luxembourg",
-      "imdbId": "tt37436610",
-      "genres": [
-        "Animation"
-      ],
-      "poster": null,
-      "metadataUrl": "http://www.wikidata.org/entity/Q134972085",
-      "playback": {
-        "available": false,
-        "message": "Metadata only; connect a licensed playback source."
-      }
-    },
-    {
       "id": "wikidata-Q134710963",
       "source": "wikidata",
       "sourceId": "Q134710963",
@@ -3535,7 +2985,7 @@
       "format": "MOVIE",
       "releaseDate": "2025-06-12",
       "releaseYear": 2025,
-      "country": "United States",
+      "country": "Belgium",
       "imdbId": "tt31260224",
       "genres": [
         "Animation"
@@ -3564,28 +3014,6 @@
       ],
       "poster": null,
       "metadataUrl": "http://www.wikidata.org/entity/Q134593912",
-      "playback": {
-        "available": false,
-        "message": "Metadata only; connect a licensed playback source."
-      }
-    },
-    {
-      "id": "wikidata-Q137709119",
-      "source": "wikidata",
-      "sourceId": "Q137709119",
-      "title": "Q137709119",
-      "description": null,
-      "contentType": "cartoon-movie",
-      "format": "MOVIE",
-      "releaseDate": "2025-06-12",
-      "releaseYear": 2025,
-      "country": "Russia",
-      "imdbId": "tt37167782",
-      "genres": [
-        "Animation"
-      ],
-      "poster": null,
-      "metadataUrl": "http://www.wikidata.org/entity/Q137709119",
       "playback": {
         "available": false,
         "message": "Metadata only; connect a licensed playback source."
@@ -3667,7 +3095,7 @@
       "format": "MOVIE",
       "releaseDate": "2025-06-09",
       "releaseYear": 2025,
-      "country": "Luxembourg",
+      "country": "France",
       "imdbId": "tt8110620",
       "genres": [
         "Animation"
@@ -3683,13 +3111,13 @@
       "id": "wikidata-Q111946852",
       "source": "wikidata",
       "sourceId": "Q111946852",
-      "title": "Q111946852",
+      "title": "Animal Farm",
       "description": "2025 animated film directed by Andy Serkis",
       "contentType": "cartoon-movie",
       "format": "MOVIE",
       "releaseDate": "2025-06-09",
       "releaseYear": 2025,
-      "country": "Canada",
+      "country": "United Kingdom",
       "imdbId": "tt2467700",
       "genres": [
         "Animation"
@@ -3762,28 +3190,6 @@
       ],
       "poster": null,
       "metadataUrl": "http://www.wikidata.org/entity/Q130639284",
-      "playback": {
-        "available": false,
-        "message": "Metadata only; connect a licensed playback source."
-      }
-    },
-    {
-      "id": "wikidata-Q136690586",
-      "source": "wikidata",
-      "sourceId": "Q136690586",
-      "title": "Q136690586",
-      "description": null,
-      "contentType": "cartoon-movie",
-      "format": "MOVIE",
-      "releaseDate": "2025-06-03",
-      "releaseYear": 2025,
-      "country": "Croatia",
-      "imdbId": "tt37988447",
-      "genres": [
-        "Animation"
-      ],
-      "poster": null,
-      "metadataUrl": "http://www.wikidata.org/entity/Q136690586",
       "playback": {
         "available": false,
         "message": "Metadata only; connect a licensed playback source."
@@ -3887,7 +3293,7 @@
       "format": "MOVIE",
       "releaseDate": "2025-05-21",
       "releaseYear": 2025,
-      "country": "Belgium",
+      "country": "France",
       "imdbId": "tt29313285",
       "genres": [
         "Animation"
@@ -3931,7 +3337,7 @@
       "format": "MOVIE",
       "releaseDate": "2025-05-16",
       "releaseYear": 2025,
-      "country": "United States",
+      "country": "France",
       "imdbId": "tt14883538",
       "genres": [
         "Animation"
@@ -4041,35 +3447,13 @@
       "format": "MOVIE",
       "releaseDate": "2025-05-09",
       "releaseYear": 2025,
-      "country": "Denmark",
+      "country": "Sweden",
       "imdbId": "tt28639152",
       "genres": [
         "Animation"
       ],
       "poster": null,
       "metadataUrl": "http://www.wikidata.org/entity/Q118985171",
-      "playback": {
-        "available": false,
-        "message": "Metadata only; connect a licensed playback source."
-      }
-    },
-    {
-      "id": "wikidata-Q136509271",
-      "source": "wikidata",
-      "sourceId": "Q136509271",
-      "title": "Q136509271",
-      "description": null,
-      "contentType": "cartoon-movie",
-      "format": "MOVIE",
-      "releaseDate": "2025-05-08",
-      "releaseYear": 2025,
-      "country": "Russia",
-      "imdbId": "tt36483982",
-      "genres": [
-        "Animation"
-      ],
-      "poster": null,
-      "metadataUrl": "http://www.wikidata.org/entity/Q136509271",
       "playback": {
         "available": false,
         "message": "Metadata only; connect a licensed playback source."
@@ -4085,7 +3469,7 @@
       "format": "MOVIE",
       "releaseDate": "2025-05-01",
       "releaseYear": 2025,
-      "country": "Canada",
+      "country": "United States",
       "imdbId": "tt13176330",
       "genres": [
         "Animation"
@@ -4129,7 +3513,7 @@
       "format": "MOVIE",
       "releaseDate": "2025-05-01",
       "releaseYear": 2025,
-      "country": "Armenia",
+      "country": "France",
       "imdbId": "tt36724209",
       "genres": [
         "Animation"
@@ -4173,7 +3557,7 @@
       "format": "MOVIE",
       "releaseDate": "2025-04-18",
       "releaseYear": 2025,
-      "country": "United States",
+      "country": "United Kingdom",
       "imdbId": "tt9254940",
       "genres": [
         "Animation"
@@ -4217,7 +3601,7 @@
       "format": "MOVIE",
       "releaseDate": "2025-04-17",
       "releaseYear": 2025,
-      "country": "Latvia",
+      "country": "Belgium",
       "imdbId": "tt4772188",
       "genres": [
         "Animation"
@@ -4239,35 +3623,13 @@
       "format": "MOVIE",
       "releaseDate": "2025-04-17",
       "releaseYear": 2025,
-      "country": "Belgium",
+      "country": "France",
       "imdbId": "tt29544253",
       "genres": [
         "Animation"
       ],
       "poster": null,
       "metadataUrl": "http://www.wikidata.org/entity/Q130477367",
-      "playback": {
-        "available": false,
-        "message": "Metadata only; connect a licensed playback source."
-      }
-    },
-    {
-      "id": "wikidata-Q106436190",
-      "source": "wikidata",
-      "sourceId": "Q106436190",
-      "title": "Kayara",
-      "description": "2025 film directed by Cesar Zelada",
-      "contentType": "cartoon-movie",
-      "format": "MOVIE",
-      "releaseDate": "2025-04-11",
-      "releaseYear": 2025,
-      "country": "Spain",
-      "imdbId": "tt11846550",
-      "genres": [
-        "Animation"
-      ],
-      "poster": null,
-      "metadataUrl": "http://www.wikidata.org/entity/Q106436190",
       "playback": {
         "available": false,
         "message": "Metadata only; connect a licensed playback source."
@@ -4281,7 +3643,7 @@
       "description": "2025 animated film directed by Seong-ho Jang",
       "contentType": "cartoon-movie",
       "format": "MOVIE",
-      "releaseDate": "2025-04-11",
+      "releaseDate": "2025-04-17",
       "releaseYear": 2025,
       "country": "United States",
       "imdbId": "tt7967302",
@@ -4290,6 +3652,28 @@
       ],
       "poster": null,
       "metadataUrl": "http://www.wikidata.org/entity/Q131382798",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q133500414",
+      "source": "wikidata",
+      "sourceId": "Q133500414",
+      "title": "Captain Sabertooth and the Countess of Grel",
+      "description": "2025 animated film",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-04-11",
+      "releaseYear": 2025,
+      "country": "Norway",
+      "imdbId": "tt33540970",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q133500414",
       "playback": {
         "available": false,
         "message": "Metadata only; connect a licensed playback source."
@@ -4305,7 +3689,7 @@
       "format": "MOVIE",
       "releaseDate": "2025-04-11",
       "releaseYear": 2025,
-      "country": "Spain",
+      "country": "Germany",
       "imdbId": "tt31052469",
       "genres": [
         "Animation"
