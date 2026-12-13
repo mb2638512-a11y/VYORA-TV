@@ -954,3 +954,43 @@ export async function loadInternationalTV(refresh = false): Promise<Internationa
     return cachedInternationalTV
   }
 }
+
+export type GlobalCinemaItem = {
+  id: string
+  source: 'wikidata'
+  sourceId: string
+  title: string
+  description?: string | null
+  contentType: 'movie' | 'series'
+  industryCategories: string[]
+  releaseDate?: string | null
+  releaseYear?: number | null
+  countries: string[]
+  languages: string[]
+  genres: string[]
+  imdbId?: string | null
+  poster?: string | null
+  metadataUrl: string
+  playback: { available: false; message: string }
+}
+
+let cachedGlobalMovies: GlobalCinemaItem[] | null = null
+let cachedGlobalSeries: GlobalCinemaItem[] | null = null
+
+export async function loadGlobalCinema(kind: 'movie' | 'series', refresh = false): Promise<GlobalCinemaItem[]> {
+  const cached = kind === 'movie' ? cachedGlobalMovies : cachedGlobalSeries
+  if (!refresh && cached) return cached
+  try {
+    const data = await getJSON<{ items: GlobalCinemaItem[] }>(`${API}/vod/global-cinema?type=${kind}&limit=2000`)
+    const items = data.items || []
+    if (kind === 'movie') cachedGlobalMovies = items
+    else cachedGlobalSeries = items
+    return items
+  } catch {
+    const data = await getJSON<{ movies?: GlobalCinemaItem[]; series?: GlobalCinemaItem[] }>(`./data/vod/global-cinema.json`)
+    const items = kind === 'movie' ? data.movies || [] : data.series || []
+    if (kind === 'movie') cachedGlobalMovies = items
+    else cachedGlobalSeries = items
+    return items
+  }
+}
