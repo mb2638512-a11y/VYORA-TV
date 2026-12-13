@@ -9,9 +9,7 @@ import {
   type GlobalCinemaItem,
   deleteDownload,
   fetchDownloads,
-  fetchNetwork,
   fetchXtreamChannels,
-  getHealthRecord,
   importM3UPlaylist,
   loadBootstrap,
   loadByIds,
@@ -31,12 +29,8 @@ import {
   loadVodIndex,
   logoUrl,
   orderStreams,
-  prefetchNow,
-  prefetchParams,
-  queuePrefetch,
   startDownload,
   trackStatuses,
-  warmChannels,
 } from './lib/api'
 import { installNavigation } from './lib/nav'
 import { categoryName, translate } from './lib/i18n'
@@ -252,14 +246,6 @@ export default function App() {
   const [movieSort, setMovieSort] = useState<'trending' | 'rating' | 'year' | 'title'>('trending')
   const [seriesSearch, setSeriesSearch] = useState('')
   const [songsSearch, setSongsSearch] = useState('')
-  const [network, setNetwork] = useState<{
-    kbps: number
-    quality: string
-    maxLevel?: number
-  }>({
-    kbps: 0,
-    quality: 'auto',
-  })
   const [installedApps, setInstalledApps] = useState<InstalledApp[]>(() => {
     try {
       const raw = localStorage.getItem('vyora_installed_apps_v1')
@@ -697,7 +683,7 @@ export default function App() {
 
   const play = useCallback(
     (ch: Channel) => {
-      const ordered = orderStreams(ch, network.quality)
+      const ordered = orderStreams(ch)
       setRecent((list) => [ch.id, ...list.filter((x) => x !== ch.id)].slice(0, 30))
 
       if (settings.a11y.audioDescription) {
@@ -711,7 +697,7 @@ export default function App() {
 
       setPlaying(ordered)
     },
-    [settings.a11y.audioDescription, settings.lang, countryByCode, network.quality],
+    [settings.a11y.audioDescription, settings.lang, countryByCode],
   )
 
   const closePlayer = useCallback(() => {
@@ -719,74 +705,6 @@ export default function App() {
     setDrawerOpen(false)
     mainRef.current?.focus()
   }, [])
-
-  /** Warm the manifest cache for a channel (fast start). */
-  const prefetchChannel = useCallback(
-    async (channelOrId: Channel | string) => {
-      try {
-        const ch =
-          typeof channelOrId === 'string'
-            ? channels.find((c) => c.id === channelOrId)
-            : channelOrId
-        if (!ch?.streams?.length) return
-        const bestIdx = getHealthRecord(ch.id)?.bestStream ?? 0
-        const stream = ch.streams[bestIdx] || ch.streams[0]
-        if (!stream) return
-        await fetch(`/api/prefetch?${prefetchParams(stream, ch.id)}`)
-        // Warm the runner-up source too, so the race always has a hot backup.
-        const backup = ch.streams.find((s, i) => i !== bestIdx && s.url !== stream.url)
-        if (backup) {
-          void fetch(`/api/prefetch?${prefetchParams(backup, ch.id)}`).catch(() => undefined)
-        }
-      } catch {
-        /* prefetch is best effort */
-      }
-    },
-    [channels],
-  )
-
-  /** Priority prefetch: the user is pointing at this channel right now. */
-  const prefetchChannelNow = useCallback(
-    (channelOrId: Channel | string) => {
-      void prefetchNow(async () => {
-        await prefetchChannel(channelOrId)
-      })
-    },
-    [prefetchChannel],
-  )
-
-  /* warm the visible channels of the current view so a click is instant */
-  useEffect(() => {
-    if (!channels.length) return
-    let cancelled = false
-    // Background lane: only the first rows, one source each. The server
-    // throttles the rest so the live stream keeps its bandwidth.
-    const ids = channels.slice(0, 24).map((c) => c.id)
-    void warmChannels(ids, 1)
-    // The first few get the full treatment (manifest + first segments).
-    for (const ch of channels.slice(0, 10)) {
-      if (cancelled) return
-      queuePrefetch(async () => {
-        await prefetchChannel(ch.id)
-      })
-    }
-    return () => {
-      cancelled = true
-    }
-  }, [channels, prefetchChannel])
-
-  /* warm the next channels so channel up/down is instant */
-  useEffect(() => {
-    if (!playing || !channels.length) return
-    const i = channels.findIndex((c) => c.id === playing.id)
-    if (i === -1) return
-    const neighbors = [
-      channels[(i + 1) % channels.length],
-      channels[(i + 2) % channels.length],
-      channels[(i - 1 + channels.length) % channels.length],
-    ].filter(Boolean)
-    void Promise.all(neighbors.map((ch) => prefetchChannel(ch.id)))
-  }, [playing, channels, prefetchChannel])
 
   /* ---------------- remote navigation ---------------- */
   useEffect(() => {
@@ -1049,21 +967,6 @@ export default function App() {
     }, 60000)
     return () => clearInterval(id)
   }, [queue])
-
-  /* ---------------- network quality (auto 4K / 2K / 1080) ---------------- */
-  useEffect(() => {
-    let alive = true
-    const poll = async () => {
-      const info = await fetchNetwork()
-      if (alive) setNetwork(info)
-    }
-    void poll()
-    const id = setInterval(poll, 15000)
-    return () => {
-      alive = false
-      clearInterval(id)
-    }
-  }, [])
 
   /* ---------------- visible channels for the current view ---------------- */
   const rawVisibleChannels = useMemo(() => {
@@ -1695,7 +1598,7 @@ export default function App() {
 
                   <p className="cinema-hero-desc">
                     {currentSpotlight
-                      ? `${currentSpotlight.network || currentSpotlight.owner || 'Premium live streaming'} • Instant zero-buffer dual-lane turbo playback with dynamic failover.`
+                      ? `${currentSpotlight.network || currentSpotlight.owner || 'Premium live streaming'} • Provider-owned playback; availability depends on the selected source.`
                       : t('tagline')}
                   </p>
 
