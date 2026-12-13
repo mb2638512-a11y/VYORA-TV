@@ -170,8 +170,8 @@ try {
   if (settingsLayout.width > settingsLayout.viewport + 2 || settingsLayout.right > settingsLayout.viewport + 2) {
     throw new Error('Phone settings overlay exceeds viewport: ' + JSON.stringify(settingsLayout))
   }
-  await page.keyboard.press('Escape')
-  await page.waitForTimeout(100)
+  await page.locator('.cinema-settings-close').click()
+  await page.locator('.settings-overlay').waitFor({ state: 'hidden', timeout: 5000 })
 
   await fs.mkdir('artifacts/browser-smoke', { recursive: true })
   await page.screenshot({ path: 'artifacts/browser-smoke/android-phone-portrait.png', fullPage: true })
