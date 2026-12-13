@@ -25,7 +25,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: vyora-anilist-catalog
+  group: vyora-vod-metadata-sync
   cancel-in-progress: false
 
 jobs:
@@ -42,6 +42,7 @@ jobs:
       - name: Validate metadata sync scripts
         run: node --check scripts/sync-anilist.mjs && node --check scripts/sync-tvmaze.mjs && node --check scripts/sync-wikidata-cartoons.mjs
       - name: Fetch public AniList metadata and update mirrors
+        if: github.event_name != 'pull_request'
         env:
           ANILIST_MAX_PAGES: ${{ github.event.inputs.max_pages || '20' }}
         run: node scripts/sync-anilist.mjs
