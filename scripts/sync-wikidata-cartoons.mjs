@@ -27,7 +27,7 @@ function buildQuery(offset) {
   '  FILTER NOT EXISTS { ?item wdt:P31 wd:Q20650540. }',
   '  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }',
   '}',
-  'ORDER BY DESC(?releaseDate)',
+  'ORDER BY DESC(?releaseDate) STR(?item)',
   'LIMIT ' + PAGE_SIZE,
   'OFFSET ' + offset,
 ].join('\n')
@@ -64,7 +64,7 @@ function field(row, key) {
 
 async function main() {
   const existing = await fs.readFile(path.join(ROOT, MIRRORS[0]), 'utf8').then(JSON.parse).catch(() => ({ items: [] }))
-  const byId = new Map((existing.items || []).map(item => [String(item.sourceId || '').replace(/^wikidata-/, ''), item]))
+  const byId = new Map((existing.items || []).map(item => [String(item.sourceId || item.id || '').replace(/^wikidata-/, ''), item]))
   let fetched = 0
   for (let page = 0; page < MAX_PAGES; page++) {
     if (page) await sleep(REQUEST_DELAY_MS)
@@ -72,32 +72,32 @@ async function main() {
     fetched += bindings.length
     for (const row of bindings) {
       const uri = field(row, 'item')
-    const qid = uri && uri.match(/\/(Q\d+)$/)?.[1]
-    const label = field(row, 'itemLabel')
-    const originalTitle = field(row, 'originalTitle')
-    const title = label && !/^Q\d+$/.test(label) ? label : originalTitle
-    if (!qid || !title) continue
-    const releaseDate = field(row, 'releaseDate')
-    const fileName = field(row, 'image')
-    const poster = fileName
-      ? 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(fileName.replace(/ /g, '_')) + '?width=500'
-      : null
+      const qid = uri && uri.match(/\/(Q\d+)$/)?.[1]
+      const label = field(row, 'itemLabel')
+      const originalTitle = field(row, 'originalTitle')
+      const title = label && !/^Q\d+$/.test(label) ? label : originalTitle
+      if (!qid || !title) continue
+      const releaseDate = field(row, 'releaseDate')
+      const fileName = field(row, 'image')
+      const poster = fileName
+        ? 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(fileName.replace(/ /g, '_')) + '?width=500'
+        : null
       byId.set(qid, {
-      id: 'wikidata-' + qid,
-      source: 'wikidata',
-      sourceId: qid,
-      title,
-      description: field(row, 'itemDescription'),
-      contentType: 'cartoon-movie',
-      format: 'MOVIE',
-      releaseDate: releaseDate ? releaseDate.slice(0, 10) : null,
-      releaseYear: releaseDate ? Number(releaseDate.slice(0, 4)) : null,
-      country: field(row, 'countryLabel'),
-      imdbId: field(row, 'imdbId'),
-      genres: ['Animation'],
-      poster,
-      metadataUrl: uri,
-      playback: { available: false, message: 'Metadata only; connect a licensed playback source.' },
+        id: 'wikidata-' + qid,
+        source: 'wikidata',
+        sourceId: qid,
+        title,
+        description: field(row, 'itemDescription'),
+        contentType: 'cartoon-movie',
+        format: 'MOVIE',
+        releaseDate: releaseDate ? releaseDate.slice(0, 10) : null,
+        releaseYear: releaseDate ? Number(releaseDate.slice(0, 4)) : null,
+        country: field(row, 'countryLabel'),
+        imdbId: field(row, 'imdbId'),
+        genres: ['Animation'],
+        poster,
+        metadataUrl: uri,
+        playback: { available: false, message: 'Metadata only; connect a licensed playback source.' },
       })
     }
     if (bindings.length < PAGE_SIZE) break
