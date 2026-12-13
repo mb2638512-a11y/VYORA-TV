@@ -20,7 +20,7 @@ export function PlayerOverlay({ channel, onExit }: Props) {
     if (!stream?.url) return false
     return Boolean(
       stream.embed ||
-      /(\/embed\/|autoembed|vidsrc|vidlink|multiembed|player\\.php)/i.test(stream.url),
+      /(\/embed\/|autoembed|vidsrc|vidlink|multiembed|player\.php)/i.test(stream.url),
     )
   }, [stream])
 
@@ -66,12 +66,12 @@ export function PlayerOverlay({ channel, onExit }: Props) {
         <h2>{channel.name}</h2>
         <p>Playback is handled by the source provider or your device's supported media app. VYORA does not play or convert this stream.</p>
         <div className="provider-handoff-actions">
-          <button className="btn btn-primary" onClick={() => openProviderUrl(stream.url)}>
+          <button className="btn btn-primary" onClick={() => openProviderUrl(stream.url, stream.referer || '', stream.ua || '')}>
             {isNative ? 'Open with device app' : 'Open source'} <Icon name="external" size={16} />
           </button>
           <button className="btn btn-ghost" onClick={onExit}>Back to VYORA</button>
         </div>
-        <small>{stream.label || stream.quality || 'Provider source'} · {new URL(stream.url).hostname}</small>
+        <small>{stream.label || stream.quality || 'Provider source'}</small>
       </div>
     </div>
   )
