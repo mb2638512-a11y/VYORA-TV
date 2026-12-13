@@ -165,12 +165,9 @@ try {
   await movieSearch.fill('')
   // Exercise every primary phone route and assert the page never creates
   // horizontal viewport overflow at a narrow Android portrait width.
-  const phoneRoutes = [
-    [2, 'Series'], [3, 'Songs'], [4, 'Global'], [5, 'Favorites'],
-    [6, 'Browser'], [7, 'Apps'], [8, 'AllSiteHub'], [9, 'Downloads'], [0, 'Home'],
-  ]
-  for (const [buttonIndex, label] of phoneRoutes) {
-    const routeButton = phoneNav.locator('.topnav-btn').nth(buttonIndex)
+  const phoneRoutes = ['Series', 'Songs', 'Global', 'Favorites', 'Browser', 'Apps', 'AllSiteHub', 'Downloads', 'Home']
+  for (const label of phoneRoutes) {
+    const routeButton = phoneNav.getByRole('button', { name: label, exact: true })
     await routeButton.scrollIntoViewIfNeeded()
     await routeButton.click()
     await routeButton.waitFor({ state: 'visible', timeout: 3000 })
