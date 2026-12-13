@@ -42,6 +42,17 @@ const INTERNATIONAL_SEARCH_TERMS = [
   'The Jinx', 'Chef’s Table', 'The Keepers', 'The Staircase',
   'The Rescue', 'The Act of Killing', 'Formula 1 Drive to Survive', 'The Last Czars',
 ]
+const DOCUMENTARY_TITLE_HINTS = [
+  'planet earth', 'planet earth ii', 'planet earth iii', 'the blue planet',
+  'blue planet ii', 'blue planet iii', 'our planet', 'our planet ii',
+  'cosmos', 'cosmos: a spacetime odyssey', 'cosmos: possible worlds',
+  'making a murderer', 'the last dance', 'the world at war', 'wild china',
+  'wild china with ray mears', 'the vietnam war', 'the civil war',
+  'the universe', 'frozen planet', 'human planet', 'life on earth',
+  'the hunt', 'a perfect planet', 'seven worlds one planet', 'dynasties',
+  'africa', 'asia', 'north america', 'explained', 'inside the world’s toughest prisons',
+  'formula 1: drive to survive', 'the story of china', 'the story of india',
+]
 const CATALOGUE = 'server/data/vod/cartoons.json'
 const INTERNATIONAL_CATALOGUE = 'server/data/vod/international-tv.json'
 const STATE = 'server/data/vod/tvmaze-state.json'
@@ -129,7 +140,10 @@ function normalizeInternational(show) {
   const countryCode = String(show.network?.country?.code || show.webChannel?.country?.code || '').toUpperCase()
   const countryName = show.network?.country?.name || show.webChannel?.country?.name || null
   let contentType = 'international-series'
-  if (genres.some(g => String(g).toLowerCase() === 'documentary')) contentType = 'documentary-series'
+  const titleKey = String(show.name || '').toLowerCase().trim()
+  const documentaryHint = DOCUMENTARY_TITLE_HINTS.some(hint => titleKey === hint || titleKey.startsWith(`${hint}:`))
+  const documentaryGenre = genres.some(g => ['documentary', 'nature'].includes(String(g).toLowerCase()))
+  if (String(show.type || '').toLowerCase() === 'documentary' || documentaryGenre || documentaryHint) contentType = 'documentary-series'
   else if (countryCode === 'KR' || languageLower === 'korean') contentType = 'k-drama'
   else if (countryCode === 'TR' || languageLower === 'turkish') contentType = 'turkish-drama'
   else if (countryCode === 'PK' || languageLower === 'urdu') contentType = 'pakistani-drama'
