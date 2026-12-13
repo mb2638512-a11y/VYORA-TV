@@ -217,6 +217,7 @@ export default function App() {
   const [recentList, setRecentList] = useState<Channel[]>([])
   const [queue, setQueue] = useState<string[]>(() => readJSON<string[]>(QUEUE_KEY, []))
   const [shownCount, setShownCount] = useState(240)
+  const [catalogShownCount, setCatalogShownCount] = useState(48)
   const [movieShownCount, setMovieShownCount] = useState(48)
   const [songsShownCount, setSongsShownCount] = useState(240)
   const [drawerOpen, setDrawerOpen] = useState(false)
@@ -659,6 +660,7 @@ export default function App() {
   /* reset the page size when the view changes */
   useEffect(() => {
     setShownCount(240)
+    setCatalogShownCount(48)
   }, [view, categoryFilter])
   useEffect(() => {
     const root = document.documentElement
@@ -2427,24 +2429,27 @@ export default function App() {
 
             {globalMovieGroups.map(([category, items]) => <div key={category} className="row">
               <h2 className="row-title">{category} Movies <span className="chip">{items.length}</span></h2>
-              <div className="grid grid-movies">{items.map((item) => <a key={item.id} className="movie-card" href={item.metadataUrl} onClick={(event) => { event.preventDefault(); setSelectedCatalogItem(item as unknown as Record<string, any>) }} style={{ color: 'inherit', textDecoration: 'none' }}>
+              <div className="grid grid-movies">{items.slice(0, catalogShownCount).map((item) => <a key={item.id} className="movie-card" href={item.metadataUrl} onClick={(event) => { event.preventDefault(); setSelectedCatalogItem(item as unknown as Record<string, any>) }} style={{ color: 'inherit', textDecoration: 'none' }}>
                 <div className="movie-poster-wrap">{item.poster ? <img className="movie-poster" src={item.poster} alt={item.title} loading="lazy" /> : <div className="movie-poster" />}<span className="movie-quality">{item.releaseYear || 'FILM'}</span></div>
                 <div className="movie-card-info"><div className="movie-card-title">{item.title}</div><div className="movie-card-meta">{item.releaseYear || '—'} · {(item.countries || []).slice(0,2).join(', ')}</div></div>
               </a>)}</div>
+              {items.length > catalogShownCount ? <div className="loader-anchor"><button className="btn btn-primary load-more" data-focusable onClick={() => setCatalogShownCount((n) => n + 48)}>Load more ({Math.min(catalogShownCount, items.length)}/{items.length})</button></div> : null}
             </div>)}
             {anime.some((item) => item.contentType === 'anime-movie') ? <div className="row">
               <h2 className="row-title">Anime Movies <span className="chip">{anime.filter((item) => item.contentType === 'anime-movie').length}</span></h2>
-              <div className="grid grid-movies">{anime.filter((item) => item.contentType === 'anime-movie').map((item) => <a key={item.id} className="movie-card" href={item.metadataUrl} onClick={(event) => { event.preventDefault(); setSelectedCatalogItem(item as unknown as Record<string, any>) }} style={{ color: 'inherit', textDecoration: 'none' }}>
+              <div className="grid grid-movies">{anime.filter((item) => item.contentType === 'anime-movie').slice(0, catalogShownCount).map((item) => <a key={item.id} className="movie-card" href={item.metadataUrl} onClick={(event) => { event.preventDefault(); setSelectedCatalogItem(item as unknown as Record<string, any>) }} style={{ color: 'inherit', textDecoration: 'none' }}>
                 <div className="movie-poster-wrap">{item.poster ? <img className="movie-poster" src={item.poster} alt={item.title} loading="lazy" /> : <div className="movie-poster" />}<span className="movie-quality">{item.seasonYear || 'ANIME'}</span></div>
                 <div className="movie-card-info"><div className="movie-card-title">{item.title}</div><div className="movie-card-meta">{item.format || 'Anime Film'} · {item.seasonYear || '—'}</div></div>
               </a>)}</div>
+              {anime.filter((item) => item.contentType === 'anime-movie').length > catalogShownCount ? <div className="loader-anchor"><button className="btn btn-primary load-more" data-focusable onClick={() => setCatalogShownCount((n) => n + 48)}>Load more ({Math.min(catalogShownCount, anime.filter((item) => item.contentType === 'anime-movie').length)}/{anime.filter((item) => item.contentType === 'anime-movie').length})</button></div> : null}
             </div> : null}
             {cartoonMovies.length ? <div className="row">
               <h2 className="row-title">Cartoon & Animated Movies <span className="chip">{cartoonMovies.length}</span></h2>
-              <div className="grid grid-movies">{cartoonMovies.map((item) => <a key={item.id} className="movie-card" href={item.metadataUrl} onClick={(event) => { event.preventDefault(); setSelectedCatalogItem(item as unknown as Record<string, any>) }} style={{ color: 'inherit', textDecoration: 'none' }}>
+              <div className="grid grid-movies">{cartoonMovies.slice(0, catalogShownCount).map((item) => <a key={item.id} className="movie-card" href={item.metadataUrl} onClick={(event) => { event.preventDefault(); setSelectedCatalogItem(item as unknown as Record<string, any>) }} style={{ color: 'inherit', textDecoration: 'none' }}>
                 <div className="movie-poster-wrap">{item.poster ? <img className="movie-poster" src={item.poster} alt={item.title} loading="lazy" /> : <div className="movie-poster" />}<span className="movie-quality">{item.releaseYear || 'ANIMATION'}</span></div>
                 <div className="movie-card-info"><div className="movie-card-title">{item.title}</div><div className="movie-card-meta">{item.releaseYear || '—'} · {item.country || 'Animation'}</div></div>
               </a>)}</div>
+              {cartoonMovies.length > catalogShownCount ? <div className="loader-anchor"><button className="btn btn-primary load-more" data-focusable onClick={() => setCatalogShownCount((n) => n + 48)}>Load more ({Math.min(catalogShownCount, cartoonMovies.length)}/{cartoonMovies.length})</button></div> : null}
             </div> : null}
           </section>
         ) : null}
@@ -2537,31 +2542,35 @@ export default function App() {
 
             {globalSeriesGroups.map(([category, items]) => <div key={category} className="row">
               <h2 className="row-title">{category} Series <span className="chip">{items.length}</span></h2>
-              <div className="grid grid-movies">{items.map((item) => <a key={item.id} className="movie-card" href={item.metadataUrl} onClick={(event) => { event.preventDefault(); setSelectedCatalogItem(item as unknown as Record<string, any>) }} style={{ color: 'inherit', textDecoration: 'none' }}>
+              <div className="grid grid-movies">{items.slice(0, catalogShownCount).map((item) => <a key={item.id} className="movie-card" href={item.metadataUrl} onClick={(event) => { event.preventDefault(); setSelectedCatalogItem(item as unknown as Record<string, any>) }} style={{ color: 'inherit', textDecoration: 'none' }}>
                 <div className="movie-poster-wrap">{item.poster ? <img className="movie-poster" src={item.poster} alt={item.title} loading="lazy" /> : <div className="movie-poster" />}<span className="movie-quality">{item.releaseYear || 'TV'}</span></div>
                 <div className="movie-card-info"><div className="movie-card-title">{item.title}</div><div className="movie-card-meta">{item.releaseYear || '—'} · {(item.countries || []).slice(0,2).join(', ')}</div></div>
               </a>)}</div>
+              {items.length > catalogShownCount ? <div className="loader-anchor"><button className="btn btn-primary load-more" data-focusable onClick={() => setCatalogShownCount((n) => n + 48)}>Load more ({Math.min(catalogShownCount, items.length)}/{items.length})</button></div> : null}
             </div>)}
             {anime.some((item) => item.contentType === 'anime-series') ? <div className="row">
               <h2 className="row-title">Anime Series <span className="chip">{anime.filter((item) => item.contentType === 'anime-series').length}</span></h2>
-              <div className="grid grid-movies">{anime.filter((item) => item.contentType === 'anime-series').map((item) => <a key={item.id} className="movie-card" href={item.metadataUrl} onClick={(event) => { event.preventDefault(); setSelectedCatalogItem(item as unknown as Record<string, any>) }} style={{ color: 'inherit', textDecoration: 'none' }}>
+              <div className="grid grid-movies">{anime.filter((item) => item.contentType === 'anime-series').slice(0, catalogShownCount).map((item) => <a key={item.id} className="movie-card" href={item.metadataUrl} onClick={(event) => { event.preventDefault(); setSelectedCatalogItem(item as unknown as Record<string, any>) }} style={{ color: 'inherit', textDecoration: 'none' }}>
                 <div className="movie-poster-wrap">{item.poster ? <img className="movie-poster" src={item.poster} alt={item.title} loading="lazy" /> : <div className="movie-poster" />}<span className="movie-quality">{item.seasonYear || 'ANIME'}</span></div>
                 <div className="movie-card-info"><div className="movie-card-title">{item.title}</div><div className="movie-card-meta">{item.format || 'Anime'} · {item.seasonYear || '—'}</div></div>
               </a>)}</div>
+              {anime.filter((item) => item.contentType === 'anime-series').length > catalogShownCount ? <div className="loader-anchor"><button className="btn btn-primary load-more" data-focusable onClick={() => setCatalogShownCount((n) => n + 48)}>Load more ({Math.min(catalogShownCount, anime.filter((item) => item.contentType === 'anime-series').length)}/{anime.filter((item) => item.contentType === 'anime-series').length})</button></div> : null}
             </div> : null}
             {internationalTV.length ? <div className="row">
               <h2 className="row-title">International TV & Dramas <span className="chip">{internationalTV.length}</span></h2>
-              <div className="grid grid-movies">{internationalTV.map((item) => <a key={item.id} className="movie-card" href={item.metadataUrl} onClick={(event) => { event.preventDefault(); setSelectedCatalogItem(item as unknown as Record<string, any>) }} style={{ color: 'inherit', textDecoration: 'none' }}>
+              <div className="grid grid-movies">{internationalTV.slice(0, catalogShownCount).map((item) => <a key={item.id} className="movie-card" href={item.metadataUrl} onClick={(event) => { event.preventDefault(); setSelectedCatalogItem(item as unknown as Record<string, any>) }} style={{ color: 'inherit', textDecoration: 'none' }}>
                 <div className="movie-poster-wrap">{item.poster ? <img className="movie-poster" src={item.poster} alt={item.title} loading="lazy" /> : <div className="movie-poster" />}<span className="movie-quality">{item.releaseYear || 'SERIES'}</span></div>
                 <div className="movie-card-info"><div className="movie-card-title">{item.title}</div><div className="movie-card-meta">{item.releaseYear || '—'} · {item.country || item.language || item.network || 'International'}</div></div>
               </a>)}</div>
+              {internationalTV.length > catalogShownCount ? <div className="loader-anchor"><button className="btn btn-primary load-more" data-focusable onClick={() => setCatalogShownCount((n) => n + 48)}>Load more ({Math.min(catalogShownCount, internationalTV.length)}/{internationalTV.length})</button></div> : null}
             </div> : null}
             {cartoons.length ? <div className="row">
               <h2 className="row-title">Cartoon & Animated Series <span className="chip">{cartoons.length}</span></h2>
-              <div className="grid grid-movies">{cartoons.map((item) => <a key={item.id} className="movie-card" href={item.metadataUrl} onClick={(event) => { event.preventDefault(); setSelectedCatalogItem(item as unknown as Record<string, any>) }} style={{ color: 'inherit', textDecoration: 'none' }}>
+              <div className="grid grid-movies">{cartoons.slice(0, catalogShownCount).map((item) => <a key={item.id} className="movie-card" href={item.metadataUrl} onClick={(event) => { event.preventDefault(); setSelectedCatalogItem(item as unknown as Record<string, any>) }} style={{ color: 'inherit', textDecoration: 'none' }}>
                 <div className="movie-poster-wrap">{item.poster ? <img className="movie-poster" src={item.poster} alt={item.title} loading="lazy" /> : <div className="movie-poster" />}<span className="movie-quality">{item.releaseYear || 'CARTOON'}</span></div>
                 <div className="movie-card-info"><div className="movie-card-title">{item.title}</div><div className="movie-card-meta">{item.releaseYear || '—'} · {item.network || item.language || 'Animation'}</div></div>
               </a>)}</div>
+              {cartoons.length > catalogShownCount ? <div className="loader-anchor"><button className="btn btn-primary load-more" data-focusable onClick={() => setCatalogShownCount((n) => n + 48)}>Load more ({Math.min(catalogShownCount, cartoons.length)}/{cartoons.length})</button></div> : null}
             </div> : null}
           </section>
         ) : null}
