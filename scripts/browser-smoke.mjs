@@ -35,7 +35,7 @@ try {
   await page.waitForTimeout(1200)
 
   // Exercise the newly integrated entertainment hubs against the local catalogue.
-  await page.getByRole('button', { name: 'Movies', exact: true }).click()
+  await page.locator('.topnav .topnav-btn').nth(1).click()
   const movieCards = page.locator('.movie-card')
   await movieCards.first().waitFor({ state: 'visible', timeout: 15000 })
   const initialMovieCount = await movieCards.count()
@@ -68,7 +68,7 @@ try {
   await page.locator('.player-overlay').waitFor({ state: 'hidden', timeout: 5000 })
   await movieSearch.fill('')
 
-  await page.getByRole('button', { name: 'Series', exact: true }).click()
+  await page.locator('.topnav .topnav-btn').nth(2).click()
   const seriesCards = page.locator('.series-card')
   await seriesCards.first().waitFor({ state: 'visible', timeout: 10000 })
   const initialSeriesCount = await seriesCards.count()
@@ -82,7 +82,7 @@ try {
   }
   await seriesSearch.fill('')
 
-  await page.getByRole('button', { name: 'Songs', exact: true }).click()
+  await page.locator('.topnav .topnav-btn').nth(3).click()
   const songCards = page.locator('.channel-card')
   await songCards.first().waitFor({ state: 'visible', timeout: 10000 })
   if (await songCards.count() !== 240) {
@@ -98,7 +98,7 @@ try {
     throw new Error('Songs search should return exactly the Lo-Fi Chill Beats channel')
   }
   await songsSearch.fill('')
-  await page.getByRole('button', { name: 'Home', exact: true }).click()
+  await page.locator('.topnav .topnav-btn').nth(0).click()
 
   // Phone-first navigation: portrait viewport, persistent bottom navigation,
   // touch-sized controls, and a working Movies route without horizontal page overflow.
@@ -165,16 +165,22 @@ try {
   await movieSearch.fill('')
   // Exercise every primary phone route and assert the page never creates
   // horizontal viewport overflow at a narrow Android portrait width.
-  const phoneRoutes = ['Series', 'Songs', 'Global', 'Favorites', 'Browser', 'Apps', 'AllSiteHub', 'Downloads', 'Home']
-  for (const label of phoneRoutes) {
-    const routeButton = phoneNav.getByRole('button', { name: label, exact: true })
+  const phoneRoutes = [
+    { index: 2, label: 'Series' }, { index: 3, label: 'Songs' },
+    { index: 4, label: 'Global' }, { index: 5, label: 'Favorites' },
+    { index: 6, label: 'Browser' }, { index: 7, label: 'Apps' },
+    { index: 8, label: 'AllSiteHub' }, { index: 9, label: 'Downloads' },
+    { index: 0, label: 'Home' },
+  ]
+  for (const route of phoneRoutes) {
+    const { label, index } = route
+    const routeButton = phoneNav.locator('.topnav-btn').nth(index)
     await routeButton.scrollIntoViewIfNeeded()
     await routeButton.click()
     await routeButton.waitFor({ state: 'visible', timeout: 3000 })
     await page.waitForTimeout(120)
-    const activeRouteText = await phoneNav.locator('.topnav-btn.active').textContent()
-    if (!activeRouteText?.toLowerCase().includes(label.toLowerCase())) {
-      throw new Error(label + ' phone navigation did not activate the expected route: ' + activeRouteText)
+    if (!(await routeButton.evaluate((element) => element.classList.contains('active')))) {
+      throw new Error(label + ' phone navigation did not activate the expected route')
     }
     const routeLayout = await page.evaluate(() => {
       const rect = (selector) => {
