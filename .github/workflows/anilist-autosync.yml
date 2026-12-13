@@ -1,4 +1,4 @@
-name: VYORA metadata auto-sync (AniList + TVMaze)
+name: VYORA metadata auto-sync (AniList + TVmaze + Wikidata)
 
 on:
   workflow_dispatch:
