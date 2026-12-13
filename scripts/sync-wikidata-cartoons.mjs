@@ -35,7 +35,7 @@ async function fetchResults() {
   for (let attempt = 0; attempt < 5; attempt++) {
     const response = await fetch(url, {
       headers: {
-        accept: 'application/qlever-results+json',
+        accept: 'application/sparql-results+json',
         'user-agent': 'VYORA-TV metadata sync (https://github.com/mb2638512-a11y/VYORA-TV)',
       },
       signal: AbortSignal.timeout(40000),
