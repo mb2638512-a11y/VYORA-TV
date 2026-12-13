@@ -76,15 +76,24 @@ export class HealthStore extends EventEmitter {
   /* ---------------- status access & updates ---------------- */
 
   get(id) {
-    const rec = this.status.get(id)
-    if (!rec || rec.status === 'offline') return { status: 'online', ts: Date.now(), ms: 0, source: 'default' }
-    return rec
+    // Never guess that an untested channel is online. Unknown is a first-class
+    // state until a real probe or playback report confirms its health.
+    return this.status.get(id) || {
+      id,
+      status: 'unknown',
+      ts: null,
+      ms: 0,
+      source: 'not-probed',
+      bestStream: 0,
+    }
   }
 
   getAll() {
+    // Return a complete status map for the entire catalogue, not just channels
+    // that happened to be probed in this process/session.
     const out = {}
-    for (const [id, rec] of this.status) {
-      out[id] = rec
+    for (const channel of this.store.allChannels()) {
+      out[channel.id] = this.get(channel.id)
     }
     return out
   }
@@ -360,11 +369,14 @@ export class HealthStore extends EventEmitter {
       if (rec.status === 'online') online++
       else if (rec.status === 'offline') offline++
     }
+    const total = this.sweeper.length || this.store.allChannels().length
+    const tracked = Math.min(total, online + offline)
     return {
+      total,
       online,
       offline,
-      unknown: Math.max(0, this.sweeper.length - this.status.size),
-      tracked: this.status.size,
+      unknown: Math.max(0, total - online - offline),
+      tracked,
       queue: this.priority.length,
       sseClients: this.sseClients.size,
       network: this.networkInfo(),
