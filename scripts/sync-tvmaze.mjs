@@ -17,6 +17,13 @@ const SEARCH_TERMS = [
   'DuckTales', 'The Owl House', 'Amphibia', 'Bluey', 'Peppa Pig',
   'Miraculous', 'Winx Club', 'Ben 10', 'Samurai Jack', 'Futurama',
   'Family Guy', 'South Park', 'King of the Hill', 'BoJack Horseman',
+  // Verified 2025–2026 animation additions; search seeds complement the full index scan.
+  'Win or Lose', 'Your Friendly Neighborhood Spider-Man', 'Common Side Effects',
+  'The Wonderfully Weird World of Gumball', 'Iyanu: Child of Wonder', 'Eyes of Wakanda',
+  'Haunted Hotel', 'The Bad Guys: The Series', 'To Be Hero X', 'Sakamoto Days',
+  'Medalist', 'Zenshu', 'StuGo', 'Mermicorno: Starfall', 'Totally Spies!',
+  'The Ramparts of Ice', 'Daemons of the Shadow Realm', 'Akane-banashi',
+  'Rooster Fighter', 'Sentenced to Be a Hero', 'The Darwin Incident',
 ]
 const INTERNATIONAL_SEARCH_TERMS = [
   'Crash Landing on You', 'Squid Game', 'The Glory', 'Extraordinary Attorney Woo',
@@ -38,6 +45,14 @@ const INTERNATIONAL_SEARCH_TERMS = [
   'First Love', 'Hana Yori Dango', 'Alice in Borderland', 'Midnight Diner',
   'F4 Thailand', 'Bad Buddy', '2gether', 'The Gifted',
   'Al Hayba', 'The Exchange', 'Finding Ola',
+  // Recent international dramas and animation, including 2025–2026 premieres.
+  'When Life Gives You Tangerines', 'The Trauma Code: Heroes on Call',
+  'Weak Hero Class 2', 'Study Group', 'Dear X', 'Spirit Fingers', 'Plaza Wars',
+  'S Line', 'The Remarried Empress', 'Nano List', 'Terror Man',
+  'The Judge Returns', 'Spring Fever', 'Typhoon Family', 'Bon Appetit Your Majesty',
+  'Good Boy', 'Our Unwritten Seoul', 'The First Frost', 'The Prisoner of Beauty',
+  'Love’s Ambition', 'Eşref Rüya', 'Uzak Şehir', 'Kral Kaybederse',
+  'Güller ve Günahlar', 'Aik Aur Pakeezah', 'Sher', 'Case No. 9',
   'The Blue Planet II', 'Frozen Planet', 'Planet Earth III', 'The Vietnam War',
   'The Jinx', 'Chef’s Table', 'The Keepers', 'The Staircase',
   'The Rescue', 'The Act of Killing', 'Formula 1 Drive to Survive', 'The Last Czars',
