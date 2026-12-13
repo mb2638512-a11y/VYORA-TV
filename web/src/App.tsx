@@ -106,7 +106,7 @@ function AppBadgeLogo({ app, size = 28 }: { app: InstalledApp; size?: number }) 
   )
 }
 
-const APP_VERSION = '1.0.0'
+const APP_VERSION = '1.0.3'
 const PAGE_SIZE = 240
 const FAV_KEY = 'vyora.favourites'
 const SETTINGS_KEY = 'vyora.settings'
@@ -3448,7 +3448,7 @@ export default function App() {
           t={t}
           settings={settings}
           setSettings={setSettings}
-          mode={isNative ? 'Android TV app' : currentMode()}
+          mode={isNative ? 'Android app' : currentMode()}
           version={APP_VERSION}
           totals={boot?.totals}
           theme={theme}
