@@ -1,0 +1,4321 @@
+{
+  "source": "Wikidata Query Service",
+  "license": "Wikidata structured data is CC0; linked Wikimedia Commons images retain their own file licenses.",
+  "generatedAt": "2026-12-13T17:39:48.152Z",
+  "total": 196,
+  "policy": "Metadata only. No unauthorized playback URLs are created.",
+  "items": [
+    {
+      "id": "wikidata-Q133454317",
+      "source": "wikidata",
+      "sourceId": "Q133454317",
+      "title": "Coco 2",
+      "description": "upcoming animated film directed by Lee Unkrich and Adrian Molina",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2029-11-21",
+      "releaseYear": 2029,
+      "country": "United States",
+      "imdbId": "tt36261036",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q133454317",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q139578193",
+      "source": "wikidata",
+      "sourceId": "Q139578193",
+      "title": "Q139578193",
+      "description": "2029 animated film by Eymen Başar",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2029-01-01",
+      "releaseYear": 2029,
+      "country": "Turkey",
+      "imdbId": "tt39277458",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q139578193",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q139149167",
+      "source": "wikidata",
+      "sourceId": "Q139149167",
+      "title": "The Lunar Chronicles",
+      "description": "upcoming film directed by Noëlle Raffaele",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2028-11-03",
+      "releaseYear": 2028,
+      "country": "United States",
+      "imdbId": "tt17423726",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q139149167",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q128798950",
+      "source": "wikidata",
+      "sourceId": "Q128798950",
+      "title": "Incredibles 3",
+      "description": "upcoming animated film directed by Peter Sohn",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2028-06-16",
+      "releaseYear": 2028,
+      "country": "United States",
+      "imdbId": "tt33088418",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q128798950",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q142238538",
+      "source": "wikidata",
+      "sourceId": "Q142238538",
+      "title": "Pocoyo: The Movie",
+      "description": "upcoming 2028 animated film",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2028-01-01",
+      "releaseYear": 2028,
+      "country": "Spain",
+      "imdbId": null,
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q142238538",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q116740642",
+      "source": "wikidata",
+      "sourceId": "Q116740642",
+      "title": "Frozen 3",
+      "description": "2027 animated film directed by Jennifer Lee",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2027-11-24",
+      "releaseYear": 2027,
+      "country": "United States",
+      "imdbId": "tt26680923",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q116740642",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q29616901",
+      "source": "wikidata",
+      "sourceId": "Q29616901",
+      "title": "The Ark and the Aardvark",
+      "description": "upcoming film directed by Rob Minkoff and Mark Koetsier",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2027-10-22",
+      "releaseYear": 2027,
+      "country": "United States",
+      "imdbId": "tt1117392",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q29616901",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q138818281",
+      "source": "wikidata",
+      "sourceId": "Q138818281",
+      "title": "Q138818281",
+      "description": null,
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2027-10-08",
+      "releaseYear": 2027,
+      "country": "Canada",
+      "imdbId": "tt43136190",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q138818281",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q141762309",
+      "source": "wikidata",
+      "sourceId": "Q141762309",
+      "title": "The Haunting of Hotel Transylvania",
+      "description": null,
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2027-10-08",
+      "releaseYear": 2027,
+      "country": "United States",
+      "imdbId": "tt43674934",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q141762309",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q136401922",
+      "source": "wikidata",
+      "sourceId": "Q136401922",
+      "title": "The Simpsons vs. The Future: The Movie",
+      "description": "announced 2027 American animated film",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2027-09-02",
+      "releaseYear": 2027,
+      "country": "United States",
+      "imdbId": "tt38561132",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q136401922",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q136661855",
+      "source": "wikidata",
+      "sourceId": "Q136661855",
+      "title": "The Bluey Movie",
+      "description": "upcoming animated film directed by Joe Brumm",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2027-08-06",
+      "releaseYear": 2027,
+      "country": "Australia",
+      "imdbId": "tt35050152",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q136661855",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q30750216",
+      "source": "wikidata",
+      "sourceId": "Q30750216",
+      "title": "Q30750216",
+      "description": "upcoming animated film directed by Walt Dohrn and Conrad Vernon",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2027-06-30",
+      "releaseYear": 2027,
+      "country": "United States",
+      "imdbId": "tt6113186",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q30750216",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q110152284",
+      "source": "wikidata",
+      "sourceId": "Q110152284",
+      "title": "Q110152284",
+      "description": "2027 animated film directed by Bob Persichetti and Justin K. Thompson",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2027-06-18",
+      "releaseYear": 2027,
+      "country": "United States",
+      "imdbId": "tt16360004",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q110152284",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q127984209",
+      "source": "wikidata",
+      "sourceId": "Q127984209",
+      "title": "Bad Fairies",
+      "description": "upcoming animated film directed by Megan Nicole Dong",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2027-05-21",
+      "releaseYear": 2027,
+      "country": "United Kingdom",
+      "imdbId": "tt28018076",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q127984209",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q140313972",
+      "source": "wikidata",
+      "sourceId": "Q140313972",
+      "title": "Not Alone",
+      "description": "2027 American animated science fiction romantic comedy film",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2027-04-16",
+      "releaseYear": 2027,
+      "country": "United States",
+      "imdbId": "tt43609247",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q140313972",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q138722268",
+      "source": "wikidata",
+      "sourceId": "Q138722268",
+      "title": "Gatto",
+      "description": null,
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2027-03-05",
+      "releaseYear": 2027,
+      "country": "United States",
+      "imdbId": null,
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q138722268",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q135001892",
+      "source": "wikidata",
+      "sourceId": "Q135001892",
+      "title": "Gatto",
+      "description": "upcoming animated film directed by Enrico Casarosa",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2027-03-05",
+      "releaseYear": 2027,
+      "country": "United States",
+      "imdbId": "tt26443610",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q135001892",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q136735877",
+      "source": "wikidata",
+      "sourceId": "Q136735877",
+      "title": "CoComelon: The Movie",
+      "description": "upcoming animated film directed by Kat Good",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2027-02-12",
+      "releaseYear": 2027,
+      "country": "United States",
+      "imdbId": "tt31339071",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q136735877",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q131101064",
+      "source": "wikidata",
+      "sourceId": "Q131101064",
+      "title": "Ice Age: Boiling Point",
+      "description": "2027 animated film",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2027-02-04",
+      "releaseYear": 2027,
+      "country": "United States",
+      "imdbId": "tt34512981",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q131101064",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q141445254",
+      "source": "wikidata",
+      "sourceId": "Q141445254",
+      "title": "Pleasant Goat and Big Big Wolf: Dunk for Future 2",
+      "description": "upcoming animated film",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2027-01-01",
+      "releaseYear": 2027,
+      "country": null,
+      "imdbId": null,
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q141445254",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q104898016",
+      "source": "wikidata",
+      "sourceId": "Q104898016",
+      "title": "The Drummer & The Princess",
+      "description": "2021 film directed by Alex Vladimír Pieter",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2027-01-01",
+      "releaseYear": 2027,
+      "country": "United Kingdom",
+      "imdbId": "tt7705056",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q104898016",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q142532321",
+      "source": "wikidata",
+      "sourceId": "Q142532321",
+      "title": "Q142532321",
+      "description": null,
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-12-25",
+      "releaseYear": 2026,
+      "country": "Norway",
+      "imdbId": null,
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q142532321",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q137761539",
+      "source": "wikidata",
+      "sourceId": "Q137761539",
+      "title": "Viqueens",
+      "description": null,
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-12-25",
+      "releaseYear": 2026,
+      "country": "Norway",
+      "imdbId": "tt38886307",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q137761539",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q128809323",
+      "source": "wikidata",
+      "sourceId": "Q128809323",
+      "title": "The Angry Birds Movie 3",
+      "description": "upcoming animated film directed by John Rice",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-12-23",
+      "releaseYear": 2026,
+      "country": "United States",
+      "imdbId": "tt32557122",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q128809323",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q126680766",
+      "source": "wikidata",
+      "sourceId": "Q126680766",
+      "title": "Q126680766",
+      "description": null,
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-12-11",
+      "releaseYear": 2026,
+      "country": "Spain",
+      "imdbId": "tt38991864",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q126680766",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q126305993",
+      "source": "wikidata",
+      "sourceId": "Q126305993",
+      "title": "Q126305993",
+      "description": "2026 animated film",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-12-02",
+      "releaseYear": 2026,
+      "country": "France",
+      "imdbId": "tt32243339",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q126305993",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q142346640",
+      "source": "wikidata",
+      "sourceId": "Q142346640",
+      "title": "Unlocking Your Light Within",
+      "description": "2026 animated musical film written by Luis Miguel Gallardo",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-11-21",
+      "releaseYear": 2026,
+      "country": null,
+      "imdbId": null,
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q142346640",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q138772825",
+      "source": "wikidata",
+      "sourceId": "Q138772825",
+      "title": "Santa Claus and the Magic Drum",
+      "description": "upcoming film directed by Samuel Harjanne",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-11-20",
+      "releaseYear": 2026,
+      "country": "Sweden",
+      "imdbId": null,
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q138772825",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q141108492",
+      "source": "wikidata",
+      "sourceId": "Q141108492",
+      "title": "Viana – A Lenda dos Corações de Ouro",
+      "description": "Portuguese animated film",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-11-19",
+      "releaseYear": 2026,
+      "country": "Portugal",
+      "imdbId": null,
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q141108492",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q142069873",
+      "source": "wikidata",
+      "sourceId": "Q142069873",
+      "title": "A Proud Family Wizmas",
+      "description": "2026 film by Bruce W. Smith and David H. Brooks",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-11-14",
+      "releaseYear": 2026,
+      "country": "United States",
+      "imdbId": "tt43596156",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q142069873",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q136027913",
+      "source": "wikidata",
+      "sourceId": "Q136027913",
+      "title": "Hexed",
+      "description": "2026 animated film directed by Fawn Veerasunthorn and Jason Hand",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-11-12",
+      "releaseYear": 2026,
+      "country": "United States",
+      "imdbId": "tt38077943",
+      "genres": [
+        "Animation"
+      ],
+      "poster": "https://commons.wikimedia.org/wiki/Special:FilePath/http%3A%2F%2Fcommons.wikimedia.org%2Fwiki%2FSpecial%3AFilePath%2FDisney%2527s%2520Hexed%2520film%2520logo.svg?width=500",
+      "metadataUrl": "http://www.wikidata.org/entity/Q136027913",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q142085731",
+      "source": "wikidata",
+      "sourceId": "Q142085731",
+      "title": "Santa’s Workshop",
+      "description": "2026 Norwegian film by Rasmus A. Sivertsen and Mette Tange",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-11-05",
+      "releaseYear": 2026,
+      "country": "Norway",
+      "imdbId": "tt41475646",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q142085731",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q142317723",
+      "source": "wikidata",
+      "sourceId": "Q142317723",
+      "title": "Welcome to Dolly's House",
+      "description": "2026 animated film",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-10-30",
+      "releaseYear": 2026,
+      "country": null,
+      "imdbId": "tt37038996",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q142317723",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q141827108",
+      "source": "wikidata",
+      "sourceId": "Q141827108",
+      "title": "Lucy Lost",
+      "description": "2026 animated film directed by Olivier Clert",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-10-28",
+      "releaseYear": 2026,
+      "country": "France",
+      "imdbId": "tt10569744",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q141827108",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q122932991",
+      "source": "wikidata",
+      "sourceId": "Q122932991",
+      "title": "The Cat in the Hat",
+      "description": "2026 animated film directed by Erica Rivinoja and Alessandro Carloni",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-10-25",
+      "releaseYear": 2026,
+      "country": "United States",
+      "imdbId": "tt2321555",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q122932991",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q140911531",
+      "source": "wikidata",
+      "sourceId": "Q140911531",
+      "title": "Q140911531",
+      "description": null,
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-10-23",
+      "releaseYear": 2026,
+      "country": "Spain",
+      "imdbId": "tt43600835",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q140911531",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q123058740",
+      "source": "wikidata",
+      "sourceId": "Q123058740",
+      "title": "Wildwood",
+      "description": "2026 animated film directed by Travis Knight",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-10-22",
+      "releaseYear": 2026,
+      "country": "United States",
+      "imdbId": "tt2056785",
+      "genres": [
+        "Animation"
+      ],
+      "poster": "https://commons.wikimedia.org/wiki/Special:FilePath/http%3A%2F%2Fcommons.wikimedia.org%2Fwiki%2FSpecial%3AFilePath%2FPortland%252C%2520Oregon%252C%2520October%25202026%2520-%2520105.jpg?width=500",
+      "metadataUrl": "http://www.wikidata.org/entity/Q123058740",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q131543063",
+      "source": "wikidata",
+      "sourceId": "Q131543063",
+      "title": "Jumbo",
+      "description": "2025 Indonesian film by Ryan Adriandhy",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-10-15",
+      "releaseYear": 2026,
+      "country": "Indonesia",
+      "imdbId": "tt27433995",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q131543063",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q126722991",
+      "source": "wikidata",
+      "sourceId": "Q126722991",
+      "title": "Ray Gunn",
+      "description": "2026 animated film directed by Brad Bird",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-10-10",
+      "releaseYear": 2026,
+      "country": "United States",
+      "imdbId": "tt18270542",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q126722991",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q116996035",
+      "source": "wikidata",
+      "sourceId": "Q116996035",
+      "title": "Tales from the Magic Garden",
+      "description": "2025 animated film directed by David Súkup, Jean-Claude Rozec, Patrik Pašš and Leon Vidmar",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-10-08",
+      "releaseYear": 2026,
+      "country": "Czech Republic",
+      "imdbId": "tt10312938",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q116996035",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q136647519",
+      "source": "wikidata",
+      "sourceId": "Q136647519",
+      "title": "The Songbird's Secret",
+      "description": "2025 animation film by Antoine Lanciaux",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-10-08",
+      "releaseYear": 2026,
+      "country": "France",
+      "imdbId": "tt29497084",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q136647519",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q142018818",
+      "source": "wikidata",
+      "sourceId": "Q142018818",
+      "title": "Q142018818",
+      "description": "2026 Russian animated film, remake of the 1981 short",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-10-01",
+      "releaseYear": 2026,
+      "country": "Russia",
+      "imdbId": null,
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q142018818",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q182153",
+      "source": "wikidata",
+      "sourceId": "Q182153",
+      "title": "Cars",
+      "description": "2006 animated film directed by John Lasseter",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-09-17",
+      "releaseYear": 2026,
+      "country": "United States",
+      "imdbId": "tt0317219",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q182153",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q141656526",
+      "source": "wikidata",
+      "sourceId": "Q141656526",
+      "title": "Butterfly Effect: Azzam",
+      "description": "2026 AI-generated film",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-09-10",
+      "releaseYear": 2026,
+      "country": "Saudi Arabia",
+      "imdbId": "tt45373763",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q141656526",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q141459290",
+      "source": "wikidata",
+      "sourceId": "Q141459290",
+      "title": "Atlas: The Animated Movie",
+      "description": "2026 film",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-09-09",
+      "releaseYear": 2026,
+      "country": "United States",
+      "imdbId": "tt23053766",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q141459290",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q141610760",
+      "source": "wikidata",
+      "sourceId": "Q141610760",
+      "title": "Mahaprabhu Jagannath",
+      "description": "Indian animated film",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-09-04",
+      "releaseYear": 2026,
+      "country": "India",
+      "imdbId": "tt43615888",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q141610760",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q140673931",
+      "source": "wikidata",
+      "sourceId": "Q140673931",
+      "title": "Rock Bottom",
+      "description": "2026 animated film",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-09-03",
+      "releaseYear": 2026,
+      "country": "Mexico",
+      "imdbId": "tt39399214",
+      "genres": [
+        "Animation"
+      ],
+      "poster": "https://commons.wikimedia.org/wiki/Special:FilePath/http%3A%2F%2Fcommons.wikimedia.org%2Fwiki%2FSpecial%3AFilePath%2FSeminci%25202026%2520-%2520Equipo%2520Gungo%2520y%2520los%2520juegos%2520cavern%25C3%25ADcolas%2520-%25201.jpg?width=500",
+      "metadataUrl": "http://www.wikidata.org/entity/Q140673931",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q137850120",
+      "source": "wikidata",
+      "sourceId": "Q137850120",
+      "title": "Moonzy: The Other Side of the Moon",
+      "description": "2026 Russian film",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-08-27",
+      "releaseYear": 2026,
+      "country": "Russia",
+      "imdbId": "tt38607788",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q137850120",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q140770794",
+      "source": "wikidata",
+      "sourceId": "Q140770794",
+      "title": "Tad and the Magic Lamp",
+      "description": "2026 Spanish film",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-08-26",
+      "releaseYear": 2026,
+      "country": "Spain",
+      "imdbId": "tt36164852",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q140770794",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q141503933",
+      "source": "wikidata",
+      "sourceId": "Q141503933",
+      "title": "Batman: Knightfall Part 1: Knightfall",
+      "description": "2026 animated superhero film",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-08-25",
+      "releaseYear": 2026,
+      "country": "United States",
+      "imdbId": "tt32333324",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q141503933",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q141078509",
+      "source": "wikidata",
+      "sourceId": "Q141078509",
+      "title": "Q141078509",
+      "description": "2026 Chinese animated film directed by Xin Yumeng",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-08-05",
+      "releaseYear": 2026,
+      "country": "People's Republic of China",
+      "imdbId": "tt44146991",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q141078509",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q138856983",
+      "source": "wikidata",
+      "sourceId": "Q138856983",
+      "title": "Teenieping: Legend of the Whale Heartstone",
+      "description": null,
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-08-05",
+      "releaseYear": 2026,
+      "country": "South Korea",
+      "imdbId": null,
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q138856983",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q125447555",
+      "source": "wikidata",
+      "sourceId": "Q125447555",
+      "title": "Avatar Aang: The Last Airbender",
+      "description": "2026 animated film directed by Lauren Montgomery",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-07-25",
+      "releaseYear": 2026,
+      "country": "United States",
+      "imdbId": "tt18259538",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q125447555",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q132802215",
+      "source": "wikidata",
+      "sourceId": "Q132802215",
+      "title": "Paw Patrol: The Dino Movie",
+      "description": "2026 animated film directed by Cal Brunker",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-07-24",
+      "releaseYear": 2026,
+      "country": "United States",
+      "imdbId": "tt29356163",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q132802215",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q140732175",
+      "source": "wikidata",
+      "sourceId": "Q140732175",
+      "title": "Three Kingdoms: The Beginning",
+      "description": "2026 animated film",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-07-10",
+      "releaseYear": 2026,
+      "country": "People's Republic of China",
+      "imdbId": "tt43515124",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q140732175",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q127605787",
+      "source": "wikidata",
+      "sourceId": "Q127605787",
+      "title": "Minions & Monsters",
+      "description": "2026 animated film directed by Pierre Coffin",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-06-24",
+      "releaseYear": 2026,
+      "country": "United States",
+      "imdbId": "tt32890033",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q127605787",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q124518151",
+      "source": "wikidata",
+      "sourceId": "Q124518151",
+      "title": "Rogue Trooper",
+      "description": "2026 animated film directed by Duncan Jones",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-06-22",
+      "releaseYear": 2026,
+      "country": "United Kingdom",
+      "imdbId": "tt8707622",
+      "genres": [
+        "Animation"
+      ],
+      "poster": "https://commons.wikimedia.org/wiki/Special:FilePath/http%3A%2F%2Fcommons.wikimedia.org%2Fwiki%2FSpecial%3AFilePath%2FRogue%2520Trooper%2520Panel%2520at%2520TIFF%2520%252726.jpg?width=500",
+      "metadataUrl": "http://www.wikidata.org/entity/Q124518151",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q140481035",
+      "source": "wikidata",
+      "sourceId": "Q140481035",
+      "title": "The Girl in the Clouds",
+      "description": null,
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-06-22",
+      "releaseYear": 2026,
+      "country": "France",
+      "imdbId": "tt20259240",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q140481035",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q140319866",
+      "source": "wikidata",
+      "sourceId": "Q140319866",
+      "title": "The Violinist",
+      "description": "2026 Spain and Singapore film",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-06-22",
+      "releaseYear": 2026,
+      "country": "Italy",
+      "imdbId": "tt30388264",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q140319866",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q140319951",
+      "source": "wikidata",
+      "sourceId": "Q140319951",
+      "title": "Yugly",
+      "description": null,
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-06-21",
+      "releaseYear": 2026,
+      "country": "France",
+      "imdbId": "tt7081280",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q140319951",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q113641997",
+      "source": "wikidata",
+      "sourceId": "Q113641997",
+      "title": "Q113641997",
+      "description": "2026 animated film directed by Andrew Stanton",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-06-09",
+      "releaseYear": 2026,
+      "country": "United States",
+      "imdbId": "tt29355505",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q113641997",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q135926806",
+      "source": "wikidata",
+      "sourceId": "Q135926806",
+      "title": "Animal Party",
+      "description": "2026 animated film directed by Jalmari Helander and Kari Juusonen",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-06-08",
+      "releaseYear": 2026,
+      "country": "Finland",
+      "imdbId": null,
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q135926806",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q139127822",
+      "source": "wikidata",
+      "sourceId": "Q139127822",
+      "title": "The Amazing Digital Circus: The Last Act",
+      "description": "Theatrical release of The Amazing Digital Circus episodes 8 and 9",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-06-04",
+      "releaseYear": 2026,
+      "country": "Australia",
+      "imdbId": "tt41635245",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q139127822",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q140011542",
+      "source": "wikidata",
+      "sourceId": "Q140011542",
+      "title": "Winnipeg, the Seed of Hope",
+      "description": "2026 film directed by Beñat Beitia and Elio Quiroga",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-06-01",
+      "releaseYear": 2026,
+      "country": "Argentina",
+      "imdbId": "tt12097608",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q140011542",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q139623089",
+      "source": "wikidata",
+      "sourceId": "Q139623089",
+      "title": "Iron Boy",
+      "description": "2026 animated film directed by Louis Clichy",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-05-19",
+      "releaseYear": 2026,
+      "country": "Belgium",
+      "imdbId": "tt36639956",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q139623089",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q139159596",
+      "source": "wikidata",
+      "sourceId": "Q139159596",
+      "title": "Jim Queen",
+      "description": "2026 animated film directed by Nicolas Athané and Marco Nguyen",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-05-18",
+      "releaseYear": 2026,
+      "country": "France",
+      "imdbId": "tt36955518",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q139159596",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q141781336",
+      "source": "wikidata",
+      "sourceId": "Q141781336",
+      "title": "Viva Carmen",
+      "description": "2026 film by Sébastian Laudenbach",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-05-15",
+      "releaseYear": 2026,
+      "country": "France",
+      "imdbId": "tt29034109",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q141781336",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q140401176",
+      "source": "wikidata",
+      "sourceId": "Q140401176",
+      "title": "Blaise",
+      "description": "2026 French film",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-05-14",
+      "releaseYear": 2026,
+      "country": "France",
+      "imdbId": "tt40424260",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q140401176",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q139595112",
+      "source": "wikidata",
+      "sourceId": "Q139595112",
+      "title": "Tangles",
+      "description": "2026 animated film directed by Leah Nelson",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-05-14",
+      "releaseYear": 2026,
+      "country": "Canada",
+      "imdbId": "tt22183852",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q139595112",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q140319763",
+      "source": "wikidata",
+      "sourceId": "Q140319763",
+      "title": "In Waves",
+      "description": "2026 French and Belgian film directed by Phuong Mai Nguyen",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-05-13",
+      "releaseYear": 2026,
+      "country": "France",
+      "imdbId": "tt27672817",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q140319763",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q139793794",
+      "source": "wikidata",
+      "sourceId": "Q139793794",
+      "title": "Copán: La Leyenda",
+      "description": "2026 Honduran film",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-05-07",
+      "releaseYear": 2026,
+      "country": "Honduras",
+      "imdbId": "tt42980748",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q139793794",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q130349248",
+      "source": "wikidata",
+      "sourceId": "Q130349248",
+      "title": "Maya, Give Me a Title",
+      "description": "2025 film directed by Michel Gondry",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-05-01",
+      "releaseYear": 2026,
+      "country": "France",
+      "imdbId": "tt31809821",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q130349248",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q126709560",
+      "source": "wikidata",
+      "sourceId": "Q126709560",
+      "title": "Swapped",
+      "description": "2026 animated film directed by Nathan Greno",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-05-01",
+      "releaseYear": 2026,
+      "country": "United States",
+      "imdbId": "tt29552248",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q126709560",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q137535221",
+      "source": "wikidata",
+      "sourceId": "Q137535221",
+      "title": "Charlie the Wonderdog",
+      "description": "2025 film by Shea Wageman",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-04-30",
+      "releaseYear": 2026,
+      "country": "Canada",
+      "imdbId": "tt29612071",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q137535221",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q142154135",
+      "source": "wikidata",
+      "sourceId": "Q142154135",
+      "title": "La Familia del Barrio: La Maldición del Quinto Partido",
+      "description": "2026 film directed by Ornella Artista and Sergio Lebrija",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-04-23",
+      "releaseYear": 2026,
+      "country": "Mexico",
+      "imdbId": "tt42027122",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q142154135",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q138497911",
+      "source": "wikidata",
+      "sourceId": "Q138497911",
+      "title": "The Candy World Movie",
+      "description": "2026 animated short flim",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-04-19",
+      "releaseYear": 2026,
+      "country": "United States",
+      "imdbId": "tt39394569",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q138497911",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q124806421",
+      "source": "wikidata",
+      "sourceId": "Q124806421",
+      "title": "The Super Mario Galaxy Movie",
+      "description": "2026 animated film directed by Aaron Horvath and Michael Jelenic",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-04-01",
+      "releaseYear": 2026,
+      "country": "United States",
+      "imdbId": "tt28650488",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q124806421",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q128798957",
+      "source": "wikidata",
+      "sourceId": "Q128798957",
+      "title": "Q128798957",
+      "description": "2026 animated film directed by Daniel Chong",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-02-28",
+      "releaseYear": 2026,
+      "country": "United States",
+      "imdbId": "tt26443616",
+      "genres": [
+        "Animation"
+      ],
+      "poster": "https://commons.wikimedia.org/wiki/Special:FilePath/http%3A%2F%2Fcommons.wikimedia.org%2Fwiki%2FSpecial%3AFilePath%2FHoppers.svg?width=500",
+      "metadataUrl": "http://www.wikidata.org/entity/Q128798957",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q124808467",
+      "source": "wikidata",
+      "sourceId": "Q124808467",
+      "title": "The Super Elfkins",
+      "description": "2024 animated film directed by Ute von Münchow-Pohl",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-02-20",
+      "releaseYear": 2026,
+      "country": "Austria",
+      "imdbId": "tt31259487",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q124808467",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q138349016",
+      "source": "wikidata",
+      "sourceId": "Q138349016",
+      "title": "Q138349016",
+      "description": null,
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-02-18",
+      "releaseYear": 2026,
+      "country": "Slovakia",
+      "imdbId": "tt39371349",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q138349016",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q138333065",
+      "source": "wikidata",
+      "sourceId": "Q138333065",
+      "title": "Q138333065",
+      "description": null,
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-02-17",
+      "releaseYear": 2026,
+      "country": "Switzerland",
+      "imdbId": "tt39206685",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q138333065",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q138349774",
+      "source": "wikidata",
+      "sourceId": "Q138349774",
+      "title": "Q138349774",
+      "description": null,
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-02-17",
+      "releaseYear": 2026,
+      "country": "Germany",
+      "imdbId": "tt39371363",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q138349774",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q138281628",
+      "source": "wikidata",
+      "sourceId": "Q138281628",
+      "title": "Light Pillar",
+      "description": null,
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-02-14",
+      "releaseYear": 2026,
+      "country": "People's Republic of China",
+      "imdbId": "tt32409947",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q138281628",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q138339277",
+      "source": "wikidata",
+      "sourceId": "Q138339277",
+      "title": "Q138339277",
+      "description": null,
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-02-14",
+      "releaseYear": 2026,
+      "country": "Italy",
+      "imdbId": "tt39385928",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q138339277",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q138006600",
+      "source": "wikidata",
+      "sourceId": "Q138006600",
+      "title": "Unstoppable",
+      "description": "2026 Norwegian animated film directed by Martin Lund",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-02-04",
+      "releaseYear": 2026,
+      "country": "Norway",
+      "imdbId": "tt26680792",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q138006600",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q139100608",
+      "source": "wikidata",
+      "sourceId": "Q139100608",
+      "title": "Mumbo Jumbo",
+      "description": "2026 film by Stine Marie Buhl and Karsten Kiilerich",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-01-29",
+      "releaseYear": 2026,
+      "country": "Kingdom of Denmark",
+      "imdbId": "tt28942997",
+      "genres": [
+        "Animation"
+      ],
+      "poster": "https://commons.wikimedia.org/wiki/Special:FilePath/http%3A%2F%2Fcommons.wikimedia.org%2Fwiki%2FSpecial%3AFilePath%2FMumbo%2520mascot%2520%25282026%2529.jpg?width=500",
+      "metadataUrl": "http://www.wikidata.org/entity/Q139100608",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q138048273",
+      "source": "wikidata",
+      "sourceId": "Q138048273",
+      "title": "Dominykas the Horse's Journey to the Stars",
+      "description": "2026 animated film directed by Vytautas V. Landsbergis",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-01-16",
+      "releaseYear": 2026,
+      "country": "Lithuania",
+      "imdbId": null,
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q138048273",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q138908830",
+      "source": "wikidata",
+      "sourceId": "Q138908830",
+      "title": "Q138908830",
+      "description": null,
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-01-14",
+      "releaseYear": 2026,
+      "country": "South Korea",
+      "imdbId": null,
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q138908830",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q141142855",
+      "source": "wikidata",
+      "sourceId": "Q141142855",
+      "title": "Arnie & Barney",
+      "description": "2026 animated movie",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-01-01",
+      "releaseYear": 2026,
+      "country": null,
+      "imdbId": "tt38582706",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q141142855",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q140388963",
+      "source": "wikidata",
+      "sourceId": "Q140388963",
+      "title": "Dominykas the Horse's Journey to the Stars",
+      "description": null,
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-01-01",
+      "releaseYear": 2026,
+      "country": "Lithuania",
+      "imdbId": "tt39050244",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q140388963",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q140667466",
+      "source": "wikidata",
+      "sourceId": "Q140667466",
+      "title": "Hansel and Gretel",
+      "description": "2026 Chilean animation film by Joaquín Cociña and Cristóbal León",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-01-01",
+      "releaseYear": 2026,
+      "country": "Chile",
+      "imdbId": "tt36814084",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q140667466",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q140922184",
+      "source": "wikidata",
+      "sourceId": "Q140922184",
+      "title": "Mickey Mouse Clubhouse+: Mickey's Country Farm",
+      "description": "special of Mickey Mouse Clubhouse+",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-01-01",
+      "releaseYear": 2026,
+      "country": null,
+      "imdbId": "tt43387938",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q140922184",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q104897712",
+      "source": "wikidata",
+      "sourceId": "Q104897712",
+      "title": "Q104897712",
+      "description": "film",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-01-01",
+      "releaseYear": 2026,
+      "country": "Slovakia",
+      "imdbId": "tt11312412",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q104897712",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q113362766",
+      "source": "wikidata",
+      "sourceId": "Q113362766",
+      "title": "Q113362766",
+      "description": "film directed by Cyril Podolský",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-01-01",
+      "releaseYear": 2026,
+      "country": "Czech Republic",
+      "imdbId": null,
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q113362766",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q140307824",
+      "source": "wikidata",
+      "sourceId": "Q140307824",
+      "title": "Q140307824",
+      "description": null,
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-01-01",
+      "releaseYear": 2026,
+      "country": "Armenia",
+      "imdbId": null,
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q140307824",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q141978617",
+      "source": "wikidata",
+      "sourceId": "Q141978617",
+      "title": "Q141978617",
+      "description": null,
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-01-01",
+      "releaseYear": 2026,
+      "country": "Georgia",
+      "imdbId": null,
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q141978617",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q141978820",
+      "source": "wikidata",
+      "sourceId": "Q141978820",
+      "title": "Q141978820",
+      "description": null,
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-01-01",
+      "releaseYear": 2026,
+      "country": "Poland",
+      "imdbId": null,
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q141978820",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q113640013",
+      "source": "wikidata",
+      "sourceId": "Q113640013",
+      "title": "Raven Girl",
+      "description": "2026 animated film directed by Jericca Cleland and Konrad Nuka Godtfredsen",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-01-01",
+      "releaseYear": 2026,
+      "country": "Denmark",
+      "imdbId": null,
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q113640013",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q137485155",
+      "source": "wikidata",
+      "sourceId": "Q137485155",
+      "title": "Slay the Gods Movie: The Dead of Cangnan",
+      "description": null,
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-01-01",
+      "releaseYear": 2026,
+      "country": "People's Republic of China",
+      "imdbId": null,
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q137485155",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q141989684",
+      "source": "wikidata",
+      "sourceId": "Q141989684",
+      "title": "Spidey and the Avengers: Halloween Team-Up!",
+      "description": null,
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-01-01",
+      "releaseYear": 2026,
+      "country": "United States",
+      "imdbId": "tt37850679",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q141989684",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q141261694",
+      "source": "wikidata",
+      "sourceId": "Q141261694",
+      "title": "The Boa Woman",
+      "description": "2026 film",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-01-01",
+      "releaseYear": 2026,
+      "country": null,
+      "imdbId": null,
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q141261694",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q141555499",
+      "source": "wikidata",
+      "sourceId": "Q141555499",
+      "title": "The Last Spring",
+      "description": "2026 short film directed by Mathilde Bédoue",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-01-01",
+      "releaseYear": 2026,
+      "country": "France",
+      "imdbId": "tt42004472",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q141555499",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q136428319",
+      "source": "wikidata",
+      "sourceId": "Q136428319",
+      "title": "The Pout-Pout Fish",
+      "description": "2026 film",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-01-01",
+      "releaseYear": 2026,
+      "country": "United States",
+      "imdbId": "tt12824390",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q136428319",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q141189780",
+      "source": "wikidata",
+      "sourceId": "Q141189780",
+      "title": "The Shrew of Destiny",
+      "description": null,
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-01-01",
+      "releaseYear": 2026,
+      "country": "Poland",
+      "imdbId": "tt10845876",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q141189780",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q141784038",
+      "source": "wikidata",
+      "sourceId": "Q141784038",
+      "title": "Which Food Is Killing You?",
+      "description": "2026 animated documentary film",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2026-01-01",
+      "releaseYear": 2026,
+      "country": "Ireland",
+      "imdbId": "tt47438286",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q141784038",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q125473414",
+      "source": "wikidata",
+      "sourceId": "Q125473414",
+      "title": "Q125473414",
+      "description": null,
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-12-25",
+      "releaseYear": 2025,
+      "country": "Russia",
+      "imdbId": "tt37244653",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q125473414",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q113296873",
+      "source": "wikidata",
+      "sourceId": "Q113296873",
+      "title": "Red Mask: Handbook for Superheroes",
+      "description": "2025 animated film",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-12-25",
+      "releaseYear": 2025,
+      "country": "Sweden",
+      "imdbId": "tt21431604",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q113296873",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q136565787",
+      "source": "wikidata",
+      "sourceId": "Q136565787",
+      "title": "David",
+      "description": "2025 animated biblical film",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-12-19",
+      "releaseYear": 2025,
+      "country": "South Africa",
+      "imdbId": "tt15678738",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q136565787",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q130472085",
+      "source": "wikidata",
+      "sourceId": "Q130472085",
+      "title": "Q130472085",
+      "description": null,
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-12-19",
+      "releaseYear": 2025,
+      "country": "Sweden",
+      "imdbId": "tt32140230",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q130472085",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q118847776",
+      "source": "wikidata",
+      "sourceId": "Q118847776",
+      "title": "The SpongeBob Movie: Search for SquarePants",
+      "description": "2025 animated film directed by Derek Drymon",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-12-19",
+      "releaseYear": 2025,
+      "country": "United States",
+      "imdbId": "tt23572848",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q118847776",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q113362679",
+      "source": "wikidata",
+      "sourceId": "Q113362679",
+      "title": "Tony, Shelly and the Magic Light",
+      "description": "2023 stop-motion film directed by Filip Pošivač",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-12-18",
+      "releaseYear": 2025,
+      "country": "Hungary",
+      "imdbId": "tt14506102",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q113362679",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q133354268",
+      "source": "wikidata",
+      "sourceId": "Q133354268",
+      "title": "Exorcism Chronicles: The Beginning",
+      "description": "2025 South Korean animated film based on the novel Toemarok by Lee Woo-hyeok",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-12-09",
+      "releaseYear": 2025,
+      "country": "South Korea",
+      "imdbId": "tt32341853",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q133354268",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q136530239",
+      "source": "wikidata",
+      "sourceId": "Q136530239",
+      "title": "Diary of a Wimpy Kid: The Last Straw",
+      "description": "2025 film directed by Matt Danner",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-12-05",
+      "releaseYear": 2025,
+      "country": "United States",
+      "imdbId": "tt37751253",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q136530239",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q131480230",
+      "source": "wikidata",
+      "sourceId": "Q131480230",
+      "title": "Flåklypa – From Paris to the Pyramids",
+      "description": "animated film directed by Rasmus A. Sivertsen",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-12-01",
+      "releaseYear": 2025,
+      "country": "Norway",
+      "imdbId": "tt35115823",
+      "genres": [
+        "Animation"
+      ],
+      "poster": "https://commons.wikimedia.org/wiki/Special:FilePath/http%3A%2F%2Fcommons.wikimedia.org%2Fwiki%2FSpecial%3AFilePath%2FIl%2520Tempo%2520Gigante%25202%2520in%25202025.jpg?width=500",
+      "metadataUrl": "http://www.wikidata.org/entity/Q131480230",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q119492579",
+      "source": "wikidata",
+      "sourceId": "Q119492579",
+      "title": "Q119492579",
+      "description": "2025 animated film directed by John Andreas Andersen",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-12-01",
+      "releaseYear": 2025,
+      "country": "Norway",
+      "imdbId": "tt26680826",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q119492579",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q136672261",
+      "source": "wikidata",
+      "sourceId": "Q136672261",
+      "title": "A Loud House Christmas Movie: Naughty or Nice",
+      "description": "2025 animated television film",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-11-21",
+      "releaseYear": 2025,
+      "country": "United States",
+      "imdbId": "tt38721186",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q136672261",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q133261063",
+      "source": "wikidata",
+      "sourceId": "Q133261063",
+      "title": "In Your Dreams",
+      "description": "2025 animated film directed by Alex Woo",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-11-14",
+      "releaseYear": 2025,
+      "country": "United States",
+      "imdbId": "tt27604215",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q133261063",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q116764712",
+      "source": "wikidata",
+      "sourceId": "Q116764712",
+      "title": "Q116764712",
+      "description": "2025 animated film directed by Jared Bush and Byron Howard",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-11-13",
+      "releaseYear": 2025,
+      "country": "United States",
+      "imdbId": "tt26443597",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q116764712",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q136708302",
+      "source": "wikidata",
+      "sourceId": "Q136708302",
+      "title": "A PAW Patrol Christmas",
+      "description": "2025 Canadian animation TV special",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-10-30",
+      "releaseYear": 2025,
+      "country": "Canada",
+      "imdbId": "tt37671699",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q136708302",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q138772883",
+      "source": "wikidata",
+      "sourceId": "Q138772883",
+      "title": "Memory Hotel",
+      "description": "2025 animated German film by Heinrich Sabl",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-10-30",
+      "releaseYear": 2025,
+      "country": "Germany",
+      "imdbId": "tt34747902",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q138772883",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q104898618",
+      "source": "wikidata",
+      "sourceId": "Q104898618",
+      "title": "The Proud Princess",
+      "description": "2024 film directed by Radek Beran",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-10-30",
+      "releaseYear": 2025,
+      "country": "Czech Republic",
+      "imdbId": "tt10996076",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q104898618",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q141739801",
+      "source": "wikidata",
+      "sourceId": "Q141739801",
+      "title": "Lego Disney Frozen: Operation Puffins",
+      "description": "2025 animated television special on Disney+",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-10-24",
+      "releaseYear": 2025,
+      "country": "United States",
+      "imdbId": "tt38607240",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q141739801",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q135181135",
+      "source": "wikidata",
+      "sourceId": "Q135181135",
+      "title": "Finnick 2",
+      "description": "2025 animated film directed by Denis Chernov",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-10-23",
+      "releaseYear": 2025,
+      "country": "Russia",
+      "imdbId": "tt28779965",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q135181135",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q131937861",
+      "source": "wikidata",
+      "sourceId": "Q131937861",
+      "title": "Ne Zha 2",
+      "description": "2025 Chinese 3D computer-animated fantasy adventure film directed by Jiaozi",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-10-23",
+      "releaseYear": 2025,
+      "country": "People's Republic of China",
+      "imdbId": "tt34956443",
+      "genres": [
+        "Animation"
+      ],
+      "poster": "https://commons.wikimedia.org/wiki/Special:FilePath/http%3A%2F%2Fcommons.wikimedia.org%2Fwiki%2FSpecial%3AFilePath%2F%25E5%2593%25AA%25E5%2590%2592%25E4%25B9%258B%25E9%25AD%2594%25E7%25AB%25A5%25E9%2597%25B9%25E6%25B5%25B7%25E6%2596%2587%25E5%2588%259B%25E4%25BD%259C%25E5%2593%2581.png?width=500",
+      "metadataUrl": "http://www.wikidata.org/entity/Q131937861",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q113634050",
+      "source": "wikidata",
+      "sourceId": "Q113634050",
+      "title": "The Polar Bear Prince",
+      "description": "2024 animated film directed by Mikkel Sandemose",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-10-23",
+      "releaseYear": 2025,
+      "country": "Norway",
+      "imdbId": "tt31863738",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q113634050",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q122699348",
+      "source": "wikidata",
+      "sourceId": "Q122699348",
+      "title": "The Twits",
+      "description": "2025 animated film directed by Phil Johnston",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-10-17",
+      "releaseYear": 2025,
+      "country": "United States",
+      "imdbId": "tt0498396",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q122699348",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q133848235",
+      "source": "wikidata",
+      "sourceId": "Q133848235",
+      "title": "A Magnificent Life",
+      "description": "2025 animated film directed by Sylvain Chomet",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-10-15",
+      "releaseYear": 2025,
+      "country": "France",
+      "imdbId": "tt13968662",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q133848235",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q135180762",
+      "source": "wikidata",
+      "sourceId": "Q135180762",
+      "title": "Rufus: The Sea Serpent Who Couldn't Swim",
+      "description": "2025 animated film directed by Endre Skandfer",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-10-10",
+      "releaseYear": 2025,
+      "country": "Norway",
+      "imdbId": "tt32267711",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q135180762",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q136664507",
+      "source": "wikidata",
+      "sourceId": "Q136664507",
+      "title": "I'm Bond, GG Bond",
+      "description": "2025 Chinese animated film",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-10-01",
+      "releaseYear": 2025,
+      "country": "People's Republic of China",
+      "imdbId": null,
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q136664507",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q138339358",
+      "source": "wikidata",
+      "sourceId": "Q138339358",
+      "title": "Q138339358",
+      "description": null,
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-10-01",
+      "releaseYear": 2025,
+      "country": "United States",
+      "imdbId": "tt6480214",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q138339358",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q136664491",
+      "source": "wikidata",
+      "sourceId": "Q136664491",
+      "title": "Three Kingdoms: Starlit Heroes",
+      "description": null,
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-10-01",
+      "releaseYear": 2025,
+      "country": "People's Republic of China",
+      "imdbId": "tt37976433",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q136664491",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q136410071",
+      "source": "wikidata",
+      "sourceId": "Q136410071",
+      "title": "Tiddler",
+      "description": null,
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-10-01",
+      "releaseYear": 2025,
+      "country": "Russia",
+      "imdbId": "tt33337952",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q136410071",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q137247498",
+      "source": "wikidata",
+      "sourceId": "Q137247498",
+      "title": "The Last Whale Singer",
+      "description": "2025 animated film directed by Reza Memari",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-09-28",
+      "releaseYear": 2025,
+      "country": "Germany",
+      "imdbId": "tt13518550",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q137247498",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q136036724",
+      "source": "wikidata",
+      "sourceId": "Q136036724",
+      "title": "The Treasure of Barracuda",
+      "description": "2025 animated film",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-09-26",
+      "releaseYear": 2025,
+      "country": "Spain",
+      "imdbId": "tt21909824",
+      "genres": [
+        "Animation"
+      ],
+      "poster": "https://commons.wikimedia.org/wiki/Special:FilePath/http%3A%2F%2Fcommons.wikimedia.org%2Fwiki%2FSpecial%3AFilePath%2FPremios%2520Goya%25202026%2520-%2520El%2520tesoro%2520de%2520Barracuda.jpg?width=500",
+      "metadataUrl": "http://www.wikidata.org/entity/Q136036724",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q119489636",
+      "source": "wikidata",
+      "sourceId": "Q119489636",
+      "title": "Caterella",
+      "description": "animated film directed by Lisa Marie Gamlem",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-09-25",
+      "releaseYear": 2025,
+      "country": "Norway",
+      "imdbId": "tt26680867",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q119489636",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q135431214",
+      "source": "wikidata",
+      "sourceId": "Q135431214",
+      "title": "Decorado",
+      "description": "2025 animated film directed by Alberto Vázquez",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-09-21",
+      "releaseYear": 2025,
+      "country": "Portugal",
+      "imdbId": "tt26923383",
+      "genres": [
+        "Animation"
+      ],
+      "poster": "https://commons.wikimedia.org/wiki/Special:FilePath/http%3A%2F%2Fcommons.wikimedia.org%2Fwiki%2FSpecial%3AFilePath%2FPremios%2520Goya%25202026%2520-%2520Equipo%2520Decorado.jpg?width=500",
+      "metadataUrl": "http://www.wikidata.org/entity/Q135431214",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q130710042",
+      "source": "wikidata",
+      "sourceId": "Q130710042",
+      "title": "Lesbian Space Princess",
+      "description": "2025 animated film directed by Emma Hough Hobbs and Leela Varghese",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-09-11",
+      "releaseYear": 2025,
+      "country": "Australia",
+      "imdbId": "tt29781139",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q130710042",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q137784698",
+      "source": "wikidata",
+      "sourceId": "Q137784698",
+      "title": "Panji Tengkorak",
+      "description": null,
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-08-28",
+      "releaseYear": 2025,
+      "country": "Indonesia",
+      "imdbId": "tt24670146",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q137784698",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q135181039",
+      "source": "wikidata",
+      "sourceId": "Q135181039",
+      "title": "The Dino Family",
+      "description": "2025 animated film directed by Maya Turkina and Maksim Volkov",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-08-28",
+      "releaseYear": 2025,
+      "country": "Russia",
+      "imdbId": "tt23767810",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q135181039",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q132200574",
+      "source": "wikidata",
+      "sourceId": "Q132200574",
+      "title": "Checkered Ninja 3",
+      "description": "2025 film directed by Anders Matthesen and Thorbjørn Christoffersen",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-08-21",
+      "releaseYear": 2025,
+      "country": "Denmark",
+      "imdbId": "tt32635378",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q132200574",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q138690867",
+      "source": "wikidata",
+      "sourceId": "Q138690867",
+      "title": "Spiked",
+      "description": null,
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-08-21",
+      "releaseYear": 2025,
+      "country": "France",
+      "imdbId": "tt6930962",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q138690867",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q135705485",
+      "source": "wikidata",
+      "sourceId": "Q135705485",
+      "title": "Q135705485",
+      "description": null,
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-08-16",
+      "releaseYear": 2025,
+      "country": "Indonesian",
+      "imdbId": null,
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q135705485",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q135680626",
+      "source": "wikidata",
+      "sourceId": "Q135680626",
+      "title": "Merah Putih: One for All",
+      "description": "2025 Indonesian animated film",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-08-14",
+      "releaseYear": 2025,
+      "country": "Indonesia",
+      "imdbId": "tt37846979",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q135680626",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q113138253",
+      "source": "wikidata",
+      "sourceId": "Q113138253",
+      "title": "Fleak",
+      "description": "2025 animated film",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-08-13",
+      "releaseYear": 2025,
+      "country": "Malaysia",
+      "imdbId": "tt14813764",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q113138253",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q135479882",
+      "source": "wikidata",
+      "sourceId": "Q135479882",
+      "title": "Nobody : Lang Lang Ago",
+      "description": "2025 animated fantasy film by Yu Shui",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-08-02",
+      "releaseYear": 2025,
+      "country": "People's Republic of China",
+      "imdbId": "tt36733027",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q135479882",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q133500414",
+      "source": "wikidata",
+      "sourceId": "Q133500414",
+      "title": "Captain Sabertooth and the Countess of Grel",
+      "description": "2025 animated film",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-07-24",
+      "releaseYear": 2025,
+      "country": "Norway",
+      "imdbId": "tt33540970",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q133500414",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q128208470",
+      "source": "wikidata",
+      "sourceId": "Q128208470",
+      "title": "Grand Prix of Europe",
+      "description": "animated film",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-07-18",
+      "releaseYear": 2025,
+      "country": "Germany",
+      "imdbId": "tt32897929",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q128208470",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q135420006",
+      "source": "wikidata",
+      "sourceId": "Q135420006",
+      "title": "Q135420006",
+      "description": "2025 animated action adventure film",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-07-18",
+      "releaseYear": 2025,
+      "country": "People's Republic of China",
+      "imdbId": "tt37284198",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q135420006",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q124125148",
+      "source": "wikidata",
+      "sourceId": "Q124125148",
+      "title": "Smurfs",
+      "description": "2025 film directed by Chris Miller",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-07-17",
+      "releaseYear": 2025,
+      "country": "United States",
+      "imdbId": "tt18069420",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q124125148",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q138605282",
+      "source": "wikidata",
+      "sourceId": "Q138605282",
+      "title": "Curious Tales of a Temple",
+      "description": "2025 Chinese animated film",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-07-12",
+      "releaseYear": 2025,
+      "country": "People's Republic of China",
+      "imdbId": "tt36979965",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q138605282",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q136697794",
+      "source": "wikidata",
+      "sourceId": "Q136697794",
+      "title": "Square Heads",
+      "description": "2025 animated comedy feature film.",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-07-08",
+      "releaseYear": 2025,
+      "country": "Turkey",
+      "imdbId": "tt36283648",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q136697794",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q132168106",
+      "source": "wikidata",
+      "sourceId": "Q132168106",
+      "title": "Lotte & Totte: Min første ven",
+      "description": "animated film directed by Mia Hagner Fridthjof",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-07-03",
+      "releaseYear": 2025,
+      "country": "Denmark",
+      "imdbId": "tt29010189",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q132168106",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q135180891",
+      "source": "wikidata",
+      "sourceId": "Q135180891",
+      "title": "Tafiti - Across the Desert",
+      "description": "2025 animated film directed by Nina Wels",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-06-28",
+      "releaseYear": 2025,
+      "country": "Germany",
+      "imdbId": "tt9612976",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q135180891",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q134593897",
+      "source": "wikidata",
+      "sourceId": "Q134593897",
+      "title": "Heidi: Rescue of the Lynx",
+      "description": "2025 animated film directed by Toby Schwarz and Aizea Roca Berridi",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-06-26",
+      "releaseYear": 2025,
+      "country": "Belgium",
+      "imdbId": "tt14260876",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q134593897",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q116577110",
+      "source": "wikidata",
+      "sourceId": "Q116577110",
+      "title": "Art College 1994",
+      "description": "2023 animated film",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-06-21",
+      "releaseYear": 2025,
+      "country": "People's Republic of China",
+      "imdbId": "tt1872160",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q116577110",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q130268157",
+      "source": "wikidata",
+      "sourceId": "Q130268157",
+      "title": "KPop Demon Hunters",
+      "description": "2025 animated film directed by Maggie Kang and Chris Appelhans",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-06-20",
+      "releaseYear": 2025,
+      "country": "United States",
+      "imdbId": "tt14205554",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q130268157",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q135432802",
+      "source": "wikidata",
+      "sourceId": "Q135432802",
+      "title": "Tom and Jerry: Forbidden Compass",
+      "description": "2025 animated film directed by Gang Zhang",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-06-20",
+      "releaseYear": 2025,
+      "country": "People's Republic of China",
+      "imdbId": "tt37185884",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q135432802",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q112131932",
+      "source": "wikidata",
+      "sourceId": "Q112131932",
+      "title": "Spermageddon",
+      "description": "2024 Norwegian film",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-06-19",
+      "releaseYear": 2025,
+      "country": "Norway",
+      "imdbId": "tt14828040",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q112131932",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q113879962",
+      "source": "wikidata",
+      "sourceId": "Q113879962",
+      "title": "Q113879962",
+      "description": "2025 animated film directed by Adrian Molina, Madeline Sharafian and Domee Shi",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-06-18",
+      "releaseYear": 2025,
+      "country": "United States",
+      "imdbId": "tt4900148",
+      "genres": [
+        "Animation"
+      ],
+      "poster": "https://commons.wikimedia.org/wiki/Special:FilePath/http%3A%2F%2Fcommons.wikimedia.org%2Fwiki%2FSpecial%3AFilePath%2FElio%2520film%2520logo.png?width=500",
+      "metadataUrl": "http://www.wikidata.org/entity/Q113879962",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q134972085",
+      "source": "wikidata",
+      "sourceId": "Q134972085",
+      "title": "Q134972085",
+      "description": null,
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-06-14",
+      "releaseYear": 2025,
+      "country": "Luxembourg",
+      "imdbId": "tt37436610",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q134972085",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q134710963",
+      "source": "wikidata",
+      "sourceId": "Q134710963",
+      "title": "Chickenhare and the Secret of the Groundhog",
+      "description": "2025 animated sequel fim",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-06-12",
+      "releaseYear": 2025,
+      "country": "United States",
+      "imdbId": "tt31260224",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q134710963",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q134593912",
+      "source": "wikidata",
+      "sourceId": "Q134593912",
+      "title": "Pets on a Train",
+      "description": "2025 animated film directed by Benoît Daffis and Jean-Christian Tassy",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-06-12",
+      "releaseYear": 2025,
+      "country": "France",
+      "imdbId": "tt36424914",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q134593912",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q137709119",
+      "source": "wikidata",
+      "sourceId": "Q137709119",
+      "title": "Q137709119",
+      "description": null,
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-06-12",
+      "releaseYear": 2025,
+      "country": "Russia",
+      "imdbId": "tt37167782",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q137709119",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q117337620",
+      "source": "wikidata",
+      "sourceId": "Q117337620",
+      "title": "Fixed",
+      "description": "2025 animated film directed by Genndy Tartakovsky",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-06-11",
+      "releaseYear": 2025,
+      "country": "United States",
+      "imdbId": "tt8785038",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q117337620",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q135440423",
+      "source": "wikidata",
+      "sourceId": "Q135440423",
+      "title": "Stitch Head",
+      "description": "2025 animated film directed by Steve Hudson",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-06-10",
+      "releaseYear": 2025,
+      "country": "France",
+      "imdbId": "tt26720001",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q135440423",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q134943325",
+      "source": "wikidata",
+      "sourceId": "Q134943325",
+      "title": "The Square",
+      "description": null,
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-06-10",
+      "releaseYear": 2025,
+      "country": "South Korea",
+      "imdbId": null,
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q134943325",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q134888465",
+      "source": "wikidata",
+      "sourceId": "Q134888465",
+      "title": "Allah Is Not Obliged",
+      "description": "2025 animated film",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-06-09",
+      "releaseYear": 2025,
+      "country": "Luxembourg",
+      "imdbId": "tt8110620",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q134888465",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q111946852",
+      "source": "wikidata",
+      "sourceId": "Q111946852",
+      "title": "Q111946852",
+      "description": "2025 animated film directed by Andy Serkis",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-06-09",
+      "releaseYear": 2025,
+      "country": "Canada",
+      "imdbId": "tt2467700",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q111946852",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q136006861",
+      "source": "wikidata",
+      "sourceId": "Q136006861",
+      "title": "Dog of God",
+      "description": "2025 Latvian film",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-06-06",
+      "releaseYear": 2025,
+      "country": "Latvia",
+      "imdbId": "tt33738802",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q136006861",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q137805152",
+      "source": "wikidata",
+      "sourceId": "Q137805152",
+      "title": "Miss Moxy",
+      "description": "2025 animated film directed by Vincent Bal and Wip Vernooij",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-06-06",
+      "releaseYear": 2025,
+      "country": "Netherlands",
+      "imdbId": "tt33996352",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q137805152",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q130639284",
+      "source": "wikidata",
+      "sourceId": "Q130639284",
+      "title": "Predator: Killer of Killers",
+      "description": "2025 animated film directed by Dan Trachtenberg and Micho Robert Rutare",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-06-06",
+      "releaseYear": 2025,
+      "country": "United States",
+      "imdbId": "tt36463894",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q130639284",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q136690586",
+      "source": "wikidata",
+      "sourceId": "Q136690586",
+      "title": "Q136690586",
+      "description": null,
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-06-03",
+      "releaseYear": 2025,
+      "country": "Croatia",
+      "imdbId": "tt37988447",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q136690586",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q123050446",
+      "source": "wikidata",
+      "sourceId": "Q123050446",
+      "title": "I Am Frankelda",
+      "description": "2025 Mexican animated stop-motion film",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-06-01",
+      "releaseYear": 2025,
+      "country": "Mexico",
+      "imdbId": "tt36639986",
+      "genres": [
+        "Animation"
+      ],
+      "poster": "https://commons.wikimedia.org/wiki/Special:FilePath/http%3A%2F%2Fcommons.wikimedia.org%2Fwiki%2FSpecial%3AFilePath%2FLa%2520Animole%2520soy%2520frankelda%2520%25281%2529.jpg?width=500",
+      "metadataUrl": "http://www.wikidata.org/entity/Q123050446",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q131823316",
+      "source": "wikidata",
+      "sourceId": "Q131823316",
+      "title": "Lost in Starlight",
+      "description": "South Korean animation film",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-05-30",
+      "releaseYear": 2025,
+      "country": "South Korea",
+      "imdbId": "tt28664733",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q131823316",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q134300784",
+      "source": "wikidata",
+      "sourceId": "Q134300784",
+      "title": "Secret Magic Control Agency II: Mission Sleeping Beauty",
+      "description": "2025 animated film directed by Alex Tsitsillin",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-05-22",
+      "releaseYear": 2025,
+      "country": "Russia",
+      "imdbId": "tt33022406",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q134300784",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q134910447",
+      "source": "wikidata",
+      "sourceId": "Q134910447",
+      "title": "Dandelion's Odyssey",
+      "description": null,
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-05-21",
+      "releaseYear": 2025,
+      "country": "Belgium",
+      "imdbId": "tt32284798",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q134910447",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q132862555",
+      "source": "wikidata",
+      "sourceId": "Q132862555",
+      "title": "Little Amélie or the Character of Rain",
+      "description": "2025 animated film directed by Liane-Cho Han, Jin Kuang and Mailys Vallade",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-05-21",
+      "releaseYear": 2025,
+      "country": "Belgium",
+      "imdbId": "tt29313285",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q132862555",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q137647059",
+      "source": "wikidata",
+      "sourceId": "Q137647059",
+      "title": "The royal cat",
+      "description": null,
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-05-19",
+      "releaseYear": 2025,
+      "country": "People's Republic of China",
+      "imdbId": "tt32485912",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q137647059",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q134571218",
+      "source": "wikidata",
+      "sourceId": "Q134571218",
+      "title": "Arco",
+      "description": "2025 animated film directed by Ugo Bienvenu",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-05-16",
+      "releaseYear": 2025,
+      "country": "United States",
+      "imdbId": "tt14883538",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q134571218",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q135180703",
+      "source": "wikidata",
+      "sourceId": "Q135180703",
+      "title": "BFF. Turbo Adventure Marathon",
+      "description": "2025 animated film directed by Urte Oettinger and Ignas Meilunas",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-05-16",
+      "releaseYear": 2025,
+      "country": "Lithuania",
+      "imdbId": "tt37023365",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q135180703",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q133286878",
+      "source": "wikidata",
+      "sourceId": "Q133286878",
+      "title": "Ping Pong Girls: Senkō no Kanata e",
+      "description": null,
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-05-16",
+      "releaseYear": 2025,
+      "country": "People's Republic of China",
+      "imdbId": "tt36171671",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q133286878",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q136785190",
+      "source": "wikidata",
+      "sourceId": "Q136785190",
+      "title": "Saurus City",
+      "description": "2025 stop-motion animation film by Nathan Smith",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-05-15",
+      "releaseYear": 2025,
+      "country": "United States",
+      "imdbId": "tt9833308",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q136785190",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q136412875",
+      "source": "wikidata",
+      "sourceId": "Q136412875",
+      "title": "North",
+      "description": "2025 animated film",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-05-13",
+      "releaseYear": 2025,
+      "country": "Norway",
+      "imdbId": "tt35485979",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q136412875",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q118985171",
+      "source": "wikidata",
+      "sourceId": "Q118985171",
+      "title": "Super Charlie",
+      "description": "2024 animated film directed by Jon Holmberg",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-05-09",
+      "releaseYear": 2025,
+      "country": "Denmark",
+      "imdbId": "tt28639152",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q118985171",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q136509271",
+      "source": "wikidata",
+      "sourceId": "Q136509271",
+      "title": "Q136509271",
+      "description": null,
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-05-08",
+      "releaseYear": 2025,
+      "country": "Russia",
+      "imdbId": "tt36483982",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q136509271",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q114853077",
+      "source": "wikidata",
+      "sourceId": "Q114853077",
+      "title": "Hitpig!",
+      "description": "2024 animated film directed by Cinzia Angelini and David Feiss",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-05-01",
+      "releaseYear": 2025,
+      "country": "Canada",
+      "imdbId": "tt13176330",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q114853077",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q134563367",
+      "source": "wikidata",
+      "sourceId": "Q134563367",
+      "title": "The Myth of Marakuda",
+      "description": "2025 animated film directed by Viktor Glukhushin",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-05-01",
+      "releaseYear": 2025,
+      "country": "Russia",
+      "imdbId": null,
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q134563367",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q136505036",
+      "source": "wikidata",
+      "sourceId": "Q136505036",
+      "title": "Winter in March",
+      "description": "2025 animated film directed by Natalya Mirzoyan",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-05-01",
+      "releaseYear": 2025,
+      "country": "Armenia",
+      "imdbId": "tt36724209",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q136505036",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q134503536",
+      "source": "wikidata",
+      "sourceId": "Q134503536",
+      "title": "Bobo & Bibi in Miami",
+      "description": "2025 animated short film directed by Shammi Shinh",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-04-20",
+      "releaseYear": 2025,
+      "country": "United Kingdom",
+      "imdbId": "tt36606040",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q134503536",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q131318882",
+      "source": "wikidata",
+      "sourceId": "Q131318882",
+      "title": "Sneaks",
+      "description": "2025 animated film directed by Rob Edwards and Chris Jenkins",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-04-18",
+      "releaseYear": 2025,
+      "country": "United States",
+      "imdbId": "tt9254940",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q131318882",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q133288094",
+      "source": "wikidata",
+      "sourceId": "Q133288094",
+      "title": "Csongor and the Fairy",
+      "description": "2025 animated film directed by Csaba Máli and Zsolt Pálfi",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-04-17",
+      "releaseYear": 2025,
+      "country": "Hungary",
+      "imdbId": "tt15509636",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q133288094",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q125622088",
+      "source": "wikidata",
+      "sourceId": "Q125622088",
+      "title": "Flow",
+      "description": "2024 film by Gints Zilbalodis",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-04-17",
+      "releaseYear": 2025,
+      "country": "Latvia",
+      "imdbId": "tt4772188",
+      "genres": [
+        "Animation"
+      ],
+      "poster": "https://commons.wikimedia.org/wiki/Special:FilePath/http%3A%2F%2Fcommons.wikimedia.org%2Fwiki%2FSpecial%3AFilePath%2FBlender%25204.4-splash%2520screen.png?width=500",
+      "metadataUrl": "http://www.wikidata.org/entity/Q125622088",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q130477367",
+      "source": "wikidata",
+      "sourceId": "Q130477367",
+      "title": "Night of the Zoopocalypse",
+      "description": "2024 animated film directed by Ricardo Curtis and Rodrigo Perez-Castro",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-04-17",
+      "releaseYear": 2025,
+      "country": "Belgium",
+      "imdbId": "tt29544253",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q130477367",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q106436190",
+      "source": "wikidata",
+      "sourceId": "Q106436190",
+      "title": "Kayara",
+      "description": "2025 film directed by Cesar Zelada",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-04-11",
+      "releaseYear": 2025,
+      "country": "Spain",
+      "imdbId": "tt11846550",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q106436190",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q131382798",
+      "source": "wikidata",
+      "sourceId": "Q131382798",
+      "title": "The King of Kings",
+      "description": "2025 animated film directed by Seong-ho Jang",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-04-11",
+      "releaseYear": 2025,
+      "country": "United States",
+      "imdbId": "tt7967302",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q131382798",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    },
+    {
+      "id": "wikidata-Q133820300",
+      "source": "wikidata",
+      "sourceId": "Q133820300",
+      "title": "The Light of Aisha",
+      "description": "2025 film directed by Shadi Adib",
+      "contentType": "cartoon-movie",
+      "format": "MOVIE",
+      "releaseDate": "2025-04-11",
+      "releaseYear": 2025,
+      "country": "Spain",
+      "imdbId": "tt31052469",
+      "genres": [
+        "Animation"
+      ],
+      "poster": null,
+      "metadataUrl": "http://www.wikidata.org/entity/Q133820300",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      }
+    }
+  ]
+}
