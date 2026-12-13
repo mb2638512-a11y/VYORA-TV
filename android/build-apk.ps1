@@ -10,8 +10,8 @@ param(
   [string]$Platform = "android-36",
   [string]$MinSdk = "21",
   [string]$TargetSdk = "34",
-  [string]$VersionName = "1.0.2",
-  [int]$VersionCode = 3,
+  [string]$VersionName = "1.0.3",
+  [int]$VersionCode = 4,
   [ValidateSet("tv", "phone")][string]$Variant = "tv"
 )
 
@@ -22,6 +22,20 @@ $libs = Join-Path $root 'android\libs'
 # Media3 DASH is an optional module; fetch the pinned version so .mpd
 # catalogue entries can use the same native player as HLS streams.
 $dashAar = Join-Path $libs 'media3-exoplayer-dash-1.4.1.aar'
+# Media3 1.4.1's media3-common depends on Guava 33.0.0-android.
+# This project uses a hand-rolled AAR/JAR -> DEX pipeline (not Gradle),
+# so transitive Maven dependencies must be added explicitly or the app can
+# compile successfully but crash at runtime with NoClassDefFoundError.
+$guavaJar = Join-Path $libs 'guava-33.0.0-android.jar'
+if (-not (Test-Path $guavaJar)) {
+  New-Item -ItemType Directory -Force -Path $libs | Out-Null
+  Invoke-WebRequest -Uri 'https://repo.maven.apache.org/maven2/com/google/guava/guava/33.0.0-android/guava-33.0.0-android.jar' -OutFile $guavaJar
+}
+$failureAccessJar = Join-Path $libs 'failureaccess-1.0.2.jar'
+if (-not (Test-Path $failureAccessJar)) {
+  New-Item -ItemType Directory -Force -Path $libs | Out-Null
+  Invoke-WebRequest -Uri 'https://repo.maven.apache.org/maven2/com/google/guava/failureaccess/1.0.2/failureaccess-1.0.2.jar' -OutFile $failureAccessJar
+}
 if (-not (Test-Path $dashAar)) {
   New-Item -ItemType Directory -Force -Path $libs | Out-Null
   Invoke-WebRequest -Uri 'https://dl.google.com/dl/android/maven2/androidx/media3/media3-exoplayer-dash/1.4.1/media3-exoplayer-dash-1.4.1.aar' -OutFile $dashAar
