@@ -106,7 +106,7 @@ function AppBadgeLogo({ app, size = 28 }: { app: InstalledApp; size?: number }) 
   )
 }
 
-const APP_VERSION = '1.0.3'
+const APP_VERSION = '1.0.4'
 const PAGE_SIZE = 240
 const FAV_KEY = 'vyora.favourites'
 const SETTINGS_KEY = 'vyora.settings'
