@@ -18,11 +18,19 @@ public class TvBridge {
 
     /** Hand the provider URL to Android's own app chooser / registered handler. */
     @JavascriptInterface
-    public void openExternal(final String url) {
+    public void openExternal(final String url, final String referer, final String ua) {
         act.runOnUiThread(() -> {
             if (url == null || url.trim().isEmpty()) return;
             try {
                 Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+                if (referer != null && !referer.isEmpty()) {
+                    intent.putExtra("http-referrer", referer);
+                    intent.putExtra("Referer", referer);
+                }
+                if (ua != null && !ua.isEmpty()) {
+                    intent.putExtra("http-user-agent", ua);
+                    intent.putExtra("User-Agent", ua);
+                }
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 if (intent.resolveActivity(act.getPackageManager()) == null) {
                     Toast.makeText(act,
