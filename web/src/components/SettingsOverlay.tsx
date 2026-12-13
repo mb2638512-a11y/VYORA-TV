@@ -5,10 +5,6 @@ import type {
   ChannelPanelLayout,
   VodPanelLayout,
   StartupScreen,
-  BufferDepth,
-  TunnelMode,
-  VideoScaling,
-  AudioMode,
 } from '../types'
 import { categoryName } from '../lib/i18n'
 import { Icon, type IconName } from './Icon'
@@ -17,28 +13,18 @@ import { isNative } from '../lib/bridge'
 export type Settings = {
   lang: Lang
   a11y: Accessibility
-  autoPlayBest: boolean
-  autoSkipOffline?: boolean
   verifiedOnly?: boolean
   // Panel & Layout Configurations
   channelPanelLayout: ChannelPanelLayout
   vodPanelLayout: VodPanelLayout
   startupScreen: StartupScreen
-  // Turbo Streaming & Buffer Controls
-  bufferDepth: BufferDepth
-  tunnelMode: TunnelMode
-  pruneDeadVariants: boolean
-  // Display & Video
-  videoScaling: VideoScaling
-  // Audio & Sound
-  audioMode: AudioMode
   // Parental Controls & Privacy
   parentalLock: boolean
   parentalPin?: string
   hiddenCategories?: string[]
 }
 
-type TabId = 'display' | 'turbo' | 'audio' | 'parental' | 'playlists' | 'about'
+type TabId = 'display' | 'audio' | 'parental' | 'playlists' | 'about'
 
 const STANDARD_FILTER_CATEGORIES = [
   'news',
@@ -92,9 +78,9 @@ export function SettingsOverlay({
 
   const handleClearCache = async () => {
     try {
-      // Purge any local temporary items and trigger garbage collection
+      // Clear transient app data
       sessionStorage.clear()
-      showToast('✓ RAM Cache & Pre-Warmed Stream Buffers Purged Successfully!')
+      showToast('Temporary app cache cleared')
     } catch {
       showToast('Cache purge complete')
     }
@@ -110,17 +96,10 @@ export function SettingsOverlay({
           audioDescription: false,
           announceFocus: true,
         },
-        autoPlayBest: true,
-        autoSkipOffline: false,
         verifiedOnly: false,
         channelPanelLayout: 'cards',
         vodPanelLayout: 'poster',
         startupScreen: 'home',
-        bufferDepth: 'balanced',
-        tunnelMode: 'auto',
-        pruneDeadVariants: true,
-        videoScaling: 'fit',
-        audioMode: 'standard',
         parentalLock: false,
         parentalPin: '0000',
         hiddenCategories: [],
@@ -162,8 +141,7 @@ export function SettingsOverlay({
 
   const tabs: Array<{ id: TabId; label: string; icon: IconName; badge?: string }> = [
     { id: 'display', label: 'Panels & Layout', icon: 'tv' },
-    { id: 'turbo', label: 'Turbo & Buffers', icon: 'bolt' },
-    { id: 'audio', label: 'Audio & A11y', icon: 'volume' },
+    { id: 'audio', label: 'Accessibility & Language', icon: 'sparkles' },
     { id: 'parental', label: 'Parental & Privacy', icon: 'sparkles' },
     { id: 'playlists', label: 'Playlists & Xtream', icon: 'list' },
     { id: 'about', label: 'Diagnostics & About', icon: 'settings' },
@@ -303,167 +281,16 @@ export function SettingsOverlay({
                 </div>
               </section>
 
-              {/* Theme & Video Scaling */}
               <section className="settings-section">
-                <h3><Icon name="sparkles" size={18} /> Cinema Theme & Video Scaling</h3>
+                <h3><Icon name="sparkles" size={18} /> Cinema Theme</h3>
                 {onToggleTheme ? (
-                  <button
-                    className="settings-row"
-                    data-focusable
-                    onClick={onToggleTheme}
-                  >
+                  <button className="settings-row" data-focusable onClick={onToggleTheme}>
                     <span>Cinema Theme Palette</span>
                     <span className="settings-value">
                       {theme === 'light' ? '☀️ Studio Light Mode' : '🌙 Cinema Dark Mode'}
                     </span>
                   </button>
                 ) : null}
-
-                <div className="settings-row-select">
-                  <span>Video Aspect Ratio & Scaling</span>
-                  <select
-                    className="cinema-select inline"
-                    data-focusable
-                    value={settings.videoScaling || 'fit'}
-                    onChange={(e) => {
-                      setSettings({ ...settings, videoScaling: e.target.value as VideoScaling })
-                      showToast(`Video scaling set to ${e.target.value}`)
-                    }}
-                  >
-                    <option value="fit">Original Fit (Letterbox Preserve)</option>
-                    <option value="fill">16:9 Stretch Fill (Full Screen)</option>
-                    <option value="zoom">Cinema Zoom (Crop Fill)</option>
-                    <option value="4:3">4:3 Legacy CRT Aspect Ratio</option>
-                  </select>
-                </div>
-              </section>
-            </div>
-          ) : null}
-
-          {/* TAB 3: TURBO STREAMING & BUFFERS */}
-          {activeTab === 'turbo' ? (
-            <div className="settings-tab-pane">
-              <section className="settings-section">
-                <h3><Icon name="bolt" size={18} /> Turbo Playback Engine & Latency Tuning</h3>
-                <p className="settings-hint">
-                  Configure RAM pre-warming depth and stream racing to ensure first video frame in milliseconds.
-                </p>
-
-                {/* Buffer Depth */}
-                <div className="settings-row-select">
-                  <div>
-                    <span className="setting-label-bold">Buffer Depth Mode</span>
-                    <p className="setting-subtext">Pre-buffered video duration stored in high-speed RAM.</p>
-                  </div>
-                  <select
-                    className="cinema-select inline"
-                    data-focusable
-                    value={settings.bufferDepth || 'balanced'}
-                    onChange={(e) => {
-                      setSettings({ ...settings, bufferDepth: e.target.value as BufferDepth })
-                      showToast(`Buffer depth set to ${e.target.value}`)
-                    }}
-                  >
-                    <option value="fast">Fast Zapping (1.5s - Instant Zap)</option>
-                    <option value="balanced">Balanced (3.5s - Recommended)</option>
-                    <option value="deep">Deep Anti-Buffer (10.0s - Slow Connection Shield)</option>
-                  </select>
-                </div>
-
-                {/* Dual Lane Racing */}
-                <div className="settings-row-select">
-                  <div>
-                    <span className="setting-label-bold">Dual-Lane Network Racing</span>
-                    <p className="setting-subtext">Races Direct CDN vs Local Tunnel Proxy on first body byte.</p>
-                  </div>
-                  <select
-                    className="cinema-select inline"
-                    data-focusable
-                    value={settings.tunnelMode || 'auto'}
-                    onChange={(e) => {
-                      setSettings({ ...settings, tunnelMode: e.target.value as TunnelMode })
-                      showToast(`Dual-lane racing set to ${e.target.value}`)
-                    }}
-                  >
-                    <option value="auto">Auto (Direct + Tunnel First-Byte Race)</option>
-                    <option value="direct">Direct CDN Only (Maximum Throughput)</option>
-                    <option value="tunnel">Local Tunnel Proxy Only (Geo & SSL Shield)</option>
-                  </select>
-                </div>
-
-                {/* Dead Variant Pruner */}
-                <button
-                  className="settings-row"
-                  data-focusable
-                  onClick={() => {
-                    const next = !settings.pruneDeadVariants
-                    setSettings({ ...settings, pruneDeadVariants: next })
-                    showToast(next ? 'Dead Variant Auto-Pruning Enabled' : 'Dead Variant Pruning Disabled')
-                  }}
-                >
-                  <div>
-                    <span>Dead Variant Auto-Pruning</span>
-                    <p className="setting-subtext">Probes child master streams to eliminate 404 stalls before playback.</p>
-                  </div>
-                  <span className={`toggle ${settings.pruneDeadVariants ? 'on' : ''}`}>
-                    {settings.pruneDeadVariants ? t('on') : t('off')}
-                  </span>
-                </button>
-
-                {/* Auto Play Best Quality */}
-                <button
-                  className="settings-row"
-                  data-focusable
-                  onClick={() => setSettings({ ...settings, autoPlayBest: !settings.autoPlayBest })}
-                >
-                  <div>
-                    <span>Auto-Play Best Stream (Adaptive Bitrate)</span>
-                    <p className="setting-subtext">Dynamically selects optimal quality level matching connection.</p>
-                  </div>
-                  <span className={`toggle ${settings.autoPlayBest ? 'on' : ''}`}>
-                    {settings.autoPlayBest ? t('on') : t('off')}
-                  </span>
-                </button>
-
-                {/* Auto Skip Offline */}
-                <button
-                  className="settings-row"
-                  data-focusable
-                  onClick={() =>
-                    setSettings({
-                      ...settings,
-                      autoSkipOffline: !(settings.autoSkipOffline ?? false),
-                    })
-                  }
-                >
-                  <div>
-                    <span>Auto-Skip Offline Feeds</span>
-                    <p className="setting-subtext">Automatically moves to next channel if current feed is dead.</p>
-                  </div>
-                  <span className={`toggle ${(settings.autoSkipOffline ?? false) ? 'on' : ''}`}>
-                    {(settings.autoSkipOffline ?? false) ? t('on') : t('off')}
-                  </span>
-                </button>
-
-                {/* Verified Only */}
-                <button
-                  className="settings-row"
-                  data-focusable
-                  onClick={() =>
-                    setSettings({
-                      ...settings,
-                      verifiedOnly: !(settings.verifiedOnly ?? false),
-                    })
-                  }
-                >
-                  <div>
-                    <span>Verified Channels Only</span>
-                    <p className="setting-subtext">Only displays channels that passed health check tests.</p>
-                  </div>
-                  <span className={`toggle ${(settings.verifiedOnly ?? false) ? 'on' : ''}`}>
-                    {(settings.verifiedOnly ?? false) ? t('on') : t('off')}
-                  </span>
-                </button>
               </section>
             </div>
           ) : null}
@@ -471,33 +298,6 @@ export function SettingsOverlay({
           {/* TAB 4: AUDIO, EQUALIZER & A11Y */}
           {activeTab === 'audio' ? (
             <div className="settings-tab-pane">
-              <section className="settings-section">
-                <h3><Icon name="volume" size={18} /> Audio Dynamic Range & Dialog Clarity</h3>
-                <p className="settings-hint">
-                  Tune sound output for theater loudness, late night watching, or speech intelligibility.
-                </p>
-
-                <div className="settings-row-select">
-                  <div>
-                    <span className="setting-label-bold">Audio Dynamic Range Mode (DRC)</span>
-                    <p className="setting-subtext">Compresses peak volumes or elevates spoken dialog.</p>
-                  </div>
-                  <select
-                    className="cinema-select inline"
-                    data-focusable
-                    value={settings.audioMode || 'standard'}
-                    onChange={(e) => {
-                      setSettings({ ...settings, audioMode: e.target.value as AudioMode })
-                      showToast(`Audio DRC set to ${e.target.value}`)
-                    }}
-                  >
-                    <option value="standard">Standard (Neutral Studio Dynamic Range)</option>
-                    <option value="night">Night Mode (Quiet Action & Loud Explosions Compressed)</option>
-                    <option value="dialog">Cinema Dialog Boost (Crisp Clear Vocals)</option>
-                  </select>
-                </div>
-              </section>
-
               <section className="settings-section">
                 <h3><Icon name="sparkles" size={18} /> Accessibility Suite</h3>
                 <button
@@ -690,7 +490,7 @@ export function SettingsOverlay({
                     data-focusable
                     onClick={handleClearCache}
                   >
-                    <Icon name="sparkles" size={17} /> Purge RAM Cache & Pre-Warmed Buffers
+                    <Icon name="sparkles" size={17} /> Clear Temporary App Cache
                   </button>
 
                   <button
