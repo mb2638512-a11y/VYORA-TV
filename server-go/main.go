@@ -518,6 +518,46 @@ func main() {
 			writeJSON(w, http.StatusOK, map[string]interface{}{"total": len(items), "items": items, "generatedAt": meta["generatedAt"]})
 			return
 
+		case path == "/vod/cartoons" || path == "/vod/cartoons/upcoming":
+			cartoonsPath := filepath.Join(dataDir, "vod", "cartoons.json")
+			data, err := os.ReadFile(cartoonsPath)
+			if err != nil {
+				writeJSON(w, http.StatusNotFound, map[string]string{"error": "cartoon-catalog-not-found"})
+				return
+			}
+			var catalogue struct { Items []map[string]interface{} `json:"items"` }
+			if err := json.Unmarshal(data, &catalogue); err != nil {
+				writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "invalid-cartoon-catalog"})
+				return
+			}
+			kind := strings.ToLower(r.URL.Query().Get("type"))
+			genre := strings.ToLower(r.URL.Query().Get("genre"))
+			search := strings.ToLower(strings.TrimSpace(r.URL.Query().Get("q")))
+			limit := 0
+			if n, err := strconv.Atoi(r.URL.Query().Get("limit")); err == nil && n > 0 { limit = n }
+			items := make([]map[string]interface{}, 0, len(catalogue.Items))
+			for _, item := range catalogue.Items {
+				contentType, _ := item["contentType"].(string)
+				if (path == "/vod/cartoons/upcoming" || kind == "upcoming") {
+					next, ok := item["nextEpisode"].(map[string]interface{})
+					if !ok || next["airingAt"] == nil { continue }
+				} else if kind != "" && kind != "all" && !strings.EqualFold(contentType, kind) { continue }
+				if genre != "" && genre != "all" {
+					matched := false
+					if genres, ok := item["genres"].([]interface{}); ok { for _, g := range genres { if gs, ok := g.(string); ok && strings.Contains(strings.ToLower(gs), genre) { matched = true; break } } }
+					if !matched { continue }
+				}
+				if search != "" {
+					title, _ := item["title"].(string); desc, _ := item["description"].(string)
+					if !strings.Contains(strings.ToLower(title+" "+desc), search) { continue }
+				}
+				items = append(items, item)
+				if limit > 0 && len(items) >= limit { break }
+			}
+			var meta map[string]interface{}; _ = json.Unmarshal(data, &meta)
+			writeJSON(w, http.StatusOK, map[string]interface{}{"total": len(items), "items": items, "generatedAt": meta["generatedAt"]})
+			return
+
 		case path == "/vod/movies":
 			moviesPath := filepath.Join(dataDir, "vod", "movies.json")
 			if data, err := os.ReadFile(moviesPath); err == nil {
