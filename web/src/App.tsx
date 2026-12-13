@@ -1164,6 +1164,26 @@ export default function App() {
     return [...groups.entries()].sort((a, b) => b[1].length - a[1].length)
   }, [globalSeries])
 
+  // Unique IDs prevent titles listed in multiple industry rails inflating totals.
+  const catalogueCounts = useMemo(() => {
+    const uniqueCount = (items: Array<{ id: string }>) => new Set(items.map((item) => item.id)).size
+    const animeMovies = anime.filter((item) => item.contentType === 'anime-movie')
+    const animeSeries = anime.filter((item) => item.contentType === 'anime-series')
+    const movieTotal = uniqueCount([...movies, ...globalMovies, ...animeMovies, ...cartoonMovies])
+    const seriesTotal = uniqueCount([...series, ...globalSeries, ...animeSeries, ...internationalTV, ...cartoons])
+    const liveChannels = boot?.totals.channels || 0
+    const musicChannels = songs.length
+    return {
+      liveChannels, movieBase: movies.length, globalMovies: globalMovies.length,
+      animeMovies: animeMovies.length, cartoonMovies: cartoonMovies.length, movieTotal,
+      seriesBase: series.length, globalSeries: globalSeries.length, animeSeries: animeSeries.length,
+      internationalTV: internationalTV.length, cartoonSeries: cartoons.length, seriesTotal,
+      musicChannels, vodTotal: movieTotal + seriesTotal,
+      allTotal: liveChannels + movieTotal + seriesTotal + musicChannels,
+      countries: boot?.totals.countries || 0, streamSources: boot?.totals.streams || 0,
+    }
+  }, [boot, movies, globalMovies, anime, cartoonMovies, series, globalSeries, internationalTV, cartoons, songs])
+
   const visibleMovies = useMemo(() => {
     if (movieGenre === 'all') return movies
     const gLower = movieGenre.toLowerCase()
@@ -1603,6 +1623,35 @@ export default function App() {
       />
 
       <main className="main" ref={mainRef} tabIndex={-1}>
+        {view.name === 'home' || view.name === 'global' ? (
+          <section className="row" aria-label="VYORA catalogue totals" style={{ display: 'flex', flexDirection: 'column', gap: 12, marginBottom: 24 }}>
+            <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
+              <h2 className="row-title">VYORA Global Catalogue</h2>
+              <span className="chip">All categories · unique title counts</span>
+            </div>
+            <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(145px, 1fr))', gap: 12 }}>
+              {[
+                ['All records', catalogueCounts.allTotal],
+                ['Live TV channels', catalogueCounts.liveChannels],
+                ['Movies', catalogueCounts.movieTotal],
+                ['Series & dramas', catalogueCounts.seriesTotal],
+                ['VOD total', catalogueCounts.vodTotal],
+                ['Music channels', catalogueCounts.musicChannels],
+                ['Stream sources', catalogueCounts.streamSources],
+                ['Countries', catalogueCounts.countries],
+              ].map(([label, count]) => (
+                <div key={String(label)} className="stat-card" style={{ padding: 16, borderRadius: 12, background: 'var(--surface, rgba(255,255,255,0.04))', border: '1px solid var(--border, rgba(255,255,255,0.08))' }}>
+                  <div style={{ fontSize: 12, opacity: 0.72 }}>{label}</div>
+                  <div style={{ fontSize: 24, fontWeight: 800, marginTop: 5 }}>{Number(count).toLocaleString()}</div>
+                </div>
+              ))}
+            </div>
+            <div style={{ fontSize: 12, opacity: 0.72 }}>
+              Movies: {catalogueCounts.movieBase.toLocaleString()} base · {catalogueCounts.globalMovies.toLocaleString()} global · {catalogueCounts.animeMovies.toLocaleString()} anime · {catalogueCounts.cartoonMovies.toLocaleString()} animated.{' '}
+              Series: {catalogueCounts.seriesBase.toLocaleString()} base · {catalogueCounts.globalSeries.toLocaleString()} global · {catalogueCounts.animeSeries.toLocaleString()} anime · {catalogueCounts.internationalTV.toLocaleString()} international dramas · {catalogueCounts.cartoonSeries.toLocaleString()} animated.
+            </div>
+          </section>
+        ) : null}
         {view.name === 'home' ? (
           <>
             <section className="cinema-hero" aria-label="Featured Cinema Spotlight">
