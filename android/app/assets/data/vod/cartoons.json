@@ -1,0 +1,13 @@
+{
+  "source": "TVmaze public API",
+  "license": "CC BY-SA; attribution required. Link each title to TVmaze.",
+  "generatedAt": "2026-12-13T17:23:09.964Z",
+  "pagesFetchedThisRun": 40,
+  "updatesFetchedThisRun": 0,
+  "pendingUpdates": 0,
+  "nextPage": 40,
+  "scanComplete": false,
+  "total": 0,
+  "policy": "Metadata only. No unauthorized playback URLs are created.",
+  "items": []
+}
