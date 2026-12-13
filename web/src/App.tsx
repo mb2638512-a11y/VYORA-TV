@@ -5,6 +5,7 @@ import {
   currentMode,
   type AnimeItem,
   type CartoonItem,
+  type CartoonMovieItem,
   deleteDownload,
   fetchDownloads,
   fetchNetwork,
@@ -21,6 +22,7 @@ import {
   loadSeries,
   loadAnime,
   loadCartoons,
+  loadCartoonMovies,
   loadSongs,
   loadTop,
   loadVodIndex,
@@ -237,8 +239,10 @@ export default function App() {
   const [series, setSeries] = useState<Series[]>([])
   const [anime, setAnime] = useState<AnimeItem[]>([])
   const [cartoons, setCartoons] = useState<CartoonItem[]>([])
+  const [cartoonMovies, setCartoonMovies] = useState<CartoonMovieItem[]>([])
   const [animeShownCount, setAnimeShownCount] = useState(24)
   const [cartoonShownCount, setCartoonShownCount] = useState(24)
+  const [cartoonMovieShownCount, setCartoonMovieShownCount] = useState(24)
   const [songs, setSongs] = useState<Channel[]>([])
   const [movieGenre, setMovieGenre] = useState('all')
   const [seriesGenre, setSeriesGenre] = useState('all')
@@ -342,6 +346,13 @@ export default function App() {
       loadCartoons()
         .then((list) => {
           if (alive && list) setCartoons(list)
+        })
+        .catch(() => {})
+    }
+    if (!cartoonMovies.length) {
+      loadCartoonMovies()
+        .then((list) => {
+          if (alive && list) setCartoonMovies(list)
         })
         .catch(() => {})
     }
@@ -2355,6 +2366,35 @@ export default function App() {
                 ) : null}
                 <p style={{ color: '#94a3b8', fontSize: 12, marginTop: 8 }}>AniList metadata and artwork. Playback requires a separately connected licensed source.</p>
               </>
+            ) : null}
+
+            {cartoonMovies.length > 0 && homeCategoryFilter === 'all' ? (
+              <section className="row">
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
+                  <h2 className="row-title"><Icon name="film" size={22} /> Cartoon Movies</h2>
+                  <span className="chip">{cartoonMovies.length} titles</span>
+                </div>
+                <div className="grid grid-movies">
+                  {cartoonMovies.slice(0, cartoonMovieShownCount).map((item) => (
+                    <a key={item.id} className="movie-card" href={item.metadataUrl} target="_blank" rel="noreferrer" style={{ color: 'inherit', textDecoration: 'none' }}>
+                      <div className="movie-poster-wrap">
+                        {item.poster ? <img className="movie-poster" src={item.poster} alt={item.title} loading="lazy" /> : <div className="movie-poster" />}
+                        <span className="movie-quality">CARTOON MOVIE</span>
+                      </div>
+                      <div className="movie-card-info">
+                        <div className="movie-card-title">{item.title}</div>
+                        <div className="movie-card-meta">{item.releaseYear || 'Animation'} · {item.country || 'Wikidata'}</div>
+                      </div>
+                    </a>
+                  ))}
+                </div>
+                {cartoonMovies.length > cartoonMovieShownCount ? (
+                  <button className="chip" data-focusable onClick={() => setCartoonMovieShownCount((count) => Math.min(count + 24, cartoonMovies.length))}>
+                    Load 24 more ({cartoonMovies.length - cartoonMovieShownCount} remaining)
+                  </button>
+                ) : null}
+                <p style={{ color: '#94a3b8', fontSize: 12, marginTop: 8 }}>Structured metadata by Wikidata (CC0); image files may have separate Wikimedia Commons licenses. Playback requires a licensed provider.</p>
+              </section>
             ) : null}
 
             {cartoons.length > 0 && homeCategoryFilter === 'all' ? (
