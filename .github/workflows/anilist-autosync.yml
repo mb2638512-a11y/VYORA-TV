@@ -44,7 +44,7 @@ jobs:
       - name: Refresh catalogues from the latest branch and commit safely
         env:
           TARGET_BRANCH: ${{ github.event.pull_request.head.ref || github.ref_name }}
-          ANILIST_MAX_PAGES: ${{ github.event.inputs.max_pages || '10' }}
+          ANILIST_MAX_PAGES: ${{ github.event.inputs.max_pages || '20' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
