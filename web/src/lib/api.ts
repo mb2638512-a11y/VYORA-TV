@@ -914,3 +914,43 @@ export async function loadCartoonMovies(refresh = false): Promise<CartoonMovieIt
     return cachedCartoonMovies
   }
 }
+
+
+/** International live-action TV metadata from TVmaze; CC BY-SA attribution is required. */
+export type InternationalTVItem = {
+  id: string
+  source: 'tvmaze'
+  sourceId: number
+  title: string
+  description?: string
+  contentType: 'k-drama' | 'turkish-drama' | 'pakistani-drama' | 'south-asian-series' | 'chinese-drama' | 'documentary-series' | 'international-series'
+  format?: string
+  status?: string
+  premiered?: string | null
+  ended?: string | null
+  releaseYear?: number | null
+  genres: string[]
+  language?: string | null
+  country?: string | null
+  countryCode?: string | null
+  runtime?: number | null
+  averageScore?: number | null
+  poster?: string | null
+  network?: string | null
+  metadataUrl: string
+  playback: { available: boolean; message: string }
+}
+let cachedInternationalTV: InternationalTVItem[] | null = null
+
+export async function loadInternationalTV(refresh = false): Promise<InternationalTVItem[]> {
+  if (!refresh && cachedInternationalTV) return cachedInternationalTV
+  try {
+    const data = await getJSON<{ items: InternationalTVItem[] }>(`${API}/vod/international-tv`)
+    cachedInternationalTV = data.items || []
+    return cachedInternationalTV
+  } catch {
+    const data = await getJSON<{ items: InternationalTVItem[] }>(`./data/vod/international-tv.json`)
+    cachedInternationalTV = data.items || []
+    return cachedInternationalTV
+  }
+}
