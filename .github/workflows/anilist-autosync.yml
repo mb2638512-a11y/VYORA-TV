@@ -6,7 +6,7 @@ on:
       max_pages:
         description: Maximum pages per sort (25 entries per page)
         required: false
-        default: "20"
+        default: "30"
   schedule:
     - cron: "17 3 * * *"
   pull_request:
@@ -19,6 +19,7 @@ on:
       - server-go/main.go
       - server/src/index.js
       - scripts/sync-wikidata-cartoons.mjs
+      - scripts/validate-metadata-catalogues.mjs
       - .github/workflows/anilist-autosync.yml
 
 permissions:
@@ -48,7 +49,7 @@ jobs:
         if: github.event_name != 'pull_request'
         env:
           TARGET_BRANCH: ${{ github.event.pull_request.head.ref || github.ref_name }}
-          ANILIST_MAX_PAGES: ${{ github.event.inputs.max_pages || '20' }}
+          ANILIST_MAX_PAGES: ${{ github.event.inputs.max_pages || '30' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
