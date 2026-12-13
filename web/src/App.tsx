@@ -726,8 +726,6 @@ export default function App() {
         if (!settings.a11y.announceFocus) return
         const label = el.getAttribute('aria-label') || el.textContent?.trim() || ''
         if (label) setLiveRegion(label)
-        const id = el.getAttribute('data-channel-id')
-        if (id) prefetchChannelNow(id)
       },
       onChannelUp: () => {
         if (!playing) return
@@ -739,7 +737,7 @@ export default function App() {
       },
     })
     return uninstall
-  }, [playing, overlay, view, channels, settings.a11y.announceFocus, prefetchChannel])
+  }, [playing, overlay, view, settings.a11y.announceFocus])
 
   /* ---------------- player keys (remote only, no on-screen buttons) ------ */
   const [streamDelta, setStreamDelta] = useState(0)
@@ -1724,7 +1722,6 @@ export default function App() {
                       country={countryByCode.get(ch.country)}
                       onPlay={play}
                       onFavourite={toggleFavourite}
-                      onPrefetch={prefetchChannelNow}
                       status={statusOf(statuses, ch.id)}
                       favourite={favourites.includes(ch.id)}
                     />
@@ -2151,7 +2148,6 @@ export default function App() {
                         country={countryByCode.get(ch.country)}
                         onPlay={play}
                         onFavourite={toggleFavourite}
-                        onPrefetch={prefetchChannelNow}
                         status={statusOf(statuses, ch.id)}
                         favourite={favourites.includes(ch.id)}
                       />
@@ -2225,7 +2221,6 @@ export default function App() {
                       channel={ch}
                       country={countryByCode.get(ch.country)}
                       onPlay={play}
-                      onPrefetch={prefetchChannelNow}
                       status={statusOf(statuses, ch.id)}
                     />
                   ))}
@@ -2304,7 +2299,6 @@ export default function App() {
                       country={countryByCode.get(ch.country)}
                       onPlay={play}
                       onFavourite={toggleFavourite}
-                      onPrefetch={prefetchChannelNow}
                       status={statusOf(statuses, ch.id)}
                       favourite={favourites.includes(ch.id)}
                     />
@@ -2660,7 +2654,6 @@ export default function App() {
                     country={countryByCode.get(ch.country)}
                     onPlay={play}
                     onFavourite={toggleFavourite}
-                    onPrefetch={prefetchChannelNow}
                     status={statusOf(statuses, ch.id)}
                     favourite={favourites.includes(ch.id)}
                   />
@@ -2697,7 +2690,6 @@ export default function App() {
                     country={countryByCode.get(ch.country)}
                     onPlay={play}
                     onFavourite={toggleFavourite}
-                    onPrefetch={prefetchChannelNow}
                       status={statusOf(statuses, ch.id)}
                     favourite={favourites.includes(ch.id)}
                   />
@@ -2810,7 +2802,6 @@ export default function App() {
                               country={c}
                               onPlay={play}
                               onFavourite={toggleFavourite}
-                              onPrefetch={prefetchChannelNow}
                       status={statusOf(statuses, ch.id)}
                               favourite={favourites.includes(ch.id)}
                             />
@@ -2861,7 +2852,6 @@ export default function App() {
                     country={countryByCode.get(ch.country)}
                     onPlay={play}
                     onFavourite={toggleFavourite}
-                    onPrefetch={prefetchChannelNow}
                       status={statusOf(statuses, ch.id)}
                     favourite={favourites.includes(ch.id)}
                   />
@@ -2990,7 +2980,6 @@ export default function App() {
                     country={countryByCode.get(ch.country)}
                     onPlay={play}
                     onFavourite={toggleFavourite}
-                    onPrefetch={prefetchChannelNow}
                     status={statusOf(statuses, ch.id)}
                     favourite={favourites.includes(ch.id)}
                   />
