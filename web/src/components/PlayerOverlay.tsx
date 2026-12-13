@@ -60,6 +60,55 @@ const DRAWER_CATEGORIES = [
   { id: 'lifestyle', label: 'Lifestyle' },
 ]
 
+/**
+ * Move focus between visible TV controls using their screen positions.
+ * This keeps D-pad navigation predictable across phone, browser and TV layouts.
+ */
+function movePlayerFocus(direction: 'ArrowUp' | 'ArrowDown' | 'ArrowLeft' | 'ArrowRight'): boolean {
+  const root = document.querySelector('.player-overlay')
+  if (!root) return false
+  const candidates = Array.from(root.querySelectorAll<HTMLElement>(
+    '[data-focusable]:not([disabled]), button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])',
+  )).filter((el) => {
+    const rect = el.getBoundingClientRect()
+    const style = window.getComputedStyle(el)
+    return rect.width > 0 && rect.height > 0 && style.visibility !== 'hidden' && style.display !== 'none'
+  })
+  if (!candidates.length) return false
+
+  const active = document.activeElement instanceof HTMLElement ? document.activeElement : null
+  const current = active && candidates.includes(active) ? active : null
+  if (!current) {
+    candidates[0].focus({ preventScroll: true })
+    candidates[0].scrollIntoView({ block: 'nearest', inline: 'nearest' })
+    return true
+  }
+
+  const from = current.getBoundingClientRect()
+  const cx = from.left + from.width / 2
+  const cy = from.top + from.height / 2
+  const scored = candidates
+    .filter((el) => el !== current)
+    .map((el) => {
+      const rect = el.getBoundingClientRect()
+      const dx = rect.left + rect.width / 2 - cx
+      const dy = rect.top + rect.height / 2 - cy
+      const primary = direction === 'ArrowLeft' ? -dx
+        : direction === 'ArrowRight' ? dx
+          : direction === 'ArrowUp' ? -dy : dy
+      const cross = direction === 'ArrowLeft' || direction === 'ArrowRight' ? Math.abs(dy) : Math.abs(dx)
+      return { el, primary, cross }
+    })
+    .filter((item) => item.primary > 2)
+    .sort((a, b) => (a.primary + a.cross * 1.8) - (b.primary + b.cross * 1.8))
+
+  const next = scored[0]?.el
+  if (!next) return false
+  next.focus({ preventScroll: true })
+  next.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+  return true
+}
+
 /** Fixed row height of the drawer list - the virtualiser relies on it. */
 const DRAWER_ROW_H = 52
 
@@ -1036,16 +1085,22 @@ export function PlayerOverlay({
     }
   }, [status, volume, isMuted])
 
-  // Global Player Navigation & Volume keys (when drawer is closed)
+  // TV D-pad uses spatial focus; dedicated ChannelUp/Down and PageUp/Down
+  // change channels without stealing normal directional focus navigation.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (drawer) return
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return
 
-      if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        if (movePlayerFocus(e.key)) {
+          e.preventDefault()
+          e.stopPropagation()
+        }
+      } else if (e.key === 'ChannelDown' || e.key === 'PageDown') {
         nextChannel()
         e.preventDefault()
-      } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+      } else if (e.key === 'ChannelUp' || e.key === 'PageUp') {
         prevChannel()
         e.preventDefault()
       } else if (e.key === '+' || e.key === '=' || e.key === 'VolumeUp') {
@@ -1057,9 +1112,9 @@ export function PlayerOverlay({
       } else if (e.key === 'm' || e.key === 'M' || e.key === 'VolumeMute') {
         toggleMute()
         e.preventDefault()
-      } else if (e.key === 'd' || e.key === 'D' || e.key === 'Tab') {
+      } else if (e.key === 'd' || e.key === 'D' || e.key === 'g' || e.key === 'G') {
         setDrawerIndex(Math.max(currentIndex, 0))
-        onDrawer(!drawer)
+        onDrawer(true)
         e.preventDefault()
       } else if (e.key === 'Escape' || e.key === 'Backspace') {
         onExit()
@@ -1515,7 +1570,7 @@ export function PlayerOverlay({
                 </div>
               ) : null}
               <div className="player-hint">
-                CH ▲/▼ • Vol ◄/► • {t('openDrawer')} • BACK {t('back')}
+                DPAD Navigate • CH +/- • Vol +/- • {t('openDrawer')} • BACK {t('back')}
               </div>
             </div>
           </div>
