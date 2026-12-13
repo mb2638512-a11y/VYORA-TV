@@ -144,6 +144,23 @@ try {
       phoneMovieLayout.right > phoneMovieLayout.viewport + 2) {
     throw new Error('Movie card does not fit portrait phone viewport: ' + JSON.stringify(phoneMovieLayout))
   }
+  await movieSearch.fill('Dune: Part Two')
+  await duneCard.first().waitFor({ state: 'visible', timeout: 5000 })
+  await duneCard.first().click()
+  await page.locator('.player-overlay').waitFor({ state: 'visible', timeout: 10000 })
+  const phonePlayerLayout = await page.locator('.player-overlay').evaluate((element) => {
+    const rect = element.getBoundingClientRect()
+    return { left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom,
+      width: rect.width, height: rect.height, viewportWidth: innerWidth, viewportHeight: innerHeight }
+  })
+  if (phonePlayerLayout.left < -2 || phonePlayerLayout.top < -2 ||
+      phonePlayerLayout.right > phonePlayerLayout.viewportWidth + 2 ||
+      phonePlayerLayout.bottom > phonePlayerLayout.viewportHeight + 2) {
+    throw new Error('Phone player overlay exceeds the viewport: ' + JSON.stringify(phonePlayerLayout))
+  }
+  await page.locator('.hud-btn-back').click()
+  await page.locator('.player-overlay').waitFor({ state: 'hidden', timeout: 5000 })
+  await movieSearch.fill('')
   // Exercise every primary phone route and assert the page never creates
   // horizontal viewport overflow at a narrow Android portrait width.
   for (const label of ['Series', 'Songs', 'Global', 'Favorites', 'Browser', 'Apps', 'AllSiteHub', 'Downloads', 'Home']) {
