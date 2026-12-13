@@ -40,7 +40,7 @@ import {
 } from './lib/api'
 import { installNavigation } from './lib/nav'
 import { categoryName, translate } from './lib/i18n'
-import { downloadStreamM3u, nativeInstallApk, speak } from './lib/bridge'
+import { downloadStreamM3u, isNative, nativeInstallApk, speak } from './lib/bridge'
 import { useChannelHealth, statusOf } from './hooks/useChannelHealth'
 import { TopBar } from './components/TopBar'
 import { Icon } from './components/Icon'
