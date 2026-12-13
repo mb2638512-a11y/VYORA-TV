@@ -2287,27 +2287,57 @@ export default function App() {
             ) : null}
 
             {anime.length > 0 && homeCategoryFilter === 'all' ? (
-              <section className="row">
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
-                  <h2 className="row-title"><Icon name="clapperboard" size={22} /> Anime Movies & Series</h2>
-                  <span className="chip">{anime.length} AniList titles</span>
-                </div>
-                <div className="grid grid-movies">
-                  {anime.slice(0, 12).map((item) => (
-                    <a key={item.id} className="movie-card" href={item.metadataUrl} target="_blank" rel="noreferrer" style={{ color: 'inherit', textDecoration: 'none' }}>
-                      <div className="movie-poster-wrap">
-                        {item.poster ? <img className="movie-poster" src={item.poster} alt={item.title} loading="lazy" /> : <div className="movie-poster" />}
-                        <span className="movie-quality">{item.contentType === 'anime-movie' ? 'ANIME MOVIE' : 'ANIME SERIES'}</span>
+              <>
+                {(['anime-movie', 'anime-series'] as const).map((kind) => {
+                  const items = anime.filter((item) => item.contentType === kind)
+                  if (!items.length) return null
+                  return (
+                    <section className="row" key={kind}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
+                        <h2 className="row-title"><Icon name="clapperboard" size={22} /> {kind === 'anime-movie' ? 'Anime Movies' : 'Anime Series'}</h2>
+                        <span className="chip">{items.length} titles</span>
                       </div>
-                      <div className="movie-card-info">
-                        <div className="movie-card-title">{item.title}</div>
-                        <div className="movie-card-meta">{item.seasonYear || 'Anime'} · {item.format || 'ANIME'}{item.averageScore ? ` · ★ ${(item.averageScore / 10).toFixed(1)}` : ''}</div>
+                      <div className="grid grid-movies">
+                        {items.slice(0, 12).map((item) => (
+                          <a key={item.id} className="movie-card" href={item.metadataUrl} target="_blank" rel="noreferrer" style={{ color: 'inherit', textDecoration: 'none' }}>
+                            <div className="movie-poster-wrap">
+                              {item.poster ? <img className="movie-poster" src={item.poster} alt={item.title} loading="lazy" /> : <div className="movie-poster" />}
+                              <span className="movie-quality">{kind === 'anime-movie' ? 'ANIME MOVIE' : 'ANIME SERIES'}</span>
+                            </div>
+                            <div className="movie-card-info">
+                              <div className="movie-card-title">{item.title}</div>
+                              <div className="movie-card-meta">{item.seasonYear || 'Anime'} · {item.format || 'ANIME'}{item.averageScore ? ` · ★ ${(item.averageScore / 10).toFixed(1)}` : ''}</div>
+                            </div>
+                          </a>
+                        ))}
                       </div>
-                    </a>
-                  ))}
-                </div>
-                <p style={{ color: '#94a3b8', fontSize: 12, marginTop: 8 }}>Metadata and artwork from AniList. Playback is shown only when a licensed source is connected.</p>
-              </section>
+                    </section>
+                  )
+                })}
+                {anime.some((item) => item.nextEpisode?.airingAt) ? (
+                  <section className="row">
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
+                      <h2 className="row-title"><Icon name="calendar-clock" size={22} /> Upcoming Anime Episodes</h2>
+                      <span className="chip">{anime.filter((item) => item.nextEpisode?.airingAt).length} upcoming</span>
+                    </div>
+                    <div className="grid grid-movies">
+                      {[...anime].filter((item) => item.nextEpisode?.airingAt).sort((a, b) => (a.nextEpisode?.airingAt || 0) - (b.nextEpisode?.airingAt || 0)).slice(0, 12).map((item) => (
+                        <a key={item.id} className="movie-card" href={item.metadataUrl} target="_blank" rel="noreferrer" style={{ color: 'inherit', textDecoration: 'none' }}>
+                          <div className="movie-poster-wrap">
+                            {item.poster ? <img className="movie-poster" src={item.poster} alt={item.title} loading="lazy" /> : <div className="movie-poster" />}
+                            <span className="movie-quality">EP {item.nextEpisode?.number}</span>
+                          </div>
+                          <div className="movie-card-info">
+                            <div className="movie-card-title">{item.title}</div>
+                            <div className="movie-card-meta">{item.nextEpisode?.airingAt ? new Date(item.nextEpisode.airingAt * 1000).toLocaleString() : 'Upcoming'}</div>
+                          </div>
+                        </a>
+                      ))}
+                    </div>
+                  </section>
+                ) : null}
+                <p style={{ color: '#94a3b8', fontSize: 12, marginTop: 8 }}>AniList metadata and artwork. Playback requires a separately connected licensed source.</p>
+              </>
             ) : null}
 
             {songs.length > 0 && homeCategoryFilter === 'all' ? (
