@@ -8,7 +8,6 @@ import android.os.Looper;
 import android.speech.tts.TextToSpeech;
 import android.util.Log;
 import android.view.KeyEvent;
-import android.view.SurfaceView;
 import android.view.View;
 import android.view.ViewGroup;
 import android.webkit.ConsoleMessage;
@@ -29,15 +28,10 @@ public class MainActivity extends Activity {
 
     private FrameLayout root;
     private WebView web;
-    private SurfaceView surface;
-    private TextView overlay;
-    private TvPlayer player;
     private LocalServer localServer;
     private TextToSpeech tts;
     private String defaultWebUserAgent;
     private boolean ttsReady = false;
-    // Preserve live playback across transient app background/foreground changes.
-    private boolean resumePlaybackOnForeground = false;
     private final Handler ui = new Handler(Looper.getMainLooper());
 
     @Override
@@ -51,69 +45,7 @@ public class MainActivity extends Activity {
         root.setLayoutParams(new ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
-        // native video surface (on top of the web view while playing)
-        surface = new SurfaceView(this);
-        surface.setVisibility(View.GONE);
-        root.addView(surface, new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-
-        web = new WebView(this);
-        web.setBackgroundColor(Color.BLACK);
-        web.setLayoutParams(new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        root.addView(web);
-
-        // native info overlay shown over the video
-        overlay = new TextView(this);
-        overlay.setVisibility(View.GONE);
-        overlay.setTextColor(Color.WHITE);
-        overlay.setTextSize(20);
-        overlay.setPadding(32, 24, 32, 24);
-        overlay.setBackgroundColor(0x88000000);
-        FrameLayout.LayoutParams olp = new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        olp.gravity = android.view.Gravity.TOP;
-        root.addView(overlay, olp);
-
         setContentView(root);
-
-        player = new TvPlayer(this, surface);
-        player.setPlaybackListener(new TvPlayer.PlaybackListener() {
-            @Override
-            public void onFirstFrame(String url, long startupMs) {
-                runOnUiThread(() -> {
-                    if (web == null) return;
-                    String safeUrl = org.json.JSONObject.quote(url == null ? "" : url);
-                    web.evaluateJavascript(
-                            "window.dispatchEvent(new CustomEvent('vyora-native-first-frame',{detail:{url:"
-                                    + safeUrl + ",startupMs:" + startupMs + "}}));",
-                            null);
-                });
-            }
-
-            @Override
-            public void onSourceFailed(String url, long elapsedMs) {
-                runOnUiThread(() -> {
-                    if (web == null) return;
-                    String safeUrl = org.json.JSONObject.quote(url == null ? "" : url);
-                    web.evaluateJavascript(
-                            "window.dispatchEvent(new CustomEvent('vyora-native-source-failed',{detail:{url:"
-                                    + safeUrl + ",elapsedMs:" + elapsedMs + "}}));",
-                            null);
-                });
-            }
-
-            @Override
-            public void onAllSourcesFailed() {
-                runOnUiThread(() -> {
-                    if (web != null) {
-                        web.evaluateJavascript(
-                                "window.dispatchEvent(new Event('vyora-native-sources-failed'));",
-                                null);
-                    }
-                });
-            }
-        });
 
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -163,7 +95,7 @@ public class MainActivity extends Activity {
          * bundle over http://127.0.0.1:<port> and implements the API, so the UI
          * is same-origin with the engine and everything works.
          */
-        localServer = new LocalServer(this, player);
+        localServer = new LocalServer(this);
         int port = localServer.start();
         if (port > 0) {
             web.loadUrl("http://127.0.0.1:" + port + "/index.html");
@@ -263,48 +195,6 @@ public class MainActivity extends Activity {
         });
     }
 
-    /* ---------------- playback ---------------- */
-
-    public void startPlayback(String url, String referer, String ua, String title, String logo) {
-        surface.setVisibility(View.VISIBLE);
-        surface.bringToFront();
-        player.play(url, referer, ua);
-        showOverlay(title, referer);
-    }
-
-    /**
-     * Turbo start with several sources: the native player races them and
-     * shows the first one that works (no 20 second black screen).
-     */
-    public void startPlaybackMulti(String candidatesJson, String title, String logo) {
-        try {
-            org.json.JSONArray arr = new org.json.JSONArray(candidatesJson);
-            int n = arr.length();
-            String[] urls = new String[n];
-            String[] referers = new String[n];
-            String[] uas = new String[n];
-            for (int i = 0; i < n; i++) {
-                org.json.JSONObject o = arr.getJSONObject(i);
-                urls[i] = o.optString("url", "");
-                referers[i] = o.optString("referer", "");
-                uas[i] = o.optString("ua", "");
-            }
-            surface.setVisibility(View.VISIBLE);
-            surface.bringToFront();
-            player.play(urls, referers, uas);
-            showOverlay(title, "");
-        } catch (Throwable t) {
-            Log.e(TAG, "startPlaybackMulti failed", t);
-        }
-    }
-
-    public void stopPlayback() {
-        player.stop();
-        surface.setVisibility(View.GONE);
-        web.bringToFront();
-        overlay.setVisibility(View.GONE);
-    }
-
     /** Base URL of the embedded engine (used to resolve relative app URLs). */
     public String localBaseUrl() {
         int p = localServer != null ? localServer.getPort() : -1;
@@ -386,15 +276,6 @@ public class MainActivity extends Activity {
             case KeyEvent.KEYCODE_BACK:
                 handleBackNavigation();
                 return true;
-            case KeyEvent.KEYCODE_VOLUME_UP:
-                setPlayerVolume(getPlayerVolume() + 0.1f);
-                return true;
-            case KeyEvent.KEYCODE_VOLUME_DOWN:
-                setPlayerVolume(getPlayerVolume() - 0.1f);
-                return true;
-            case KeyEvent.KEYCODE_MUTE:
-                toggleMute();
-                return true;
             default:
                 return super.onKeyDown(keyCode, event);
         }
@@ -406,11 +287,6 @@ public class MainActivity extends Activity {
      * screen to return to.
      */
     private void handleBackNavigation() {
-        if (player != null && player.isActive()) {
-            stopPlayback();
-            dispatchKey("Escape");
-            return;
-        }
         if (web == null) {
             finish();
             return;
@@ -434,25 +310,16 @@ public class MainActivity extends Activity {
     protected void onPause() {
         super.onPause();
         if (web != null) web.onPause();
-        // Remember only playback that was active before Android backgrounded us.
-        // Do not auto-start a player that the user had already exited.
-        resumePlaybackOnForeground = player != null && player.isActive();
-        if (player != null) player.pause();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
         if (web != null) web.onResume();
-        if (resumePlaybackOnForeground && player != null) {
-            resumePlaybackOnForeground = false;
-            player.resume();
-        }
     }
 
     @Override
     protected void onDestroy() {
-        if (player != null) player.stop();
         if (localServer != null) localServer.stop();
         if (tts != null) {
             try {
