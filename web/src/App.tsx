@@ -2387,6 +2387,10 @@ export default function App() {
                   ['pakistani-drama', 'Pakistani Dramas'],
                   ['south-asian-series', 'Indian & South Asian Series'],
                   ['chinese-drama', 'Chinese Dramas'],
+                  ['japanese-drama', 'Japanese Dramas'],
+                  ['thai-drama', 'Thai Dramas'],
+                  ['spanish-series', 'Spanish-language Series'],
+                  ['arabic-series', 'Arabic-language Series'],
                   ['documentary-series', 'Documentaries'],
                   ['international-series', 'International TV Series'],
                 ] as const).map(([category, label]) => {
