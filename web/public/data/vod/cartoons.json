@@ -1,14 +1,14 @@
 {
   "source": "TVmaze public API",
   "license": "CC BY-SA; attribution required. Link each title to TVmaze.",
-  "generatedAt": "2026-12-13T18:03:58.480Z",
-  "pagesFetchedThisRun": 27,
-  "updatesFetchedThisRun": 0,
+  "generatedAt": "2026-12-13T18:26:06.552Z",
+  "pagesFetchedThisRun": 0,
+  "updatesFetchedThisRun": 120,
   "searchesFetchedThisRun": 34,
-  "pendingUpdates": 0,
+  "pendingUpdates": 298,
   "nextPage": 387,
   "scanComplete": true,
-  "total": 4018,
+  "total": 4020,
   "policy": "Metadata only. No unauthorized playback URLs are created.",
   "items": [
     {
@@ -2041,7 +2041,7 @@
         "available": false,
         "message": "Metadata only; connect a licensed playback source."
       },
-      "updatedAt": "2026-11-08T23:45:45.000Z"
+      "updatedAt": "2026-12-12T19:28:32.000Z"
     },
     {
       "id": "tvmaze-92966",
@@ -71340,7 +71340,7 @@
         "available": false,
         "message": "Metadata only; connect a licensed playback source."
       },
-      "updatedAt": "2026-11-11T03:50:06.000Z"
+      "updatedAt": "2026-12-13T07:22:40.000Z"
     },
     {
       "id": "tvmaze-53587",
@@ -72556,6 +72556,41 @@
         "message": "Metadata only; connect a licensed playback source."
       },
       "updatedAt": "2024-01-25T00:16:23.000Z"
+    },
+    {
+      "id": "tvmaze-11372",
+      "source": "tvmaze",
+      "sourceId": 11372,
+      "title": "Три кота",
+      "description": "A story about the adventures of three little inquisitive kittens: Korzhik, Kompot and Caramel.",
+      "contentType": "cartoon-series",
+      "format": "Animation",
+      "status": "Running",
+      "premiered": "2015-10-24",
+      "ended": null,
+      "releaseYear": 2015,
+      "genres": [
+        "Children"
+      ],
+      "language": "Russian",
+      "runtime": 5,
+      "averageScore": 7.4,
+      "popularity": 0,
+      "poster": "https://static.tvmaze.com/uploads/images/original_untouched/49/124745.jpg",
+      "backdrop": null,
+      "network": "СТС",
+      "schedule": {
+        "time": "09:15",
+        "days": [
+          "Saturday"
+        ]
+      },
+      "metadataUrl": "https://www.tvmaze.com/shows/11372/tri-kota",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      },
+      "updatedAt": "2026-12-13T07:13:17.000Z"
     },
     {
       "id": "tvmaze-34819",
@@ -75010,6 +75045,47 @@
         "message": "Metadata only; connect a licensed playback source."
       },
       "updatedAt": "2021-08-24T17:38:29.000Z"
+    },
+    {
+      "id": "tvmaze-3996",
+      "source": "tvmaze",
+      "sourceId": 3996,
+      "title": "Blaze and the Monster Machines",
+      "description": "Blaze and the Monster Machines is a CG interactive preschool series about Blaze, the world's greatest monster truck, and his best buddy and driver, a boy named AJ.",
+      "contentType": "cartoon-series",
+      "format": "Animation",
+      "status": "Ended",
+      "premiered": "2014-10-13",
+      "ended": "2025-12-01",
+      "releaseYear": 2014,
+      "genres": [
+        "Comedy",
+        "Action",
+        "Children"
+      ],
+      "language": "English",
+      "runtime": 30,
+      "averageScore": 6.2,
+      "popularity": 0,
+      "poster": "https://static.tvmaze.com/uploads/images/original_untouched/448/1121173.jpg",
+      "backdrop": null,
+      "network": "Nickelodeon",
+      "schedule": {
+        "time": "12:00",
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ]
+      },
+      "metadataUrl": "https://www.tvmaze.com/shows/3996/blaze-and-the-monster-machines",
+      "playback": {
+        "available": false,
+        "message": "Metadata only; connect a licensed playback source."
+      },
+      "updatedAt": "2026-12-13T11:55:55.000Z"
     },
     {
       "id": "tvmaze-56129",
@@ -80709,7 +80785,7 @@
         "available": false,
         "message": "Metadata only; connect a licensed playback source."
       },
-      "updatedAt": "2024-09-09T16:24:33.000Z"
+      "updatedAt": "2026-12-13T10:12:11.000Z"
     },
     {
       "id": "tvmaze-47861",
