@@ -1,6 +1,6 @@
 {
   "source": "AniList GraphQL API",
-  "generatedAt": "2026-12-13T17:24:34.932Z",
+  "generatedAt": "2026-12-13T17:27:40.628Z",
   "pagesFetched": 30,
   "total": 750,
   "policy": "Metadata only. No unauthorized playback URLs are created.",
@@ -16110,7 +16110,7 @@
       "nextEpisode": {
         "number": 1181,
         "airingAt": 1798985760,
-        "secondsUntilAiring": 1803107
+        "secondsUntilAiring": 1802922
       },
       "metadataUrl": "https://anilist.co/anime/21",
       "playback": {
