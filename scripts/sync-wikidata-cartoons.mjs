@@ -11,10 +11,11 @@ const MIRRORS = [
   'android/app/assets/data/vod/cartoon-movies.json',
 ]
 const QUERY = [
-  'SELECT DISTINCT ?item ?itemLabel ?itemDescription ?releaseDate ?image ?imdbId ?countryLabel WHERE {',
+  'SELECT DISTINCT ?item ?itemLabel ?itemDescription ?originalTitle ?releaseDate ?image ?imdbId ?countryLabel WHERE {',
   '  { ?item wdt:P31 ?class. VALUES ?class { wd:Q202866 wd:Q29168811 } }',
   '  UNION { ?item wdt:P31 wd:Q11424; wdt:P136 wd:Q202866. }',
-  '  OPTIONAL { ?item wdt:P577 ?releaseDate. }',
+  '  OPTIONAL { ?item wdt:P1476 ?originalTitle. FILTER(lang(?originalTitle) = "en") }
+  OPTIONAL { ?item wdt:P577 ?releaseDate. }',
   '  OPTIONAL { ?item wdt:P18 ?image. }',
   '  OPTIONAL { ?item wdt:P345 ?imdbId. }',
   '  OPTIONAL { ?item wdt:P495 ?country. }',
@@ -62,7 +63,9 @@ async function main() {
   for (const row of bindings) {
     const uri = field(row, 'item')
     const qid = uri && uri.match(/\/(Q\d+)$/)?.[1]
-    const title = field(row, 'itemLabel')
+    const label = field(row, 'itemLabel')
+    const originalTitle = field(row, 'originalTitle')
+    const title = label && !/^Q\\d+$/.test(label) ? label : originalTitle
     if (!qid || !title) continue
     const releaseDate = field(row, 'releaseDate')
     const fileName = field(row, 'image')
