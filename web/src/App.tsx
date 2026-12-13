@@ -1650,6 +1650,31 @@ export default function App() {
               Movies: {catalogueCounts.movieBase.toLocaleString()} base · {catalogueCounts.globalMovies.toLocaleString()} global · {catalogueCounts.animeMovies.toLocaleString()} anime · {catalogueCounts.cartoonMovies.toLocaleString()} animated.{' '}
               Series: {catalogueCounts.seriesBase.toLocaleString()} base · {catalogueCounts.globalSeries.toLocaleString()} global · {catalogueCounts.animeSeries.toLocaleString()} anime · {catalogueCounts.internationalTV.toLocaleString()} international dramas · {catalogueCounts.cartoonSeries.toLocaleString()} animated.
             </div>
+            <details style={{ borderTop: '1px solid var(--border, rgba(255,255,255,0.08))', paddingTop: 10 }}>
+              <summary style={{ cursor: 'pointer', fontWeight: 700 }}>Live TV channel counts by category and country</summary>
+              <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 16, marginTop: 12 }}>
+                <div>
+                  <h3 style={{ margin: '0 0 8px' }}>Channel categories ({boot?.categories.length || 0})</h3>
+                  <div style={{ display: 'grid', gap: 6 }}>
+                    {(boot?.categories || []).slice().sort((a, b) => b.count - a.count).map((category) => (
+                      <div key={category.id} style={{ display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: 13 }}>
+                        <span>{category.name}</span><strong>{category.count.toLocaleString()}</strong>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div>
+                  <h3 style={{ margin: '0 0 8px' }}>Countries ({boot?.countries.length || 0})</h3>
+                  <div style={{ display: 'grid', gap: 6 }}>
+                    {(boot?.countries || []).slice().sort((a, b) => b.count - a.count).map((country) => (
+                      <div key={country.code} style={{ display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: 13 }}>
+                        <span>{country.flag} {country.name}</span><strong>{country.count.toLocaleString()}</strong>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </details>
           </section>
         ) : null}
         {view.name === 'home' ? (
