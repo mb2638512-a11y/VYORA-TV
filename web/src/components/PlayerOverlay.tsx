@@ -51,7 +51,7 @@ export function PlayerOverlay({ channel, onExit }: Props) {
         <div className="provider-handoff-toolbar">
           <span>{channel.name} · Provider player</span>
           <button className="btn btn-ghost" onClick={onExit}>Close</button>
-          <button className="btn btn-primary" onClick={() => openProviderUrl(stream.url)}>
+          <button className="btn btn-primary" onClick={() => openProviderUrl(stream.url, stream.referer || '', stream.ua || '')}>
             Open provider <Icon name="external" size={15} />
           </button>
         </div>
