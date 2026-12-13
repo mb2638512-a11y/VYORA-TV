@@ -40,7 +40,7 @@ jobs:
         with:
           node-version: 20
       - name: Validate metadata sync scripts
-        run: node --check scripts/sync-anilist.mjs && node --check scripts/sync-tvmaze.mjs && node --check scripts/sync-wikidata-cartoons.mjs
+        run: node --check scripts/sync-anilist.mjs && node --check scripts/sync-tvmaze.mjs && node --check scripts/sync-wikidata-cartoons.mjs && node --check scripts/validate-metadata-catalogues.mjs
       - name: Refresh catalogues from the latest branch and commit safely
         env:
           TARGET_BRANCH: ${{ github.event.pull_request.head.ref || github.ref_name }}
@@ -56,6 +56,7 @@ jobs:
             fi
             TVMAZE_MAX_PAGES=40 TVMAZE_MAX_UPDATES=120 node scripts/sync-tvmaze.mjs
             WIKIDATA_LIMIT=500 node scripts/sync-wikidata-cartoons.mjs
+            node scripts/validate-metadata-catalogues.mjs
             git add -A
             if git diff --cached --quiet; then
               echo "No catalogue changes to commit."
