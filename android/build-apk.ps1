@@ -10,8 +10,8 @@ param(
   [string]$Platform = "android-36",
   [string]$MinSdk = "21",
   [string]$TargetSdk = "34",
-  [string]$VersionName = "1.0.3",
-  [int]$VersionCode = 4,
+  [string]$VersionName = "1.0.4",
+  [int]$VersionCode = 5,
   [ValidateSet("tv", "phone")][string]$Variant = "tv"
 )
 
