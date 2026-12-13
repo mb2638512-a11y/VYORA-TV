@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Hls from 'hls.js'
+import mpegts from 'mpegts.js'
 import type { Channel, Country, PlayerEngineId } from '../types'
 import { TOP_STREAMING_PLAYERS } from '../types'
 import type { HealthRecord } from '../lib/api'
@@ -467,13 +468,14 @@ export function PlayerOverlay({
       ? buildProxyUrl(stream.url, stream.referer, stream.ua, channel.id)
       : stream.url
 
+    const isMpegTs = /\.ts(?:$|[?#])/i.test(stream.url)
     const isHls = Boolean(
       stream.hls ||
-      /\.m3u8(\?|$)/i.test(stream.url) ||
+      /\.m3u8(?:$|[?#])/i.test(stream.url) ||
       /format=m3u8/i.test(stream.url) ||
-      !/\.(mp4|webm|mkv|avi|mov)(\?|$)/i.test(stream.url)
+      (!isMpegTs && !/\.(mp4|webm|mkv|avi|mov|mpd)(?:$|[?#])/i.test(stream.url))
     )
-    const isDash = /\.mpd(\?|$)/i.test(stream.url)
+    const isDash = /\.mpd(?:$|[?#])/i.test(stream.url)
 
     if (isDash && !isNative) {
       handleStreamFailure()
@@ -635,6 +637,38 @@ export function PlayerOverlay({
       }
     }
 
+    // IPTV providers frequently expose MPEG-TS as .ts URLs. Do not feed those
+    // byte streams to hls.js: it expects an HLS manifest and will reject them.
+    // mpegts.js demuxes the transport stream into MediaSource for browsers.
+    if (isMpegTs && !isNative && activeEngineId !== 'html5' && mpegts.isSupported()) {
+      const player = mpegts.createPlayer(
+        { type: 'mpegts', isLive: true, url: src, cors: true, withCredentials: false } as any,
+        {
+          enableWorker: true,
+          enableStashBuffer: false,
+          stashInitialSize: 128,
+          liveBufferLatencyChasing: true,
+          liveBufferLatencyMaxLatency: 1.5,
+          liveBufferLatencyMinRemain: 0.5,
+        } as any,
+      )
+      player.on(mpegts.Events.ERROR, () => handleStreamFailure())
+      player.attachMediaElement(video)
+      player.load()
+      player.play().catch(() => attemptPlay())
+      return () => {
+        if (watchdogRef.current) window.clearTimeout(watchdogRef.current)
+        clearInterval(stallInterval)
+        void notifyPlaybackInactive()
+        video.removeEventListener('playing', onPlaying)
+        video.removeEventListener('timeupdate', onTimeUpdate)
+        video.removeEventListener('waiting', onWaiting)
+        video.removeEventListener('canplay', onCanPlay)
+        video.removeEventListener('error', onError)
+        try { player.pause(); player.unload(); player.detachMediaElement(); player.destroy() } catch { /* ignore teardown races */ }
+      }
+    }
+
     if (isHls && Hls.isSupported() && activeEngineId !== 'html5') {
       const hls = new Hls({
         enableWorker: true,
@@ -643,8 +677,10 @@ export function PlayerOverlay({
         maxBufferLength: 20,
         maxMaxBufferLength: 40,
         maxBufferSize: 64 * 1024 * 1024,
-        liveSyncDurationCount: 1, // Instant playback: play on 1st segment immediately!
-        liveMaxLatencyDurationCount: 6,
+        // A 3-segment live target is more tolerant of CDN jitter than chasing
+        // the edge at one segment, which caused repeated stalls on IPTV feeds.
+        liveSyncDurationCount: 3,
+        liveMaxLatencyDurationCount: 8,
         liveDurationInfinity: true,
         startFragPrefetch: true, // Prefetch next fragment in parallel for gapless stream
         initialLiveManifestSize: 1, // Allow starting with single chunk
