@@ -4,6 +4,7 @@ import { TOP_STREAMING_PLAYERS } from './types'
 import {
   currentMode,
   type AnimeItem,
+  type CartoonItem,
   deleteDownload,
   fetchDownloads,
   fetchNetwork,
@@ -19,6 +20,7 @@ import {
   loadMovies,
   loadSeries,
   loadAnime,
+  loadCartoons,
   loadSongs,
   loadTop,
   loadVodIndex,
@@ -234,6 +236,7 @@ export default function App() {
   const [movies, setMovies] = useState<Movie[]>([])
   const [series, setSeries] = useState<Series[]>([])
   const [anime, setAnime] = useState<AnimeItem[]>([])
+  const [cartoons, setCartoons] = useState<CartoonItem[]>([])
   const [songs, setSongs] = useState<Channel[]>([])
   const [movieGenre, setMovieGenre] = useState('all')
   const [seriesGenre, setSeriesGenre] = useState('all')
@@ -330,6 +333,13 @@ export default function App() {
       loadAnime()
         .then((list) => {
           if (alive && list) setAnime(list)
+        })
+        .catch(() => {})
+    }
+    if (!cartoons.length) {
+      loadCartoons()
+        .then((list) => {
+          if (alive && list) setCartoons(list)
         })
         .catch(() => {})
     }
@@ -2338,6 +2348,30 @@ export default function App() {
                 ) : null}
                 <p style={{ color: '#94a3b8', fontSize: 12, marginTop: 8 }}>AniList metadata and artwork. Playback requires a separately connected licensed source.</p>
               </>
+            ) : null}
+
+            {cartoons.length > 0 && homeCategoryFilter === 'all' ? (
+              <section className="row">
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
+                  <h2 className="row-title"><Icon name="clapperboard" size={22} /> Animated Cartoons & TV Shows</h2>
+                  <span className="chip">{cartoons.length} titles</span>
+                </div>
+                <div className="grid grid-movies">
+                  {cartoons.slice(0, 12).map((item) => (
+                    <a key={item.id} className="movie-card" href={item.metadataUrl} target="_blank" rel="noreferrer" style={{ color: 'inherit', textDecoration: 'none' }}>
+                      <div className="movie-poster-wrap">
+                        {item.poster ? <img className="movie-poster" src={item.poster} alt={item.title} loading="lazy" /> : <div className="movie-poster" />}
+                        <span className="movie-quality">CARTOON SERIES</span>
+                      </div>
+                      <div className="movie-card-info">
+                        <div className="movie-card-title">{item.title}</div>
+                        <div className="movie-card-meta">{item.releaseYear || 'Animation'} · {item.network || item.language || 'TVMaze'}</div>
+                      </div>
+                    </a>
+                  ))}
+                </div>
+                <p style={{ color: '#94a3b8', fontSize: 12, marginTop: 8 }}>Metadata by TVmaze · CC BY-SA · <a href="https://www.tvmaze.com" target="_blank" rel="noreferrer">Source</a>. Playback requires a licensed provider.</p>
+              </section>
             ) : null}
 
             {songs.length > 0 && homeCategoryFilter === 'all' ? (
