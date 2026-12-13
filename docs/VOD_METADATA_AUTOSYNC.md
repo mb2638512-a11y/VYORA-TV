@@ -58,7 +58,7 @@ Each sync writes the same catalogue to:
 - `web/public/data/vod/cartoon-movies.json`
 - `web/dist/data/vod/cartoon-movies.json`
 - `android/app/assets/data/vod/cartoon-movies.json`
-- `server/data/vod/tvmaze-state.json` (resumable scan/update cursor)
+- `server/data/vod/tvmaze-state.json` (resumable scan/update cursor)\n- `server/data/vod/global-cinema.json` (2025+ worldwide film and series metadata)
 
 ## API routes
 
@@ -68,7 +68,7 @@ Each sync writes the same catalogue to:
 - `GET /api/vod/anime/upcoming`
 - `GET /api/vod/international-tv` (supports `type`, `genre`, `q`, and `limit`)
 - `GET /api/vod/cartoons`
-- `GET /api/vod/cartoon-movies`
+- `GET /api/vod/global-cinema?type=movie|series&industry=Korean%20Cinema&q=...`\n- `GET /api/vod/cartoon-movies`
 - Both catalogues support `genre`, `q` and `limit` query parameters where applicable.
 
 Both the Go and Node servers expose these routes. The web client also falls back to the static JSON files when the API is unavailable.
@@ -80,3 +80,12 @@ GitHub Actions runs the metadata sync daily and can also run it manually. AniLis
 ## Playback and licensing
 
 The metadata sync never scrapes, invents, or imports unauthorized stream URLs. Playback becomes available only after a separately verified and licensed provider is connected. Metadata sources and their licensing requirements must remain visible in VYORA.
+
+### Global films and live-action series — Wikidata
+- Uses the public Wikidata Query Service through the QLever-backed endpoint.
+- Fetches worldwide film and television-series metadata with recorded release/start dates from 2025 onward, ordered newest first.
+- Industry tags include Hollywood, Bollywood, Tollywood, Kollywood, Mollywood, Sandalwood, Korean, Chinese, Japanese, Pakistani, Dhallywood, Turkish, Nollywood, British, French, Latin/Spanish-language and general world cinema/series. Multiple tags are retained when a production spans industries.
+- Metadata includes original title label, description, release date/year, countries, original languages, genres, IMDb ID where available, Wikidata entity link and Wikimedia Commons artwork where available.
+- Data is metadata-only; the sync does not create or imply a playable stream.
+- The catalogue is mirrored as `global-cinema.json` for server, web public assets, web dist assets, and Android assets.
+- Wikidata structured data is CC0; linked Commons images retain their individual file licenses.
