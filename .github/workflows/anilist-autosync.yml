@@ -14,6 +14,10 @@ on:
     paths:
       - scripts/sync-anilist.mjs
       - scripts/sync-tvmaze.mjs
+      - web/src/App.tsx
+      - web/src/lib/api.ts
+      - server-go/main.go
+      - server/src/index.js
       - scripts/sync-wikidata-cartoons.mjs
       - .github/workflows/anilist-autosync.yml
 
@@ -50,7 +54,7 @@ jobs:
         env:
           WIKIDATA_LIMIT: '500'
         run: node scripts/sync-wikidata-cartoons.mjs
-      - name: Commit refreshed anime and animation catalogues
+      - name: Commit refreshed anime and international TV catalogues
         if: always()
         env:
           TARGET_BRANCH: ${{ github.event.pull_request.head.ref || github.ref_name }}
@@ -58,7 +62,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git diff --cached --quiet || git commit -m "chore(vod): sync AniList, TVmaze and Wikidata metadata"
+          git diff --cached --quiet || git commit -m "chore(vod): sync AniList, TVmaze, Wikidata and international TV metadata"
           git fetch origin "$TARGET_BRANCH"
           git rebase "origin/$TARGET_BRANCH"
           git push origin "HEAD:$TARGET_BRANCH"
