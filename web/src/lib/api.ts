@@ -842,3 +842,41 @@ export async function loadAnime(options: { type?: 'anime-movie' | 'anime-series'
       && (!q.trim() || [item.title, item.titleRomaji, item.titleNative, item.description].filter(Boolean).join(' ').toLowerCase().includes(q.toLowerCase())))
   }
 }
+
+
+/** TVMaze animated-series metadata; source attribution is required by its CC BY-SA terms. */
+export type CartoonItem = {
+  id: string
+  source: 'tvmaze'
+  sourceId: number
+  title: string
+  description?: string
+  contentType: 'cartoon-series'
+  format?: string
+  status?: string
+  premiered?: string | null
+  ended?: string | null
+  releaseYear?: number | null
+  genres: string[]
+  language?: string | null
+  runtime?: number | null
+  averageScore?: number | null
+  poster?: string | null
+  network?: string | null
+  metadataUrl: string
+  playback: { available: boolean; message: string }
+}
+let cachedCartoons: CartoonItem[] | null = null
+
+export async function loadCartoons(refresh = false): Promise<CartoonItem[]> {
+  if (!refresh && cachedCartoons) return cachedCartoons
+  try {
+    const data = await getJSON<{ items: CartoonItem[] }>(`${API}/vod/cartoons`)
+    cachedCartoons = data.items || []
+    return cachedCartoons
+  } catch {
+    const data = await getJSON<{ items: CartoonItem[] }>(`./data/vod/cartoons.json`)
+    cachedCartoons = data.items || []
+    return cachedCartoons
+  }
+}
