@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import type { Bootstrap, BrowserEngineId, Channel, Country, CustomPlaylist, DownloadItem, InstalledApp, Movie, PlayerEngineId, Series, Stream, View } from './types'
-import { TOP_STREAMING_PLAYERS } from './types'
+import type { Bootstrap, BrowserEngineId, Channel, Country, CustomPlaylist, DownloadItem, InstalledApp, Movie, Series, Stream, View } from './types'
 import {
   currentMode,
   type AnimeItem,
@@ -41,7 +40,7 @@ import {
 } from './lib/api'
 import { installNavigation } from './lib/nav'
 import { categoryName, translate } from './lib/i18n'
-import { downloadStreamM3u, isNative, nativeInstallApk, speak } from './lib/bridge'
+import { downloadStreamM3u, nativeInstallApk, speak } from './lib/bridge'
 import { useChannelHealth, statusOf } from './hooks/useChannelHealth'
 import { TopBar } from './components/TopBar'
 import { Icon } from './components/Icon'
@@ -126,11 +125,6 @@ const DEFAULT_SETTINGS: Settings = {
   autoPlayBest: true,
   autoSkipOffline: false,
   verifiedOnly: false,
-  defaultPlayer: 'internal',
-  channelsPlayer: 'internal',
-  moviesPlayer: 'internal',
-  seriesPlayer: 'internal',
-  downloadsPlayer: 'internal',
   channelPanelLayout: 'cards',
   vodPanelLayout: 'poster',
   startupScreen: 'home',
@@ -3555,62 +3549,7 @@ export default function App() {
       ) : null}
 
       {playing ? (
-        <PlayerOverlay
-          channel={playing}
-          country={countryByCode.get(playing.country)}
-          channels={currentChannelList()}
-          t={t}
-          audioDescription={settings.a11y.audioDescription}
-          filterSummary={filterSummary}
-          statuses={statuses}
-          networkQuality={network.quality}
-          networkMaxLevel={network.maxLevel ?? 0}
-          networkKbps={network.kbps ?? 0}
-          drawer={drawerOpen}
-          onDrawer={setDrawerOpen}
-          onExit={closePlayer}
-          onSwitch={(ch) => play(ch)}
-          onCycleStream={() => undefined}
-          onQueue={addToQueue}
-          autoSkipOffline={settings.autoSkipOffline ?? false}
-          assignedPlayerId={
-            playing.id.startsWith('download-')
-              ? settings.downloadsPlayer || settings.defaultPlayer || 'internal'
-              : playing.categories?.includes('movies')
-                ? settings.moviesPlayer || settings.defaultPlayer || 'internal'
-                : playing.categories?.includes('series')
-                  ? settings.seriesPlayer || settings.defaultPlayer || 'internal'
-                  : settings.channelsPlayer || settings.defaultPlayer || 'internal'
-          }
-          assignedPlayerName={
-            TOP_STREAMING_PLAYERS.find((p) => p.id === (
-              playing.id.startsWith('download-') ? settings.downloadsPlayer || settings.defaultPlayer || 'internal'
-                : playing.categories?.includes('movies') ? settings.moviesPlayer || settings.defaultPlayer || 'internal'
-                  : playing.categories?.includes('series') ? settings.seriesPlayer || settings.defaultPlayer || 'internal'
-                    : settings.channelsPlayer || settings.defaultPlayer || 'internal'
-            ))?.name
-          }
-          assignedPlayerBadge={
-            TOP_STREAMING_PLAYERS.find((p) => p.id === (
-              playing.id.startsWith('download-') ? settings.downloadsPlayer || settings.defaultPlayer || 'internal'
-                : playing.categories?.includes('movies') ? settings.moviesPlayer || settings.defaultPlayer || 'internal'
-                  : playing.categories?.includes('series') ? settings.seriesPlayer || settings.defaultPlayer || 'internal'
-                    : settings.channelsPlayer || settings.defaultPlayer || 'internal'
-            ))?.badge
-          }
-          onSelectPlayer={(playerId) => {
-            const key = playing.id.startsWith('download-')
-              ? 'downloadsPlayer'
-              : playing.categories?.includes('movies')
-                ? 'moviesPlayer'
-                : playing.categories?.includes('series')
-                  ? 'seriesPlayer'
-                  : 'channelsPlayer'
-            const updated = { ...settings, [key]: playerId }
-            setSettings(updated)
-            try { localStorage.setItem('vyora.settings', JSON.stringify(updated)) } catch {}
-          }}
-        />
+        <PlayerOverlay channel={playing} onExit={closePlayer} />
       ) : null}
     </div>
   )
