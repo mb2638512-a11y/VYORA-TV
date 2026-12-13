@@ -166,17 +166,59 @@ try {
   for (const label of ['Series', 'Songs', 'Global', 'Favorites', 'Browser', 'Apps', 'AllSiteHub', 'Downloads', 'Home']) {
     await phoneNav.getByRole('button', { name: new RegExp(label, 'i') }).click()
     await page.waitForTimeout(120)
-    const routeLayout = await page.evaluate(() => ({
-      viewport: document.documentElement.clientWidth,
-      document: document.documentElement.scrollWidth,
-      body: document.body.scrollWidth,
-      main: document.querySelector('.main')?.getBoundingClientRect().width || 0,
-    }))
-    if (routeLayout.document > routeLayout.viewport + 2 || routeLayout.body > routeLayout.viewport + 2 ||
-        routeLayout.main > routeLayout.viewport + 2) {
-      throw new Error(label + ' phone route overflows horizontally: ' + JSON.stringify(routeLayout))
+    const routeLayout = await page.evaluate(() => {
+      const rect = (selector) => {
+        const element = document.querySelector(selector)
+        if (!element) return null
+        const r = element.getBoundingClientRect()
+        return { left:r.left, top:r.top, right:r.right, bottom:r.bottom, width:r.width, height:r.height }
+      }
+      return { viewportWidth:document.documentElement.clientWidth, viewportHeight:innerHeight,
+        documentWidth:document.documentElement.scrollWidth, bodyWidth:document.body.scrollWidth,
+        app:rect('.app'), topbar:rect('.topbar'), main:rect('.main'),
+        bottomNav:rect('.mobile-bottom-nav'), mainClientHeight:document.querySelector('.main')?.clientHeight || 0 }
+    })
+    const badRect = (r,w,h) => !r || r.left < -2 || r.top < -2 || r.right > w+2 ||
+      r.bottom > h+2 || r.width <= 0 || r.height <= 0
+    if (routeLayout.documentWidth > routeLayout.viewportWidth+2 ||
+        routeLayout.bodyWidth > routeLayout.viewportWidth+2 ||
+        badRect(routeLayout.app,routeLayout.viewportWidth,routeLayout.viewportHeight) ||
+        badRect(routeLayout.topbar,routeLayout.viewportWidth,routeLayout.viewportHeight) ||
+        badRect(routeLayout.main,routeLayout.viewportWidth,routeLayout.viewportHeight) ||
+        badRect(routeLayout.bottomNav,routeLayout.viewportWidth,routeLayout.viewportHeight) ||
+        routeLayout.mainClientHeight < 100) {
+      throw new Error(label + ' phone route escapes visible screen: ' + JSON.stringify(routeLayout))
     }
   }
+  // Stress-test compact, tall and landscape Android-like viewports on every primary route.
+  for (const viewport of [
+    { width:320, height:640 }, { width:360, height:740 },
+    { width:393, height:852 }, { width:412, height:915 },
+    { width:720, height:1280 }, { width:800, height:360 },
+  ]) {
+    await page.setViewportSize(viewport)
+    await page.waitForTimeout(80)
+    const screen = await page.evaluate(() => {
+      const selectors = ['.app','.topbar','.main','.mobile-bottom-nav']
+      const boxes = Object.fromEntries(selectors.map(selector => {
+        const el = document.querySelector(selector)
+        if (!el) return [selector,null]
+        const r = el.getBoundingClientRect()
+        return [selector,{left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:r.width,height:r.height}]
+      }))
+      return {width:innerWidth,height:innerHeight,scrollWidth:document.documentElement.scrollWidth,
+        bodyWidth:document.body.scrollWidth,boxes}
+    })
+    const outside = Object.entries(screen.boxes).filter(([selector,r]) => !r ||
+      r.left < -2 || r.top < -2 || r.right > screen.width+2 || r.bottom > screen.height+2 ||
+      r.width <= 0 || r.height <= 0)
+    if (screen.scrollWidth > screen.width+2 || screen.bodyWidth > screen.width+2 || outside.length) {
+      throw new Error('Phone viewport containment failed at '+viewport.width+'x'+viewport.height+
+        ': '+JSON.stringify({screen,outside}))
+    }
+  }
+  await page.setViewportSize({width:390,height:844})
+
   // Settings and search overlays must remain usable inside the phone viewport.
   await page.getByRole('button', { name: 'System Settings' }).click()
   await page.locator('.settings-overlay').waitFor({ state: 'visible', timeout: 5000 })
