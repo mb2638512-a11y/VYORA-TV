@@ -923,7 +923,7 @@ export type InternationalTVItem = {
   sourceId: number
   title: string
   description?: string
-  contentType: 'k-drama' | 'turkish-drama' | 'pakistani-drama' | 'south-asian-series' | 'chinese-drama' | 'documentary-series' | 'international-series'
+  contentType: 'k-drama' | 'turkish-drama' | 'pakistani-drama' | 'south-asian-series' | 'chinese-drama' | 'japanese-drama' | 'thai-drama' | 'spanish-series' | 'arabic-series' | 'documentary-series' | 'international-series'
   format?: string
   status?: string
   premiered?: string | null
