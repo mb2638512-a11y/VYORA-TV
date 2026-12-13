@@ -6,7 +6,7 @@ on:
       max_pages:
         description: Maximum pages per sort (25 entries per page)
         required: false
-        default: "8"
+        default: "20"
   schedule:
     - cron: "17 3 * * *"
   push:
