@@ -162,6 +162,51 @@
   .cinema-hero { padding: 14px; }
   .cinema-hero-spotlight { display: none; }
   .main { padding-bottom: 76px; }
+  /* Short landscape phones keep the same thumb-accessible bottom navigation. */
+  .topbar-nav-wrapper { display: none !important; }
+  .mobile-bottom-nav {
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: block;
+    width: 100%;
+    padding: 4px 6px calc(4px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line-bright);
+    background: rgba(8, 11, 20, .97);
+  }
+  .mobile-bottom-nav .topnav {
+    display: flex !important;
+    position: static !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 2px;
+    width: 100%;
+    max-width: 100%;
+    min-height: 46px;
+    padding: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    background: transparent;
+    border: 0;
+    scrollbar-width: none;
+  }
+  .mobile-bottom-nav .topnav::-webkit-scrollbar { display: none; }
+  .mobile-bottom-nav .topnav-btn {
+    flex: 0 0 76px;
+    min-width: 76px;
+    min-height: 42px;
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 5px 4px;
+    font-size: 10px;
+    white-space: nowrap;
+  }
 }
 
 
