@@ -2317,7 +2317,7 @@ export default function App() {
                 {anime.some((item) => item.nextEpisode?.airingAt) ? (
                   <section className="row">
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
-                      <h2 className="row-title"><Icon name="calendar-clock" size={22} /> Upcoming Anime Episodes</h2>
+                      <h2 className="row-title"><Icon name="calendar" size={22} /> Upcoming Anime Episodes</h2>
                       <span className="chip">{anime.filter((item) => item.nextEpisode?.airingAt).length} upcoming</span>
                     </div>
                     <div className="grid grid-movies">
