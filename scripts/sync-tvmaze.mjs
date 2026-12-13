@@ -35,10 +35,10 @@ async function requestJSON(url) {
       await sleep(Math.max(3000, retry * 1000) * (attempt + 1))
       continue
     }
-    if (!response.ok) throw new Error(\`TVMaze HTTP \${response.status}: \${url}\`)
+    if (!response.ok) throw new Error(`TVMaze HTTP ${response.status}: ${url}`)
     return response.json()
   }
-  throw new Error(\`TVMaze retries exhausted: \${url}\`)
+  throw new Error(`TVMaze retries exhausted: ${url}`)
 }
 
 function normalize(show) {
@@ -48,7 +48,7 @@ function normalize(show) {
       String(show.network?.country?.code || show.webChannel?.country?.code || '').toUpperCase() === 'JP') return null
   if (!show.name) return null
   return {
-    id: \`tvmaze-\${show.id}\`,
+    id: `tvmaze-${show.id}`,
     source: 'tvmaze',
     sourceId: show.id,
     title: show.name,
@@ -68,7 +68,7 @@ function normalize(show) {
     backdrop: null,
     network: show.network?.name || show.webChannel?.name || null,
     schedule: show.schedule || null,
-    metadataUrl: show.url || \`https://www.tvmaze.com/shows/\${show.id}\`,
+    metadataUrl: show.url || `https://www.tvmaze.com/shows/${show.id}`,
     playback: { available: false, message: 'Metadata only; connect a licensed playback source.' },
     updatedAt: show.updated ? new Date(show.updated * 1000).toISOString() : null,
   }
@@ -89,7 +89,7 @@ async function main() {
   if (!scanComplete) {
     for (let page = startPage; page < startPage + MAX_PAGES; page++) {
       if (pagesFetched) await sleep(DELAY_MS)
-      const shows = await requestJSON(\`\${BASE}/shows?page=\${page}\`)
+      const shows = await requestJSON(`${BASE}/shows?page=${page}`)
       if (!shows || !shows.length) {
         scanComplete = true
         break
@@ -103,21 +103,21 @@ async function main() {
       }
     }
   } else {
-    const updates = await requestJSON(\`\${BASE}/updates/shows?since=day\`) || {}
+    const updates = await requestJSON(`${BASE}/updates/shows?since=day`) || {}
     const freshIds = Object.keys(updates).map(Number).filter(Number.isFinite)
     pendingUpdateIds = [...new Set([...freshIds, ...pendingUpdateIds])]
     const batch = pendingUpdateIds.slice(0, MAX_UPDATES)
     pendingUpdateIds = pendingUpdateIds.slice(batch.length)
     for (const id of batch) {
       if (updatesFetched) await sleep(DELAY_MS)
-      const show = await requestJSON(\`\${BASE}/shows/\${id}\`)
+      const show = await requestJSON(`${BASE}/shows/${id}`)
       if (!show) {
-        byId.delete(\`tvmaze-\${id}\`)
+        byId.delete(`tvmaze-${id}`)
         continue
       }
       const item = normalize(show)
       if (item) byId.set(item.id, item)
-      else byId.delete(\`tvmaze-\${id}\`)
+      else byId.delete(`tvmaze-${id}`)
       updatesFetched++
     }
   }
@@ -160,7 +160,7 @@ async function main() {
   const statePath = path.join(ROOT, STATE)
   await fs.mkdir(path.dirname(statePath), { recursive: true })
   await fs.writeFile(statePath, JSON.stringify(nextState, null, 2) + '\n', 'utf8')
-  console.log(\`TVMaze sync complete: \${items.length} animated series stored; \${pagesFetched} index pages and \${updatesFetched} show updates processed; next page \${nextPage}; full index scan \${scanComplete ? 'complete' : 'in progress'}.\`)
+  console.log(`TVMaze sync complete: ${items.length} animated series stored; ${pagesFetched} index pages and ${updatesFetched} show updates processed; next page ${nextPage}; full index scan ${scanComplete ? 'complete' : 'in progress'}.`)
 }
 main().catch(error => {
   console.error('[tvmaze-sync] Failed:', error.message)
