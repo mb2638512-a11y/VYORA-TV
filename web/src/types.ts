@@ -191,8 +191,4 @@ export type CustomPlaylist = {
 export type ChannelPanelLayout = 'cards' | 'cable' | 'rails'
 export type VodPanelLayout = 'poster' | 'banner'
 export type StartupScreen = 'home' | 'global' | 'moviebox' | 'movies' | 'series' | 'favorites' | 'browser'
-export type BufferDepth = 'fast' | 'balanced' | 'deep'
-export type TunnelMode = 'auto' | 'direct' | 'tunnel'
-export type VideoScaling = 'fit' | 'fill' | 'zoom' | '4:3'
-export type AudioMode = 'standard' | 'night' | 'dialog'
 
