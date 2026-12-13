@@ -12,6 +12,12 @@ VYORA keeps discovery metadata separate from playback providers. A title appeari
 - The sync queries public, non-adult anime metadata only.
 - It merges records by AniList ID rather than replacing the catalogue, refreshing release-date, updated-time and popularity feeds so the catalogue can grow over successive runs.
 
+### International live-action TV — TVmaze
+- Uses the public TVmaze show index, incremental updates, and curated title searches.
+- Categories include Korean, Turkish, Pakistani, South Asian, Chinese, Japanese, Thai, Spanish-language and Arabic-language series, documentaries, and other international TV.
+- TVmaze metadata is licensed CC BY-SA; show cards link back to TVmaze for attribution.
+- The catalogue is mirrored as `international-tv.json` for server, web public assets, web dist assets, and Android assets.
+
 ### Animated feature films — Wikidata
 - Public Wikidata Query Service endpoint: https://query.wikidata.org and its current QLever endpoint: https://query-next.wikidata.org/sparql
 - Uses Wikidata animated-film and animated-feature-film classes, excluding records explicitly classified as anime or Japanese-origin.
