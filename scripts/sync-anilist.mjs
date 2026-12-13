@@ -4,7 +4,7 @@ import path from 'node:path'
 const ROOT = process.cwd()
 const ENDPOINT = 'https://graphql.anilist.co'
 const PER_PAGE = 25
-const MAX_PAGES = Math.min(20, Math.max(1, Number.parseInt(process.env.ANILIST_MAX_PAGES || '8', 10)))
+const MAX_PAGES = Math.min(20, Math.max(1, Number.parseInt(process.env.ANILIST_MAX_PAGES || '20', 10)))
 const DELAY_MS = Math.max(2100, Number.parseInt(process.env.ANILIST_DELAY_MS || '2200', 10))
 const MIRRORS = [
   'server/data/vod/anime.json',
@@ -68,8 +68,12 @@ function normalize(media) {
     status: media.status || 'UNKNOWN',
     episodes: media.episodes || null,
     seasonYear: media.seasonYear || media.startDate?.year || null,
-    releaseDate: [media.startDate?.year, media.startDate?.month, media.startDate?.day].filter(Boolean).join('-') || null,
-    endDate: [media.endDate?.year, media.endDate?.month, media.endDate?.day].filter(Boolean).join('-') || null,
+    releaseDate: media.startDate?.year
+      ? [media.startDate.year, media.startDate.month, media.startDate.day].filter(Boolean).map((part, index) => index === 0 ? String(part) : String(part).padStart(2, '0')).join('-')
+      : null,
+    endDate: media.endDate?.year
+      ? [media.endDate.year, media.endDate.month, media.endDate.day].filter(Boolean).map((part, index) => index === 0 ? String(part) : String(part).padStart(2, '0')).join('-')
+      : null,
     genres: Array.isArray(media.genres) ? media.genres : [],
     averageScore: media.averageScore || null,
     popularity: media.popularity || 0,
@@ -104,8 +108,13 @@ async function main() {
       if (!result.pageInfo?.hasNextPage) break
     }
   }
+  const dateRank = item => {
+    if (!item.releaseDate && !item.seasonYear) return 0
+    const [year, month = '0', day = '0'] = (item.releaseDate || String(item.seasonYear)).split('-')
+    return Number(year) * 10000 + Number(month) * 100 + Number(day)
+  }
   const items = [...byId.values()].sort((a, b) =>
-    (b.releaseDate || '').localeCompare(a.releaseDate || '') ||
+    dateRank(b) - dateRank(a) ||
     (b.popularity || 0) - (a.popularity || 0) ||
     a.title.localeCompare(b.title)
   )
