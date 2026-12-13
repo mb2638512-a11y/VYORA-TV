@@ -58,12 +58,13 @@ try {
     body: '<!doctype html><html><body><main id="vyora-embed-smoke">Embedded player loaded</main></body></html>',
   }))
   await duneCard.first().click()
-  const embedFrame = page.locator('iframe.player-embed-frame')
+  const embedFrame = page.locator('iframe.provider-owned-frame')
   await embedFrame.waitFor({ state: 'visible', timeout: 10000 })
   await page.frameLocator('iframe.player-embed-frame').locator('#vyora-embed-smoke')
     .waitFor({ state: 'visible', timeout: 5000 })
-  await page.locator('.player-loading-stage').waitFor({ state: 'hidden', timeout: 5000 })
-  await page.locator('.hud-btn-back').click()
+  await page.locator('.provider-handoff').waitFor({ state: 'visible', timeout: 5000 })
+  if (await page.locator('.provider-handoff video').count()) throw new Error('VYORA must not mount its own video element')
+  await page.locator('.provider-handoff-toolbar .btn-ghost').click()
   await page.locator('.player-overlay').waitFor({ state: 'hidden', timeout: 5000 })
   await movieSearch.fill('')
 
@@ -158,7 +159,8 @@ try {
       phonePlayerLayout.bottom > phonePlayerLayout.viewportHeight + 2) {
     throw new Error('Phone player overlay exceeds the viewport: ' + JSON.stringify(phonePlayerLayout))
   }
-  await page.locator('.hud-btn-back').click()
+  if (await page.locator('.provider-handoff video').count()) throw new Error('Phone provider handoff must not mount a VYORA video element')
+  await page.locator('.provider-handoff-toolbar .btn-ghost').click()
   await page.locator('.player-overlay').waitFor({ state: 'hidden', timeout: 5000 })
   await movieSearch.fill('')
   // Exercise every primary phone route and assert the page never creates
