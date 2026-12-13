@@ -655,7 +655,8 @@ export function PlayerOverlay({
       player.on(mpegts.Events.ERROR, () => handleStreamFailure())
       player.attachMediaElement(video)
       player.load()
-      void Promise.resolve(player.play()).catch(() => attemptPlay())      return () => {
+      void Promise.resolve(player.play()).catch(() => attemptPlay())
+      return () => {
         if (watchdogRef.current) window.clearTimeout(watchdogRef.current)
         clearInterval(stallInterval)
         void notifyPlaybackInactive()
