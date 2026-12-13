@@ -2315,231 +2315,7 @@ export default function App() {
               </section>
             ) : null}
 
-            {globalMovieGroups.length > 0 && homeCategoryFilter === 'all' ? (
-              <>
-                <section className="row">
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
-                    <h2 className="row-title"><Icon name="film" size={22} /> Worldwide Movies · 2025–2026</h2>
-                    <span className="chip">{globalMovies.length} metadata titles</span>
-                  </div>
-                  {globalMovieGroups.map(([category, items]) => (
-                    <div key={category} style={{ marginBottom: 22 }}>
-                      <h3 className="row-title" style={{ fontSize: 17 }}>{category} <span className="chip">{items.length}</span></h3>
-                      <div className="grid grid-movies">
-                        {items.slice(0, 8).map((item) => (
-                          <a key={item.id} className="movie-card" href={item.metadataUrl} onClick={(event) => { event.preventDefault(); setSelectedCatalogItem(item as unknown as Record<string, any>) }} style={{ color: 'inherit', textDecoration: 'none' }}>
-                            <div className="movie-poster-wrap">
-                              {item.poster ? <img className="movie-poster" src={item.poster} alt={item.title} loading="lazy" /> : <div className="movie-poster" />}
-                              <span className="movie-quality">{item.releaseYear || 'NEW'}</span>
-                            </div>
-                            <div className="movie-card-info">
-                              <div className="movie-card-title">{item.title}</div>
-                              <div className="movie-card-meta">{item.releaseYear || '2025+'} · {(item.countries || []).slice(0, 2).join(', ') || 'World Cinema'}</div>
-                            </div>
-                          </a>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                  <p style={{ color: '#94a3b8', fontSize: 12 }}>Wikidata metadata · CC0 structured data. Posters may have separate Commons licenses. Metadata listing does not mean a stream is available.</p>
-                </section>
-              </>
-            ) : null}
-
-            {globalSeriesGroups.length > 0 && homeCategoryFilter === 'all' ? (
-              <section className="row">
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
-                  <h2 className="row-title"><Icon name="clapperboard" size={22} /> Worldwide Movie & TV Series · 2025–2026</h2>
-                  <span className="chip">{globalSeries.length} metadata titles</span>
-                </div>
-                {globalSeriesGroups.map(([category, items]) => (
-                  <div key={category} style={{ marginBottom: 22 }}>
-                    <h3 className="row-title" style={{ fontSize: 17 }}>{category} <span className="chip">{items.length}</span></h3>
-                    <div className="grid grid-movies">
-                      {items.slice(0, 8).map((item) => (
-                        <a key={item.id} className="movie-card" href={item.metadataUrl} onClick={(event) => { event.preventDefault(); setSelectedCatalogItem(item as unknown as Record<string, any>) }} style={{ color: 'inherit', textDecoration: 'none' }}>
-                          <div className="movie-poster-wrap">
-                            {item.poster ? <img className="movie-poster" src={item.poster} alt={item.title} loading="lazy" /> : <div className="movie-poster" />}
-                            <span className="movie-quality">{item.releaseYear || 'NEW'}</span>
-                          </div>
-                          <div className="movie-card-info">
-                            <div className="movie-card-title">{item.title}</div>
-                            <div className="movie-card-meta">{item.releaseYear || '2025+'} · {(item.countries || []).slice(0, 2).join(', ') || 'International'}</div>
-                          </div>
-                        </a>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-                <p style={{ color: '#94a3b8', fontSize: 12 }}>Wikidata metadata · CC0 structured data. Metadata listing does not mean a stream is available.</p>
-              </section>
-            ) : null}
-
-            {anime.length > 0 && homeCategoryFilter === 'all' ? (
-              <>
-                {(['anime-movie', 'anime-series'] as const).map((kind) => {
-                  const items = anime.filter((item) => item.contentType === kind)
-                  if (!items.length) return null
-                  return (
-                    <section className="row" key={kind}>
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
-                        <h2 className="row-title"><Icon name="clapperboard" size={22} /> {kind === 'anime-movie' ? 'Anime Movies' : 'Anime Series'}</h2>
-                        <span className="chip">{items.length} titles</span>
-                      </div>
-                      <div className="grid grid-movies">
-                        {items.slice(0, animeShownCount).map((item) => (
-                          <a key={item.id} className="movie-card" href={item.metadataUrl} onClick={(event) => { event.preventDefault(); setSelectedCatalogItem(item as unknown as Record<string, any>) }} style={{ color: 'inherit', textDecoration: 'none' }}>
-                            <div className="movie-poster-wrap">
-                              {item.poster ? <img className="movie-poster" src={item.poster} alt={item.title} loading="lazy" /> : <div className="movie-poster" />}
-                              <span className="movie-quality">{kind === 'anime-movie' ? 'ANIME MOVIE' : 'ANIME SERIES'}</span>
-                            </div>
-                            <div className="movie-card-info">
-                              <div className="movie-card-title">{item.title}</div>
-                              <div className="movie-card-meta">{item.seasonYear || 'Anime'} · {item.format || 'ANIME'}{item.averageScore ? ` · ★ ${(item.averageScore / 10).toFixed(1)}` : ''}</div>
-                            </div>
-                          </a>
-                        ))}
-                      </div>
-                      {items.length > animeShownCount ? (
-                        <button className="chip" data-focusable onClick={() => setAnimeShownCount((count) => Math.min(count + 24, items.length))}>
-                          Load 24 more ({items.length - animeShownCount} remaining)
-                        </button>
-                      ) : null}
-                    </section>
-                  )
-                })}
-                {anime.some((item) => item.nextEpisode?.airingAt) ? (
-                  <section className="row">
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
-                      <h2 className="row-title"><Icon name="clock" size={22} /> Upcoming Anime Episodes</h2>
-                      <span className="chip">{anime.filter((item) => item.nextEpisode?.airingAt).length} upcoming</span>
-                    </div>
-                    <div className="grid grid-movies">
-                      {[...anime].filter((item) => item.nextEpisode?.airingAt).sort((a, b) => (a.nextEpisode?.airingAt || 0) - (b.nextEpisode?.airingAt || 0)).slice(0, 12).map((item) => (
-                        <a key={item.id} className="movie-card" href={item.metadataUrl} onClick={(event) => { event.preventDefault(); setSelectedCatalogItem(item as unknown as Record<string, any>) }} style={{ color: 'inherit', textDecoration: 'none' }}>
-                          <div className="movie-poster-wrap">
-                            {item.poster ? <img className="movie-poster" src={item.poster} alt={item.title} loading="lazy" /> : <div className="movie-poster" />}
-                            <span className="movie-quality">EP {item.nextEpisode?.number}</span>
-                          </div>
-                          <div className="movie-card-info">
-                            <div className="movie-card-title">{item.title}</div>
-                            <div className="movie-card-meta">{item.nextEpisode?.airingAt ? new Date(item.nextEpisode.airingAt * 1000).toLocaleString() : 'Upcoming'}</div>
-                          </div>
-                        </a>
-                      ))}
-                    </div>
-                  </section>
-                ) : null}
-                <p style={{ color: '#94a3b8', fontSize: 12, marginTop: 8 }}>AniList metadata and artwork. Playback requires a separately connected licensed source.</p>
-              </>
-            ) : null}
-
-            {internationalTV.length > 0 && homeCategoryFilter === 'all' ? (
-              <>
-                {([
-                  ['k-drama', 'Korean Dramas'],
-                  ['turkish-drama', 'Turkish Dramas'],
-                  ['pakistani-drama', 'Pakistani Dramas'],
-                  ['south-asian-series', 'Indian & South Asian Series'],
-                  ['chinese-drama', 'Chinese Dramas'],
-                  ['japanese-drama', 'Japanese Dramas'],
-                  ['thai-drama', 'Thai Dramas'],
-                  ['spanish-series', 'Spanish-language Series'],
-                  ['arabic-series', 'Arabic-language Series'],
-                  ['documentary-series', 'Documentaries'],
-                  ['international-series', 'International TV Series'],
-                ] as const).map(([category, label]) => {
-                  const items = internationalTV.filter((item) => item.contentType === category)
-                  if (!items.length) return null
-                  return (
-                    <section className="row" key={category}>
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
-                        <h2 className="row-title"><Icon name="globe" size={22} /> {label}</h2>
-                        <span className="chip">{items.length} titles</span>
-                      </div>
-                      <div className="grid grid-movies">
-                        {items.slice(0, internationalTVShownCount).map((item) => (
-                          <a key={item.id} className="movie-card" href={item.metadataUrl} onClick={(event) => { event.preventDefault(); setSelectedCatalogItem(item as unknown as Record<string, any>) }} style={{ color: 'inherit', textDecoration: 'none' }}>
-                            <div className="movie-poster-wrap">
-                              {item.poster ? <img className="movie-poster" src={item.poster} alt={item.title} loading="lazy" /> : <div className="movie-poster" />}
-                              <span className="movie-quality">{item.contentType.toUpperCase().replace(/-/g, ' ')}</span>
-                            </div>
-                            <div className="movie-card-info">
-                              <div className="movie-card-title">{item.title}</div>
-                              <div className="movie-card-meta">{item.releaseYear || 'TV Series'} · {item.country || item.language || item.network || 'TVmaze'}</div>
-                            </div>
-                          </a>
-                        ))}
-                      </div>
-                      {items.length > internationalTVShownCount ? (
-                        <button className="chip" data-focusable onClick={() => setInternationalTVShownCount((count) => Math.min(count + 24, items.length))}>
-                          Load 24 more ({items.length - internationalTVShownCount} remaining)
-                        </button>
-                      ) : null}
-                    </section>
-                  )
-                })}
-                <p style={{ color: '#94a3b8', fontSize: 12, marginTop: 8 }}>TVmaze metadata is CC BY-SA; each title links to its source. Playback requires a licensed provider.</p>
-              </>
-            ) : null}
-
-            {cartoonMovies.length > 0 && homeCategoryFilter === 'all' ? (
-              <section className="row">
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
-                  <h2 className="row-title"><Icon name="film" size={22} /> Cartoon Movies</h2>
-                  <span className="chip">{cartoonMovies.length} titles</span>
-                </div>
-                <div className="grid grid-movies">
-                  {cartoonMovies.slice(0, cartoonMovieShownCount).map((item) => (
-                    <a key={item.id} className="movie-card" href={item.metadataUrl} onClick={(event) => { event.preventDefault(); setSelectedCatalogItem(item as unknown as Record<string, any>) }} style={{ color: 'inherit', textDecoration: 'none' }}>
-                      <div className="movie-poster-wrap">
-                        {item.poster ? <img className="movie-poster" src={item.poster} alt={item.title} loading="lazy" /> : <div className="movie-poster" />}
-                        <span className="movie-quality">CARTOON MOVIE</span>
-                      </div>
-                      <div className="movie-card-info">
-                        <div className="movie-card-title">{item.title}</div>
-                        <div className="movie-card-meta">{item.releaseYear || 'Animation'} · {item.country || 'Wikidata'}</div>
-                      </div>
-                    </a>
-                  ))}
-                </div>
-                {cartoonMovies.length > cartoonMovieShownCount ? (
-                  <button className="chip" data-focusable onClick={() => setCartoonMovieShownCount((count) => Math.min(count + 24, cartoonMovies.length))}>
-                    Load 24 more ({cartoonMovies.length - cartoonMovieShownCount} remaining)
-                  </button>
-                ) : null}
-                <p style={{ color: '#94a3b8', fontSize: 12, marginTop: 8 }}>Structured metadata by Wikidata (CC0); image files may have separate Wikimedia Commons licenses. Playback requires a licensed provider.</p>
-              </section>
-            ) : null}
-
-            {cartoons.length > 0 && homeCategoryFilter === 'all' ? (
-              <section className="row">
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
-                  <h2 className="row-title"><Icon name="clapperboard" size={22} /> Animated Cartoons & TV Shows</h2>
-                  <span className="chip">{cartoons.length} titles</span>
-                </div>
-                <div className="grid grid-movies">
-                  {cartoons.slice(0, cartoonShownCount).map((item) => (
-                    <a key={item.id} className="movie-card" href={item.metadataUrl} onClick={(event) => { event.preventDefault(); setSelectedCatalogItem(item as unknown as Record<string, any>) }} style={{ color: 'inherit', textDecoration: 'none' }}>
-                      <div className="movie-poster-wrap">
-                        {item.poster ? <img className="movie-poster" src={item.poster} alt={item.title} loading="lazy" /> : <div className="movie-poster" />}
-                        <span className="movie-quality">CARTOON SERIES</span>
-                      </div>
-                      <div className="movie-card-info">
-                        <div className="movie-card-title">{item.title}</div>
-                        <div className="movie-card-meta">{item.releaseYear || 'Animation'} · {item.network || item.language || 'TVMaze'}</div>
-                      </div>
-                    </a>
-                  ))}
-                </div>
-                {cartoons.length > cartoonShownCount ? (
-                  <button className="chip" data-focusable onClick={() => setCartoonShownCount((count) => Math.min(count + 24, cartoons.length))}>
-                    Load 24 more ({cartoons.length - cartoonShownCount} remaining)
-                  </button>
-                ) : null}
-                <p style={{ color: '#94a3b8', fontSize: 12, marginTop: 8 }}>Metadata by TVmaze · CC BY-SA · <a href="https://www.tvmaze.com" target="_blank" rel="noreferrer">Source</a>. Playback requires a licensed provider.</p>
-              </section>
-            ) : null}
+            {/* VOD catalogues are grouped in Movies and Series views; live channels stay separate. */}
 
             {songs.length > 0 && homeCategoryFilter === 'all' ? (
               <section className="row">
@@ -2690,6 +2466,28 @@ export default function App() {
                 </button>
               </div>
             ) : null}
+
+            {globalMovieGroups.map(([category, items]) => <div key={category} className="row">
+              <h2 className="row-title">{category} Movies <span className="chip">{items.length}</span></h2>
+              <div className="grid grid-movies">{items.map((item) => <a key={item.id} className="movie-card" href={item.metadataUrl} onClick={(event) => { event.preventDefault(); setSelectedCatalogItem(item as unknown as Record<string, any>) }} style={{ color: 'inherit', textDecoration: 'none' }}>
+                <div className="movie-poster-wrap">{item.poster ? <img className="movie-poster" src={item.poster} alt={item.title} loading="lazy" /> : <div className="movie-poster" />}<span className="movie-quality">{item.releaseYear || 'FILM'}</span></div>
+                <div className="movie-card-info"><div className="movie-card-title">{item.title}</div><div className="movie-card-meta">{item.releaseYear || '—'} · {(item.countries || []).slice(0,2).join(', ')}</div></div>
+              </a>)}</div>
+            </div>)}
+            {anime.some((item) => item.contentType === 'anime-movie') ? <div className="row">
+              <h2 className="row-title">Anime Movies <span className="chip">{anime.filter((item) => item.contentType === 'anime-movie').length}</span></h2>
+              <div className="grid grid-movies">{anime.filter((item) => item.contentType === 'anime-movie').map((item) => <a key={item.id} className="movie-card" href={item.metadataUrl} onClick={(event) => { event.preventDefault(); setSelectedCatalogItem(item as unknown as Record<string, any>) }} style={{ color: 'inherit', textDecoration: 'none' }}>
+                <div className="movie-poster-wrap">{item.poster ? <img className="movie-poster" src={item.poster} alt={item.title} loading="lazy" /> : <div className="movie-poster" />}<span className="movie-quality">{item.seasonYear || 'ANIME'}</span></div>
+                <div className="movie-card-info"><div className="movie-card-title">{item.title}</div><div className="movie-card-meta">{item.format || 'Anime Film'} · {item.seasonYear || '—'}</div></div>
+              </a>)}</div>
+            </div> : null}
+            {cartoonMovies.length ? <div className="row">
+              <h2 className="row-title">Cartoon & Animated Movies <span className="chip">{cartoonMovies.length}</span></h2>
+              <div className="grid grid-movies">{cartoonMovies.map((item) => <a key={item.id} className="movie-card" href={item.metadataUrl} onClick={(event) => { event.preventDefault(); setSelectedCatalogItem(item as unknown as Record<string, any>) }} style={{ color: 'inherit', textDecoration: 'none' }}>
+                <div className="movie-poster-wrap">{item.poster ? <img className="movie-poster" src={item.poster} alt={item.title} loading="lazy" /> : <div className="movie-poster" />}<span className="movie-quality">{item.releaseYear || 'ANIMATION'}</span></div>
+                <div className="movie-card-info"><div className="movie-card-title">{item.title}</div><div className="movie-card-meta">{item.releaseYear || '—'} · {item.country || 'Animation'}</div></div>
+              </a>)}</div>
+            </div> : null}
           </section>
         ) : null}
 
@@ -2778,6 +2576,35 @@ export default function App() {
                 ))}
               </div>
             )}
+
+            {globalSeriesGroups.map(([category, items]) => <div key={category} className="row">
+              <h2 className="row-title">{category} Series <span className="chip">{items.length}</span></h2>
+              <div className="grid grid-movies">{items.map((item) => <a key={item.id} className="movie-card" href={item.metadataUrl} onClick={(event) => { event.preventDefault(); setSelectedCatalogItem(item as unknown as Record<string, any>) }} style={{ color: 'inherit', textDecoration: 'none' }}>
+                <div className="movie-poster-wrap">{item.poster ? <img className="movie-poster" src={item.poster} alt={item.title} loading="lazy" /> : <div className="movie-poster" />}<span className="movie-quality">{item.releaseYear || 'TV'}</span></div>
+                <div className="movie-card-info"><div className="movie-card-title">{item.title}</div><div className="movie-card-meta">{item.releaseYear || '—'} · {(item.countries || []).slice(0,2).join(', ')}</div></div>
+              </a>)}</div>
+            </div>)}
+            {anime.some((item) => item.contentType === 'anime-series') ? <div className="row">
+              <h2 className="row-title">Anime Series <span className="chip">{anime.filter((item) => item.contentType === 'anime-series').length}</span></h2>
+              <div className="grid grid-movies">{anime.filter((item) => item.contentType === 'anime-series').map((item) => <a key={item.id} className="movie-card" href={item.metadataUrl} onClick={(event) => { event.preventDefault(); setSelectedCatalogItem(item as unknown as Record<string, any>) }} style={{ color: 'inherit', textDecoration: 'none' }}>
+                <div className="movie-poster-wrap">{item.poster ? <img className="movie-poster" src={item.poster} alt={item.title} loading="lazy" /> : <div className="movie-poster" />}<span className="movie-quality">{item.seasonYear || 'ANIME'}</span></div>
+                <div className="movie-card-info"><div className="movie-card-title">{item.title}</div><div className="movie-card-meta">{item.format || 'Anime'} · {item.seasonYear || '—'}</div></div>
+              </a>)}</div>
+            </div> : null}
+            {internationalTV.length ? <div className="row">
+              <h2 className="row-title">International TV & Dramas <span className="chip">{internationalTV.length}</span></h2>
+              <div className="grid grid-movies">{internationalTV.map((item) => <a key={item.id} className="movie-card" href={item.metadataUrl} onClick={(event) => { event.preventDefault(); setSelectedCatalogItem(item as unknown as Record<string, any>) }} style={{ color: 'inherit', textDecoration: 'none' }}>
+                <div className="movie-poster-wrap">{item.poster ? <img className="movie-poster" src={item.poster} alt={item.title} loading="lazy" /> : <div className="movie-poster" />}<span className="movie-quality">{item.releaseYear || 'SERIES'}</span></div>
+                <div className="movie-card-info"><div className="movie-card-title">{item.title}</div><div className="movie-card-meta">{item.releaseYear || '—'} · {item.country || item.language || item.network || 'International'}</div></div>
+              </a>)}</div>
+            </div> : null}
+            {cartoons.length ? <div className="row">
+              <h2 className="row-title">Cartoon & Animated Series <span className="chip">{cartoons.length}</span></h2>
+              <div className="grid grid-movies">{cartoons.map((item) => <a key={item.id} className="movie-card" href={item.metadataUrl} onClick={(event) => { event.preventDefault(); setSelectedCatalogItem(item as unknown as Record<string, any>) }} style={{ color: 'inherit', textDecoration: 'none' }}>
+                <div className="movie-poster-wrap">{item.poster ? <img className="movie-poster" src={item.poster} alt={item.title} loading="lazy" /> : <div className="movie-poster" />}<span className="movie-quality">{item.releaseYear || 'CARTOON'}</span></div>
+                <div className="movie-card-info"><div className="movie-card-title">{item.title}</div><div className="movie-card-meta">{item.releaseYear || '—'} · {item.network || item.language || 'Animation'}</div></div>
+              </a>)}</div>
+            </div> : null}
           </section>
         ) : null}
 
