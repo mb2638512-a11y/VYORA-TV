@@ -144,6 +144,35 @@ try {
       phoneMovieLayout.right > phoneMovieLayout.viewport + 2) {
     throw new Error('Movie card does not fit portrait phone viewport: ' + JSON.stringify(phoneMovieLayout))
   }
+  // Exercise every primary phone route and assert the page never creates
+  // horizontal viewport overflow at a narrow Android portrait width.
+  for (const label of ['Series', 'Songs', 'Global', 'Favorites', 'Browser', 'Apps', 'AllSiteHub', 'Downloads', 'Home']) {
+    await phoneNav.getByRole('button', { name: new RegExp(label, 'i') }).click()
+    await page.waitForTimeout(120)
+    const routeLayout = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      document: document.documentElement.scrollWidth,
+      body: document.body.scrollWidth,
+      main: document.querySelector('.main')?.getBoundingClientRect().width || 0,
+    }))
+    if (routeLayout.document > routeLayout.viewport + 2 || routeLayout.body > routeLayout.viewport + 2 ||
+        routeLayout.main > routeLayout.viewport + 2) {
+      throw new Error(label + ' phone route overflows horizontally: ' + JSON.stringify(routeLayout))
+    }
+  }
+  // Settings and search overlays must remain usable inside the phone viewport.
+  await page.getByRole('button', { name: 'System Settings' }).click()
+  await page.locator('.settings-overlay').waitFor({ state: 'visible', timeout: 5000 })
+  const settingsLayout = await page.locator('.settings-overlay').evaluate((el) => {
+    const r = el.getBoundingClientRect()
+    return { width: r.width, right: r.right, viewport: innerWidth, height: r.height, viewportHeight: innerHeight }
+  })
+  if (settingsLayout.width > settingsLayout.viewport + 2 || settingsLayout.right > settingsLayout.viewport + 2) {
+    throw new Error('Phone settings overlay exceeds viewport: ' + JSON.stringify(settingsLayout))
+  }
+  await page.keyboard.press('Escape')
+  await page.waitForTimeout(100)
+
   await fs.mkdir('artifacts/browser-smoke', { recursive: true })
   await page.screenshot({ path: 'artifacts/browser-smoke/android-phone-portrait.png', fullPage: true })
   await page.setViewportSize({ width: 1440, height: 900 })
