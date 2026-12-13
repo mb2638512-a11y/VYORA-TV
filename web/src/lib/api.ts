@@ -459,12 +459,8 @@ export function orderStreams(ch: Channel): Channel {
     const origIdxB = typeof b.sourceIndex === 'number' ? b.sourceIndex : ch.streams.indexOf(b)
     const bestBonusA = origIdxA === bestIdx ? 10000 : 0
     const bestBonusB = origIdxB === bestIdx ? 10000 : 0
-    const sa =
-      qualityRank(a.label) +
-      bestBonusA +
-    const sb =
-      qualityRank(b.label) +
-      bestBonusB +
+    const sa = qualityRank(a.label) + bestBonusA
+    const sb = qualityRank(b.label) + bestBonusB
     return sb - sa
   })
   return { ...ch, streams: list }
