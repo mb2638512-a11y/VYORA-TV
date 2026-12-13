@@ -4132,3 +4132,26 @@ button {
 @media (prefers-reduced-motion:reduce) {
   .mobile-bottom-nav *, .main * { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; }
 }
+
+@media (max-width:768px) {
+  .cinema-settings-modal { display:flex; flex-direction:column; }
+  .cinema-settings-head { flex:0 0 auto; }
+  .cinema-settings-title-group { min-width:0; }
+  .cinema-settings-subhead { display:none; }
+  .cinema-settings-body { display:flex; flex-direction:column; min-height:0; flex:1; gap:10px; overflow:hidden; }
+  .cinema-settings-nav { display:flex; flex-direction:row; flex:0 0 auto; width:100%; max-width:100%; overflow-x:auto; overflow-y:hidden; gap:6px; padding:4px 0 8px; scrollbar-width:none; }
+  .cinema-settings-nav::-webkit-scrollbar { display:none; }
+  .cinema-settings-nav-item { flex:0 0 auto; min-height:44px; padding:8px 12px; white-space:nowrap; }
+  .cinema-settings-content { flex:1 1 auto; min-width:0; width:100%; overflow-y:auto; overscroll-behavior:contain; }
+  .top-players-grid, .layout-picker-grid, .category-chips-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:8px; }
+  .settings-row { align-items:flex-start; flex-wrap:wrap; gap:8px; }
+  .settings-row-select { min-width:0; width:100%; }
+  .player-card-actions, .player-actions-row { flex-wrap:wrap; }
+}
+@media (max-width:420px) {
+  .cinema-settings-head { padding:10px; }
+  .cinema-settings-head h2 { font-size:17px; }
+  .cinema-settings-nav-item { padding:7px 9px; font-size:12px; }
+  .cinema-settings-nav-item .nav-label { display:inline; }
+  .top-players-grid, .layout-picker-grid, .category-chips-grid { grid-template-columns:minmax(0,1fr) !important; }
+}
