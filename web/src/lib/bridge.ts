@@ -4,7 +4,7 @@
  */
 type AndroidBridge = {
   speak(text: string): void
-  openExternal(url: string): void
+  openExternal(url: string, referer?: string, ua?: string): void
   setBrowserDisplayMode?(mode: 'auto' | 'mobile' | 'desktop'): void
   installApk?(urlOrPath: string): void
   exitApp(): void
@@ -16,18 +16,18 @@ export const bridge: AndroidBridge | null =
   typeof window !== 'undefined' && window.VyoraBridge ? window.VyoraBridge : null
 export const isNative = Boolean(bridge)
 
-export function openProviderUrl(url: string) {
+export function openProviderUrl(url: string, referer = '', ua = '') {
   if (!url) return
   if (bridge?.openExternal) {
-    bridge.openExternal(url)
+    bridge.openExternal(url, referer, ua)
     return
   }
   // Browser/system owns the next navigation; VYORA never mounts a video element.
   window.open(url, '_blank', 'noopener,noreferrer')
 }
 
-export function nativeOpenExternal(url: string) {
-  openProviderUrl(url)
+export function nativeOpenExternal(url: string, referer = '', ua = '') {
+  openProviderUrl(url, referer, ua)
 }
 
 export function setBrowserDisplayMode(mode: 'auto' | 'mobile' | 'desktop') {
