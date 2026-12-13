@@ -478,6 +478,30 @@ func main() {
 				writeJSON(w, http.StatusNotFound, map[string]string{"error": "vod-index-not-found"})
 			}
 
+		case path == "/vod/global-cinema":
+			globalCinemaPath := filepath.Join(dataDir, "vod", "global-cinema.json")
+			data, err := os.ReadFile(globalCinemaPath)
+			if err != nil { writeJSON(w, http.StatusOK, map[string]interface{}{"total": 0, "items": []interface{}{}, "generatedAt": nil}); return }
+			var catalogue map[string]interface{}
+			if err := json.Unmarshal(data, &catalogue); err != nil { writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "invalid-global-cinema-catalog"}); return }
+			kind := strings.ToLower(r.URL.Query().Get("type")); if kind == "" { kind = "movie" }
+			key := "movies"; if kind == "series" { key = "series" }
+			items, _ := catalogue[key].([]interface{})
+			industry := strings.ToLower(strings.TrimSpace(r.URL.Query().Get("industry")))
+			genre := strings.ToLower(strings.TrimSpace(r.URL.Query().Get("genre")))
+			query := strings.ToLower(strings.TrimSpace(r.URL.Query().Get("q")))
+			limit, _ := strconv.Atoi(r.URL.Query().Get("limit")); if limit <= 0 || limit > 2000 { limit = 1000 }
+			filtered := make([]interface{}, 0, len(items))
+			for _, raw := range items {
+				item, ok := raw.(map[string]interface{}); if !ok { continue }
+				categories, _ := item["industryCategories"].([]interface{}); genres, _ := item["genres"].([]interface{})
+				if industry != "" { matched := false; for _, value := range categories { if strings.ToLower(fmt.Sprint(value)) == industry { matched = true; break } }; if !matched { continue } }
+				if genre != "" { matched := false; for _, value := range genres { if strings.Contains(strings.ToLower(fmt.Sprint(value)), genre) { matched = true; break } }; if !matched { continue } }
+				if query != "" { parts := []string{fmt.Sprint(item["title"]), fmt.Sprint(item["description"])}; for _, field := range []string{"countries", "languages", "industryCategories"} { if values, ok := item[field].([]interface{}); ok { for _, value := range values { parts = append(parts, fmt.Sprint(value)) } } }; if !strings.Contains(strings.ToLower(strings.Join(parts, " ")), query) { continue } }
+				filtered = append(filtered, item); if len(filtered) >= limit { break }
+			}
+			writeJSON(w, http.StatusOK, map[string]interface{}{"type": kind, "total": len(filtered), "catalogueTotal": len(items), "items": filtered, "generatedAt": catalogue["generatedAt"]})
+			return
 		case path == "/vod/anime" || path == "/vod/anime/upcoming":
 			animePath := filepath.Join(dataDir, "vod", "anime.json")
 			data, err := os.ReadFile(animePath)
