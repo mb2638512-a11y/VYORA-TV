@@ -7,6 +7,7 @@ import {
   type CartoonItem,
   type CartoonMovieItem,
   type InternationalTVItem,
+  type GlobalCinemaItem,
   deleteDownload,
   fetchDownloads,
   fetchNetwork,
@@ -25,6 +26,7 @@ import {
   loadCartoons,
   loadCartoonMovies,
   loadInternationalTV,
+  loadGlobalCinema,
   loadSongs,
   loadTop,
   loadVodIndex,
@@ -243,6 +245,8 @@ export default function App() {
   const [cartoons, setCartoons] = useState<CartoonItem[]>([])
   const [cartoonMovies, setCartoonMovies] = useState<CartoonMovieItem[]>([])
   const [internationalTV, setInternationalTV] = useState<InternationalTVItem[]>([])
+  const [globalMovies, setGlobalMovies] = useState<GlobalCinemaItem[]>([])
+  const [globalSeries, setGlobalSeries] = useState<GlobalCinemaItem[]>([])
   const [animeShownCount, setAnimeShownCount] = useState(24)
   const [cartoonShownCount, setCartoonShownCount] = useState(24)
   const [cartoonMovieShownCount, setCartoonMovieShownCount] = useState(24)
@@ -327,6 +331,8 @@ export default function App() {
       loadCartoons().then((list) => { if (alive) setCartoons(list || []) }),
       loadCartoonMovies().then((list) => { if (alive) setCartoonMovies(list || []) }),
       loadInternationalTV().then((list) => { if (alive) setInternationalTV(list || []) }),
+      loadGlobalCinema('movie').then((list) => { if (alive) setGlobalMovies(list || []) }),
+      loadGlobalCinema('series').then((list) => { if (alive) setGlobalSeries(list || []) }),
     ]
     void Promise.allSettled(tasks)
     return () => {
@@ -1130,6 +1136,32 @@ export default function App() {
     const sorted = Array.from(counts.keys()).sort((a, b) => (counts.get(b) || 0) - (counts.get(a) || 0))
     return { counts, list: ['all', ...sorted] }
   }, [movies])
+
+  const globalMovieGroups = useMemo(() => {
+    const groups = new Map<string, GlobalCinemaItem[]>()
+    for (const item of globalMovies) {
+      for (const category of item.industryCategories || []) {
+        if (category === 'World Cinema') continue
+        const list = groups.get(category) || []
+        list.push(item)
+        groups.set(category, list)
+      }
+    }
+    return [...groups.entries()].sort((a, b) => b[1].length - a[1].length)
+  }, [globalMovies])
+
+  const globalSeriesGroups = useMemo(() => {
+    const groups = new Map<string, GlobalCinemaItem[]>()
+    for (const item of globalSeries) {
+      for (const category of item.industryCategories || []) {
+        if (category === 'International Series') continue
+        const list = groups.get(category) || []
+        list.push(item)
+        groups.set(category, list)
+      }
+    }
+    return [...groups.entries()].sort((a, b) => b[1].length - a[1].length)
+  }, [globalSeries])
 
   const visibleMovies = useMemo(() => {
     if (movieGenre === 'all') return movies
@@ -2279,6 +2311,66 @@ export default function App() {
                     <SeriesCard key={s.id} series={s} onOpen={(sel) => setSelectedSeries(sel)} />
                   ))}
                 </div>
+              </section>
+            ) : null}
+
+            {globalMovieGroups.length > 0 && homeCategoryFilter === 'all' ? (
+              <>
+                <section className="row">
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
+                    <h2 className="row-title"><Icon name="film" size={22} /> Worldwide Movies · 2025–2026</h2>
+                    <span className="chip">{globalMovies.length} metadata titles</span>
+                  </div>
+                  {globalMovieGroups.map(([category, items]) => (
+                    <div key={category} style={{ marginBottom: 22 }}>
+                      <h3 className="row-title" style={{ fontSize: 17 }}>{category} <span className="chip">{items.length}</span></h3>
+                      <div className="grid grid-movies">
+                        {items.slice(0, 8).map((item) => (
+                          <a key={item.id} className="movie-card" href={item.metadataUrl} target="_blank" rel="noreferrer" style={{ color: 'inherit', textDecoration: 'none' }}>
+                            <div className="movie-poster-wrap">
+                              {item.poster ? <img className="movie-poster" src={item.poster} alt={item.title} loading="lazy" /> : <div className="movie-poster" />}
+                              <span className="movie-quality">{item.releaseYear || 'NEW'}</span>
+                            </div>
+                            <div className="movie-card-info">
+                              <div className="movie-card-title">{item.title}</div>
+                              <div className="movie-card-meta">{item.releaseYear || '2025+'} · {(item.countries || []).slice(0, 2).join(', ') || 'World Cinema'}</div>
+                            </div>
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                  <p style={{ color: '#94a3b8', fontSize: 12 }}>Wikidata metadata · CC0 structured data. Posters may have separate Commons licenses. Metadata listing does not mean a stream is available.</p>
+                </section>
+              </>
+            ) : null}
+
+            {globalSeriesGroups.length > 0 && homeCategoryFilter === 'all' ? (
+              <section className="row">
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
+                  <h2 className="row-title"><Icon name="clapperboard" size={22} /> Worldwide Movie & TV Series · 2025–2026</h2>
+                  <span className="chip">{globalSeries.length} metadata titles</span>
+                </div>
+                {globalSeriesGroups.map(([category, items]) => (
+                  <div key={category} style={{ marginBottom: 22 }}>
+                    <h3 className="row-title" style={{ fontSize: 17 }}>{category} <span className="chip">{items.length}</span></h3>
+                    <div className="grid grid-movies">
+                      {items.slice(0, 8).map((item) => (
+                        <a key={item.id} className="movie-card" href={item.metadataUrl} target="_blank" rel="noreferrer" style={{ color: 'inherit', textDecoration: 'none' }}>
+                          <div className="movie-poster-wrap">
+                            {item.poster ? <img className="movie-poster" src={item.poster} alt={item.title} loading="lazy" /> : <div className="movie-poster" />}
+                            <span className="movie-quality">{item.releaseYear || 'NEW'}</span>
+                          </div>
+                          <div className="movie-card-info">
+                            <div className="movie-card-title">{item.title}</div>
+                            <div className="movie-card-meta">{item.releaseYear || '2025+'} · {(item.countries || []).slice(0, 2).join(', ') || 'International'}</div>
+                          </div>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+                <p style={{ color: '#94a3b8', fontSize: 12 }}>Wikidata metadata · CC0 structured data. Metadata listing does not mean a stream is available.</p>
               </section>
             ) : null}
 
