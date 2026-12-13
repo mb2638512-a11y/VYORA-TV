@@ -7,6 +7,17 @@ const MAX_PAGES = Math.min(100, Math.max(1, Number.parseInt(process.env.TVMAZE_M
 const MAX_UPDATES = Math.min(200, Math.max(1, Number.parseInt(process.env.TVMAZE_MAX_UPDATES || '120', 10)))
 const START_OVERRIDE = process.env.TVMAZE_START_PAGE
 const DELAY_MS = Math.max(600, Number.parseInt(process.env.TVMAZE_DELAY_MS || '650', 10))
+const SEARCH_TERMS = [
+  'The Simpsons', 'SpongeBob SquarePants', 'Adventure Time', 'Rick and Morty',
+  'Avatar: The Last Airbender', 'Gravity Falls', 'Steven Universe',
+  'The Amazing World of Gumball', 'Regular Show', 'Teen Titans',
+  'Teen Titans Go', 'Scooby-Doo', 'Looney Tunes', 'Tom and Jerry',
+  'The Powerpuff Girls', "Dexter's Laboratory", 'Ed Edd n Eddy',
+  'Courage the Cowardly Dog', 'Phineas and Ferb', 'Kim Possible',
+  'DuckTales', 'The Owl House', 'Amphibia', 'Bluey', 'Peppa Pig',
+  'Miraculous', 'Winx Club', 'Ben 10', 'Samurai Jack', 'Futurama',
+  'Family Guy', 'South Park', 'King of the Hill', 'BoJack Horseman',
+]
 const CATALOGUE = 'server/data/vod/cartoons.json'
 const STATE = 'server/data/vod/tvmaze-state.json'
 const MIRRORS = [
@@ -85,6 +96,19 @@ async function main() {
   let maxShowId = Number(state.maxShowId || 0)
   let pendingUpdateIds = Array.isArray(state.pendingUpdateIds) ? state.pendingUpdateIds.map(Number).filter(Number.isFinite) : []
   let updatesFetched = 0
+  let searchesFetched = 0
+
+  // Search a curated set of widely known western animation titles so useful
+  // catalogue entries appear before the full ID-ordered index scan reaches them.
+  for (const term of SEARCH_TERMS) {
+    if (searchesFetched) await sleep(DELAY_MS)
+    const results = await requestJSON(`${BASE}/search/shows?q=${encodeURIComponent(term)}`) || []
+    searchesFetched++
+    for (const result of results) {
+      const item = normalize(result.show)
+      if (item) byId.set(item.id, item)
+    }
+  }
 
   if (!scanComplete) {
     for (let page = startPage; page < startPage + MAX_PAGES; page++) {
@@ -133,6 +157,7 @@ async function main() {
     generatedAt: new Date().toISOString(),
     pagesFetchedThisRun: pagesFetched,
     updatesFetchedThisRun: updatesFetched,
+    searchesFetchedThisRun: searchesFetched,
     pendingUpdates: pendingUpdateIds.length,
     nextPage,
     scanComplete,
@@ -160,7 +185,7 @@ async function main() {
   const statePath = path.join(ROOT, STATE)
   await fs.mkdir(path.dirname(statePath), { recursive: true })
   await fs.writeFile(statePath, JSON.stringify(nextState, null, 2) + '\n', 'utf8')
-  console.log(`TVMaze sync complete: ${items.length} animated series stored; ${pagesFetched} index pages and ${updatesFetched} show updates processed; next page ${nextPage}; full index scan ${scanComplete ? 'complete' : 'in progress'}.`)
+  console.log(`TVMaze sync complete: ${items.length} animated series stored; ${pagesFetched} index pages and ${updatesFetched} show updates and ${searchesFetched} title searches processed; next page ${nextPage}; full index scan ${scanComplete ? 'complete' : 'in progress'}.`)
 }
 main().catch(error => {
   console.error('[tvmaze-sync] Failed:', error.message)
