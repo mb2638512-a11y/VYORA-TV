@@ -38,7 +38,7 @@ function buildQuery(kind, offset) {
     'ORDER BY DESC(?releaseDate) STR(?item)',
     'LIMIT ' + PAGE_SIZE,
     'OFFSET ' + offset,
-  ].join('\\n')
+  ].join('\n')
 }
 
 async function fetchPage(kind, offset) {
