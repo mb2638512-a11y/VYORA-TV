@@ -28,7 +28,7 @@ export function PlayerOverlay({ channel, onExit }: Props) {
     return (
       <div className="player-overlay provider-handoff">
         <div className="provider-handoff-card">
-          <Icon name="alert-circle" size={30} />
+          <Icon name="alert" size={30} />
           <h2>No provider source available</h2>
           <p>This title has metadata, but no playable provider URL is configured.</p>
           <button className="btn btn-primary" onClick={onExit}>Back</button>
@@ -52,7 +52,7 @@ export function PlayerOverlay({ channel, onExit }: Props) {
           <span>{channel.name} · Provider player</span>
           <button className="btn btn-ghost" onClick={onExit}>Close</button>
           <button className="btn btn-primary" onClick={() => openProviderUrl(stream.url)}>
-            Open provider <Icon name="external-link" size={15} />
+            Open provider <Icon name="external" size={15} />
           </button>
         </div>
       </div>
@@ -62,12 +62,12 @@ export function PlayerOverlay({ channel, onExit }: Props) {
   return (
     <div className="player-overlay provider-handoff">
       <div className="provider-handoff-card">
-        <Icon name="external-link" size={34} />
+        <Icon name="external" size={34} />
         <h2>{channel.name}</h2>
         <p>Playback is handled by the source provider or your device's supported media app. VYORA does not play or convert this stream.</p>
         <div className="provider-handoff-actions">
           <button className="btn btn-primary" onClick={() => openProviderUrl(stream.url)}>
-            {isNative ? 'Open with device app' : 'Open source'} <Icon name="external-link" size={16} />
+            {isNative ? 'Open with device app' : 'Open source'} <Icon name="external" size={16} />
           </button>
           <button className="btn btn-ghost" onClick={onExit}>Back to VYORA</button>
         </div>
