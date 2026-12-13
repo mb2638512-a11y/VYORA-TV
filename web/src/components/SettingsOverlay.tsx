@@ -2,7 +2,6 @@ import { useState } from 'react'
 import type {
   Accessibility,
   Lang,
-  PlayerEngineId,
   ChannelPanelLayout,
   VodPanelLayout,
   StartupScreen,
@@ -11,10 +10,9 @@ import type {
   VideoScaling,
   AudioMode,
 } from '../types'
-import { TOP_STREAMING_PLAYERS } from '../types'
 import { categoryName } from '../lib/i18n'
 import { Icon, type IconName } from './Icon'
-import { isNative, downloadStreamM3u, launchExternalStream } from '../lib/bridge'
+import { isNative } from '../lib/bridge'
 
 export type Settings = {
   lang: Lang
@@ -22,12 +20,6 @@ export type Settings = {
   autoPlayBest: boolean
   autoSkipOffline?: boolean
   verifiedOnly?: boolean
-  // Player Engine Suite
-  defaultPlayer: PlayerEngineId
-  channelsPlayer: PlayerEngineId
-  moviesPlayer: PlayerEngineId
-  seriesPlayer: PlayerEngineId
-  downloadsPlayer: PlayerEngineId
   // Panel & Layout Configurations
   channelPanelLayout: ChannelPanelLayout
   vodPanelLayout: VodPanelLayout
@@ -46,7 +38,7 @@ export type Settings = {
   hiddenCategories?: string[]
 }
 
-type TabId = 'players' | 'display' | 'turbo' | 'audio' | 'parental' | 'playlists' | 'about'
+type TabId = 'display' | 'turbo' | 'audio' | 'parental' | 'playlists' | 'about'
 
 const STANDARD_FILTER_CATEGORIES = [
   'news',
@@ -70,7 +62,6 @@ export function SettingsOverlay({
   mode,
   version,
   totals,
-  onTestPlayer,
   theme,
   onToggleTheme,
 }: {
@@ -82,72 +73,14 @@ export function SettingsOverlay({
   mode: string
   version: string
   totals?: { channels: number; countries: number }
-  onTestPlayer?: (playerId: PlayerEngineId) => void
   theme?: 'dark' | 'light'
   onToggleTheme?: () => void
 }) {
-  const [activeTab, setActiveTab] = useState<TabId>('players')
+  const [activeTab, setActiveTab] = useState<TabId>('display')
   const [toastMsg, setToastMsg] = useState('')
   const [pinInput, setPinInput] = useState('')
   const [pinError, setPinError] = useState(false)
   const [showPinModal, setShowPinModal] = useState(false)
-
-  const activePlayerId = settings.channelsPlayer || settings.defaultPlayer || 'internal'
-  const activePlayer = TOP_STREAMING_PLAYERS.find((p) => p.id === activePlayerId) || TOP_STREAMING_PLAYERS[0]
-
-  const showToast = (msg: string) => {
-    setToastMsg(msg)
-    setTimeout(() => setToastMsg(''), 3200)
-  }
-
-  const setA11y = (patch: Partial<Accessibility>) =>
-    setSettings({ ...settings, a11y: { ...settings.a11y, ...patch } })
-
-  const selectActivePlayer = (playerId: PlayerEngineId) => {
-    const updated: Settings = {
-      ...settings,
-      channelsPlayer: playerId,
-      defaultPlayer: playerId,
-      moviesPlayer: playerId,
-      seriesPlayer: playerId,
-      downloadsPlayer: playerId,
-    }
-    setSettings(updated)
-    try {
-      localStorage.setItem('vyora.settings', JSON.stringify(updated))
-    } catch {}
-    const p = TOP_STREAMING_PLAYERS.find((x) => x.id === playerId)
-    showToast(`✓ ${p ? p.name : playerId} activated as primary streaming engine!`)
-  }
-
-  const handleSetPlayer = (key: 'defaultPlayer' | 'channelsPlayer' | 'moviesPlayer' | 'seriesPlayer' | 'downloadsPlayer', val: PlayerEngineId) => {
-    const updated: Settings = key === 'defaultPlayer'
-      ? { ...settings, defaultPlayer: val, channelsPlayer: val, moviesPlayer: val, seriesPlayer: val, downloadsPlayer: val }
-      : { ...settings, [key]: val }
-    setSettings(updated)
-    try { localStorage.setItem('vyora.settings', JSON.stringify(updated)) } catch {}
-    const player = TOP_STREAMING_PLAYERS.find((item) => item.id === val)
-    showToast(`${key === 'channelsPlayer' ? 'Live channels' : key === 'moviesPlayer' ? 'Movies' : key === 'seriesPlayer' ? 'Series' : key === 'downloadsPlayer' ? 'Downloads' : 'Default'} player: ${player?.name || val}`)
-  }
-
-  const handleTestPlayer = (playerId: PlayerEngineId) => {
-    const player = TOP_STREAMING_PLAYERS.find((p) => p.id === playerId)
-    const testUrl = 'https://cdn4.mjunoon.tv/m-app/geo-news/playlist.m3u8'
-    const testTitle = `Vyora Test Stream (${player?.name || playerId})`
-
-    if (onTestPlayer) {
-      onTestPlayer(playerId)
-    } else {
-      launchExternalStream(playerId, testUrl, testTitle)
-    }
-    showToast(`Testing stream in ${player?.name || playerId}...`)
-  }
-
-  const handleDownloadM3u = (playerId: PlayerEngineId) => {
-    const player = TOP_STREAMING_PLAYERS.find((p) => p.id === playerId)
-    downloadStreamM3u(`Vyora TV - ${player?.name || playerId} Test`, 'https://cdn4.mjunoon.tv/m-app/geo-news/playlist.m3u8')
-    showToast(`M3U playlist downloaded for ${player?.name || playerId}`)
-  }
 
   const handleClearCache = async () => {
     try {
@@ -172,11 +105,6 @@ export function SettingsOverlay({
         autoPlayBest: true,
         autoSkipOffline: false,
         verifiedOnly: false,
-        defaultPlayer: 'internal',
-        channelsPlayer: 'internal',
-        moviesPlayer: 'internal',
-        seriesPlayer: 'internal',
-        downloadsPlayer: 'internal',
         channelPanelLayout: 'cards',
         vodPanelLayout: 'poster',
         startupScreen: 'home',
@@ -225,7 +153,6 @@ export function SettingsOverlay({
   }
 
   const tabs: Array<{ id: TabId; label: string; icon: IconName; badge?: string }> = [
-    { id: 'players', label: 'Player Engines', icon: 'play', badge: '10' },
     { id: 'display', label: 'Panels & Layout', icon: 'tv' },
     { id: 'turbo', label: 'Turbo & Buffers', icon: 'bolt' },
     { id: 'audio', label: 'Audio & A11y', icon: 'volume' },
@@ -240,7 +167,7 @@ export function SettingsOverlay({
         <div className="cinema-settings-title-group">
           <h2><Icon name="settings" size={24} /> {t('settingsTitle')}</h2>
           <span className="cinema-settings-subhead">
-            Advanced Cinema Control Center • 10 Top Players • Content Stream Routing
+            Advanced Cinema Control Center • Provider-owned playback routing
           </span>
         </div>
         <div className="cinema-settings-head-actions">
@@ -271,144 +198,6 @@ export function SettingsOverlay({
         {/* Right Tab Content Container */}
         <main className="cinema-settings-content">
           {/* TAB 1: 10 TOP STREAMING PLAYERS */}
-          {activeTab === 'players' ? (
-            <div className="settings-tab-pane">
-              <div className="settings-banner">
-                <div className="settings-banner-icon">
-                  <Icon name="play" size={26} />
-                </div>
-                <div className="settings-banner-info">
-                  <h3>Native Platform Playback Engines</h3>
-                  <p>
-                    Select the real media player engine that powers Vyora Cinema TV.
-                    Choose between the high-performance Turbo Engine with dual-lane pre-buffering,
-                    native Android TV ExoPlayer Media3 hardware decoding, Adaptive HLS streaming ladder,
-                    HTML5 GPU pipeline, or ultra-low latency live stadium sports feeds.
-                  </p>
-                </div>
-              </div>
-
-              {/* Active Media Player Showcase Banner */}
-              <div className="active-player-banner">
-                <div className="active-player-left">
-                  <div className="active-player-icon-box">
-                    <Icon name={activePlayer.icon as IconName} size={28} />
-                  </div>
-                  <div>
-                    <div className="active-player-subtitle">CURRENT ACTIVE STREAMING ENGINE</div>
-                    <h2 className="active-player-title">
-                      {activePlayer.name} <span className="active-player-pill">{activePlayer.badge}</span>
-                    </h2>
-                    <p className="active-player-desc">
-                      {activePlayer.description}
-                    </p>
-                  </div>
-                </div>
-                <div className="active-player-status">
-                  <span className="active-status-dot" />
-                  <strong>ACTIVE & READY</strong>
-                </div>
-              </div>
-
-              {/* Platform Streaming Engines Cards Grid */}
-              <section className="settings-section">
-                <div className="section-head-with-badge">
-                  <h3><Icon name="sparkles" size={18} /> Available Playback Players ({TOP_STREAMING_PLAYERS.length} Options)</h3>
-                  <span className="badge-counter">1-Click Selection</span>
-                </div>
-                <p className="settings-hint">
-                  Choose a default player for everything, or set separate players for Live TV, Movies and Series above. External apps must be installed on the Android TV device.
-                </p>
-
-                <div className="player-category-preferences">
-                  <label>Default player
-                    <select data-focusable value={settings.defaultPlayer || 'internal'} onChange={(e) => handleSetPlayer('defaultPlayer', e.target.value as PlayerEngineId)}>
-                      {TOP_STREAMING_PLAYERS.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
-                    </select>
-                  </label>
-                  <label>Live TV channels
-                    <select data-focusable value={settings.channelsPlayer || 'internal'} onChange={(e) => handleSetPlayer('channelsPlayer', e.target.value as PlayerEngineId)}>
-                      {TOP_STREAMING_PLAYERS.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
-                    </select>
-                  </label>
-                  <label>Movies
-                    <select data-focusable value={settings.moviesPlayer || 'internal'} onChange={(e) => handleSetPlayer('moviesPlayer', e.target.value as PlayerEngineId)}>
-                      {TOP_STREAMING_PLAYERS.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
-                    </select>
-                  </label>
-                  <label>Series
-                    <select data-focusable value={settings.seriesPlayer || 'internal'} onChange={(e) => handleSetPlayer('seriesPlayer', e.target.value as PlayerEngineId)}>
-                      {TOP_STREAMING_PLAYERS.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
-                    </select>
-                  </label>
-                  <label>Downloads
-                    <select data-focusable value={settings.downloadsPlayer || 'internal'} onChange={(e) => handleSetPlayer('downloadsPlayer', e.target.value as PlayerEngineId)}>
-                      {TOP_STREAMING_PLAYERS.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
-                    </select>
-                  </label>
-                </div>
-
-                <div className="top-players-grid">
-                  {TOP_STREAMING_PLAYERS.map((player) => {
-                    const isSelected = activePlayerId === player.id
-
-                    return (
-                      <div
-                        key={player.id}
-                        className={`player-engine-card ${isSelected ? 'is-selected is-default' : ''}`}
-                        data-focusable
-                        onClick={() => selectActivePlayer(player.id)}
-                        role="button"
-                        tabIndex={0}
-                        aria-pressed={isSelected}
-                      >
-                        <div className="player-card-head">
-                          <div className="player-icon-box">
-                            <Icon name={player.icon as IconName} size={22} />
-                          </div>
-                          <div className="player-title-box">
-                            <h4 className="player-name">{player.name}</h4>
-                            <span className="player-badge">{player.badge}</span>
-                          </div>
-                          {isSelected ? (
-                            <span className="player-active-tag">✓ ACTIVE</span>
-                          ) : null}
-                        </div>
-
-                        <p className="player-desc">{player.description}</p>
-
-                        <div className="player-meta-row">
-                          <span className="player-platform-pill">
-                            {player.platforms === 'android'
-                              ? 'Android TV'
-                              : player.platforms === 'desktop'
-                              ? 'Desktop / Web'
-                              : 'Universal (TV & Web)'}
-                          </span>
-                        </div>
-
-                        {/* Actions */}
-                        <div className="player-actions-row">
-                          <button
-                            className={`btn btn-sm ${isSelected ? 'btn-primary' : 'btn-outline'} btn-select-player`}
-                            data-focusable
-                            onClick={(e) => {
-                              e.stopPropagation()
-                              selectActivePlayer(player.id)
-                            }}
-                          >
-                            {isSelected ? '✓ Active Engine' : 'Activate Engine'}
-                          </button>
-                        </div>
-                      </div>
-                    )
-                  })}
-                </div>
-              </section>
-            </div>
-          ) : null}
-
-          {/* TAB 2: DISPLAY, PANELS & LAYOUT */}
           {activeTab === 'display' ? (
             <div className="settings-tab-pane">
               {/* Channels View Panel Selection */}
@@ -881,7 +670,7 @@ export function SettingsOverlay({
                 </div>
                 <div className="settings-row static">
                   <span>Architecture Standard</span>
-                  <span className="settings-value">Dual-Lane HLS/DASH + External Engine Suite (10 Players)</span>
+                  <span className="settings-value">Provider-owned embeds + system media handlers</span>
                 </div>
               </section>
 
