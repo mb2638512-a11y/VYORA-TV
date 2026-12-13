@@ -158,7 +158,7 @@ function normalizeInternational(show) {
     source: 'tvmaze',
     sourceId: show.id,
     title: show.name,
-    description: String(show.summary || '').replace(/<[^>]*>/g, ' ').replace(/\\s+/g, ' ').trim().slice(0, 4000),
+    description: String(show.summary || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 4000),
     contentType,
     format: show.type || 'TV',
     status: show.status || 'UNKNOWN',
