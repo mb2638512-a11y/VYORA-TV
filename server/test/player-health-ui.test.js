@@ -3,31 +3,35 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 
 const playerSource = await readFile(new URL('../../web/src/components/PlayerOverlay.tsx', import.meta.url), 'utf8')
+const bridgeSource = await readFile(new URL('../../web/src/lib/bridge.ts', import.meta.url), 'utf8')
+const androidBridge = await readFile(new URL('../../android/app/java/com/vyora/tv/TvBridge.java', import.meta.url), 'utf8')
+const androidActivity = await readFile(new URL('../../android/app/java/com/vyora/tv/MainActivity.java', import.meta.url), 'utf8')
 
-test('player drawer treats missing health records as unknown, never online', () => {
-  assert.match(playerSource, /const st = rec\?\.status \?\? 'unknown'/)
-  assert.doesNotMatch(playerSource, /const st = rec\?\.status \?\? 'online'/)
+test('provider embeds are rendered as provider-owned pages, not VYORA video elements', () => {
+  assert.match(playerSource, /<iframe[\s\S]*?src=\{stream\.url\}[\s\S]*?className="provider-owned-frame"/)
+  assert.match(playerSource, /allowFullScreen/)
+  assert.doesNotMatch(playerSource, /<video\b/)
 })
 
-test('Online drawer filter includes only explicitly verified online channels', () => {
-  assert.match(playerSource, /return channels\.filter\(\(c\) => statuses\[c\.id\]\?\.status === 'online'\)/)
-  assert.doesNotMatch(playerSource, /return !\(rec\?\.status === 'offline'/)
+test('direct provider streams are handed to the operating system or browser', () => {
+  assert.match(playerSource, /openProviderUrl\(stream\.url/)
+  assert.match(bridgeSource, /window\.open\(url, '_blank'/)
+  assert.match(androidBridge, /new Intent\(Intent\.ACTION_VIEW, Uri\.parse\(url\)\)/)
 })
 
-test('unknown channel status is exposed accessibly as not checked', () => {
-  assert.match(playerSource, /isUnknown \? 'NOT CHECKED' : 'ONLINE'/)
-  assert.match(playerSource, /aria-label=\{isOff \? 'Offline' : isUnknown \? 'Not checked' : 'Online'\}/)
-  assert.match(playerSource, /isUnknown \? 'info' : 'signal'/)
+test('VYORA web playback engines and player-picker UI are removed', () => {
+  assert.doesNotMatch(playerSource, /hls\.js|mpegts\.js|<video\b|nativePlay|nativeStop|TOP_STREAMING_PLAYERS|Choose Player/)
+  assert.doesNotMatch(bridgeSource, /nativePlay|nativePlayMulti|launchPlayer|hls\.js|mpegts\.js/)
 })
 
-test('TV remote directional keys move focus instead of changing channels', () => {
-  assert.match(playerSource, /function movePlayerFocus\(direction: 'ArrowUp' \| 'ArrowDown' \| 'ArrowLeft' \| 'ArrowRight'\)/)
-  assert.match(playerSource, /if \(movePlayerFocus\(e\.key\)\)/)
-  assert.match(playerSource, /e\.key === 'ChannelDown' \|\| e\.key === 'PageDown'/)
-  assert.match(playerSource, /e\.key === 'ChannelUp' \|\| e\.key === 'PageUp'/)
-  assert.doesNotMatch(playerSource, /e\.key === 'ArrowDown' \|\| e\.key === 'PageDown'/)
+test('Android shell has no embedded Media3 player or playback surface', () => {
+  assert.doesNotMatch(androidActivity, /TvPlayer|SurfaceView|startPlayback|stopPlayback/)
+  assert.doesNotMatch(androidBridge, /playMulti|launchPlayer|setPlayerVolume|TvPlayer/)
 })
 
-test('Tab remains standard keyboard navigation and does not open the channel drawer', () => {
-  assert.doesNotMatch(playerSource, /e\.key === 'd' \|\| e\.key === 'D' \|\| e\.key === 'Tab'/)
+test('provider request header hints are forwarded on Android handoff', () => {
+  assert.match(playerSource, /stream\.referer \|\| ''/)
+  assert.match(playerSource, /stream\.ua \|\| ''/)
+  assert.match(androidBridge, /http-referrer/)
+  assert.match(androidBridge, /http-user-agent/)
 })
