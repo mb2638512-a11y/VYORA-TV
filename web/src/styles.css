@@ -4155,3 +4155,10 @@ button {
   .cinema-settings-nav-item .nav-label { display:inline; }
   .top-players-grid, .layout-picker-grid, .category-chips-grid { grid-template-columns:minmax(0,1fr) !important; }
 }
+
+@media (max-width:768px) {
+  /* Persistent bottom tabs replace the desktop menu trigger on phones. */
+  .mobile-menu-btn { display:none !important; }
+  .topbar-right .btn { font-size:0; }
+  .topbar-right .btn svg { flex:0 0 auto; }
+}
