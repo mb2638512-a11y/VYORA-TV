@@ -62,6 +62,38 @@ jobs:
       - name: Build web app
         run: npm --workspace web run build
 
+      - name: Prepare APK signing key
+        shell: pwsh
+        env:
+          VYORA_RELEASE_KEYSTORE_BASE64: ${{ secrets.VYORA_RELEASE_KEYSTORE_BASE64 }}
+          VYORA_RELEASE_STORE_PASSWORD: ${{ secrets.VYORA_RELEASE_STORE_PASSWORD }}
+          VYORA_RELEASE_KEY_PASSWORD: ${{ secrets.VYORA_RELEASE_KEY_PASSWORD }}
+          VYORA_RELEASE_KEY_ALIAS: ${{ secrets.VYORA_RELEASE_KEY_ALIAS }}
+        run: |
+          $ksPath = Join-Path $env:RUNNER_TEMP "vyora-signing.jks"
+          if ($env:VYORA_RELEASE_KEYSTORE_BASE64) {
+            if (-not $env:VYORA_RELEASE_STORE_PASSWORD -or -not $env:VYORA_RELEASE_KEY_PASSWORD) {
+              throw "Persistent signing keystore is configured but its passwords are missing."
+            }
+            [IO.File]::WriteAllBytes($ksPath, [Convert]::FromBase64String($env:VYORA_RELEASE_KEYSTORE_BASE64))
+            $storePass = $env:VYORA_RELEASE_STORE_PASSWORD
+            $keyPass = $env:VYORA_RELEASE_KEY_PASSWORD
+            $alias = if ($env:VYORA_RELEASE_KEY_ALIAS) { $env:VYORA_RELEASE_KEY_ALIAS } else { "vyora" }
+            Write-Host "Using configured persistent VYORA signing key."
+          } else {
+            $storePass = [guid]::NewGuid().ToString("N")
+            $keyPass = $storePass
+            $alias = "vyora"
+            & keytool -genkeypair -noprompt -keystore $ksPath -storepass $storePass -keypass $keyPass -alias $alias -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Vyora TV, OU=Vyora, O=Vyora, L=Quetta, S=Balochistan, C=PK"
+            if ($LASTEXITCODE -ne 0) { throw "Temporary CI signing key generation failed." }
+            Write-Warning "No persistent release key configured; APKs from this run will not update APKs signed by other runs."
+          }
+          @(
+            "VYORA_SIGNING_KEYSTORE_PATH=$ksPath"
+            "VYORA_SIGNING_STORE_PASSWORD=$storePass"
+            "VYORA_SIGNING_KEY_PASSWORD=$keyPass"
+            "VYORA_SIGNING_KEY_ALIAS=$alias"
+          ) | Add-Content -Path $env:GITHUB_ENV
       - name: Build Android TV APK
         shell: pwsh
         env:
