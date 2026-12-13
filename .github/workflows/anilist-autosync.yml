@@ -20,6 +20,7 @@ on:
       - server/src/index.js
       - scripts/sync-wikidata-cartoons.mjs
       - scripts/validate-metadata-catalogues.mjs
+      - scripts/sync-global-cinema.mjs
       - .github/workflows/anilist-autosync.yml
 
 permissions:
@@ -32,7 +33,7 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
@@ -41,7 +42,7 @@ jobs:
         with:
           node-version: 20
       - name: Validate metadata sync scripts
-        run: node --check scripts/sync-anilist.mjs && node --check scripts/sync-tvmaze.mjs && node --check scripts/sync-wikidata-cartoons.mjs && node --check scripts/validate-metadata-catalogues.mjs
+        run: node --check scripts/sync-anilist.mjs && node --check scripts/sync-tvmaze.mjs && node --check scripts/sync-wikidata-cartoons.mjs && node --check scripts/sync-global-cinema.mjs && node --check scripts/validate-metadata-catalogues.mjs
       - name: Validate existing catalogues on pull requests (no external API crawl)
         if: github.event_name == 'pull_request'
         run: node scripts/validate-metadata-catalogues.mjs
@@ -61,6 +62,7 @@ jobs:
             fi
             TVMAZE_MAX_PAGES=40 TVMAZE_MAX_UPDATES=120 node scripts/sync-tvmaze.mjs
             WIKIDATA_PAGE_SIZE=250 WIKIDATA_MAX_PAGES=8 node scripts/sync-wikidata-cartoons.mjs
+            WIKIDATA_CINEMA_PAGE_SIZE=250 WIKIDATA_CINEMA_MAX_PAGES=20 node scripts/sync-global-cinema.mjs
             node scripts/validate-metadata-catalogues.mjs
             git add -A
             if git diff --cached --quiet; then
