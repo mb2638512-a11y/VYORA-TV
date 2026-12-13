@@ -48,6 +48,11 @@ jobs:
           sdkmanager "platforms;android-36" "build-tools;35.0.0"
           if ($LASTEXITCODE -ne 0) { throw "Android SDK package installation failed" }
 
+      - name: Clean previous APK outputs
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path android/out | Out-Null
+          Remove-Item android/out/Vyora-*.apk -Force -ErrorAction SilentlyContinue
       - name: Install JavaScript dependencies
         run: npm install
 
