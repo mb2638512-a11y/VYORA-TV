@@ -256,6 +256,7 @@ export default function App() {
   const [seriesGenre, setSeriesGenre] = useState('all')
   const [songsGenre, setSongsGenre] = useState('all')
   const [selectedSeries, setSelectedSeries] = useState<Series | null>(null)
+  const [selectedCatalogItem, setSelectedCatalogItem] = useState<Record<string, any> | null>(null)
   const [vodLoading, setVodLoading] = useState(false)
   const [songsLoading, setSongsLoading] = useState(false)
   const [movieboxSearch, setMovieboxSearch] = useState('')
@@ -2326,7 +2327,7 @@ export default function App() {
                       <h3 className="row-title" style={{ fontSize: 17 }}>{category} <span className="chip">{items.length}</span></h3>
                       <div className="grid grid-movies">
                         {items.slice(0, 8).map((item) => (
-                          <a key={item.id} className="movie-card" href={item.metadataUrl} target="_blank" rel="noreferrer" style={{ color: 'inherit', textDecoration: 'none' }}>
+                          <a key={item.id} className="movie-card" href={item.metadataUrl} onClick={(event) => { event.preventDefault(); setSelectedCatalogItem(item as unknown as Record<string, any>) }} style={{ color: 'inherit', textDecoration: 'none' }}>
                             <div className="movie-poster-wrap">
                               {item.poster ? <img className="movie-poster" src={item.poster} alt={item.title} loading="lazy" /> : <div className="movie-poster" />}
                               <span className="movie-quality">{item.releaseYear || 'NEW'}</span>
@@ -2356,7 +2357,7 @@ export default function App() {
                     <h3 className="row-title" style={{ fontSize: 17 }}>{category} <span className="chip">{items.length}</span></h3>
                     <div className="grid grid-movies">
                       {items.slice(0, 8).map((item) => (
-                        <a key={item.id} className="movie-card" href={item.metadataUrl} target="_blank" rel="noreferrer" style={{ color: 'inherit', textDecoration: 'none' }}>
+                        <a key={item.id} className="movie-card" href={item.metadataUrl} onClick={(event) => { event.preventDefault(); setSelectedCatalogItem(item as unknown as Record<string, any>) }} style={{ color: 'inherit', textDecoration: 'none' }}>
                           <div className="movie-poster-wrap">
                             {item.poster ? <img className="movie-poster" src={item.poster} alt={item.title} loading="lazy" /> : <div className="movie-poster" />}
                             <span className="movie-quality">{item.releaseYear || 'NEW'}</span>
@@ -2387,7 +2388,7 @@ export default function App() {
                       </div>
                       <div className="grid grid-movies">
                         {items.slice(0, animeShownCount).map((item) => (
-                          <a key={item.id} className="movie-card" href={item.metadataUrl} target="_blank" rel="noreferrer" style={{ color: 'inherit', textDecoration: 'none' }}>
+                          <a key={item.id} className="movie-card" href={item.metadataUrl} onClick={(event) => { event.preventDefault(); setSelectedCatalogItem(item as unknown as Record<string, any>) }} style={{ color: 'inherit', textDecoration: 'none' }}>
                             <div className="movie-poster-wrap">
                               {item.poster ? <img className="movie-poster" src={item.poster} alt={item.title} loading="lazy" /> : <div className="movie-poster" />}
                               <span className="movie-quality">{kind === 'anime-movie' ? 'ANIME MOVIE' : 'ANIME SERIES'}</span>
@@ -2415,7 +2416,7 @@ export default function App() {
                     </div>
                     <div className="grid grid-movies">
                       {[...anime].filter((item) => item.nextEpisode?.airingAt).sort((a, b) => (a.nextEpisode?.airingAt || 0) - (b.nextEpisode?.airingAt || 0)).slice(0, 12).map((item) => (
-                        <a key={item.id} className="movie-card" href={item.metadataUrl} target="_blank" rel="noreferrer" style={{ color: 'inherit', textDecoration: 'none' }}>
+                        <a key={item.id} className="movie-card" href={item.metadataUrl} onClick={(event) => { event.preventDefault(); setSelectedCatalogItem(item as unknown as Record<string, any>) }} style={{ color: 'inherit', textDecoration: 'none' }}>
                           <div className="movie-poster-wrap">
                             {item.poster ? <img className="movie-poster" src={item.poster} alt={item.title} loading="lazy" /> : <div className="movie-poster" />}
                             <span className="movie-quality">EP {item.nextEpisode?.number}</span>
@@ -2458,7 +2459,7 @@ export default function App() {
                       </div>
                       <div className="grid grid-movies">
                         {items.slice(0, internationalTVShownCount).map((item) => (
-                          <a key={item.id} className="movie-card" href={item.metadataUrl} target="_blank" rel="noreferrer" style={{ color: 'inherit', textDecoration: 'none' }}>
+                          <a key={item.id} className="movie-card" href={item.metadataUrl} onClick={(event) => { event.preventDefault(); setSelectedCatalogItem(item as unknown as Record<string, any>) }} style={{ color: 'inherit', textDecoration: 'none' }}>
                             <div className="movie-poster-wrap">
                               {item.poster ? <img className="movie-poster" src={item.poster} alt={item.title} loading="lazy" /> : <div className="movie-poster" />}
                               <span className="movie-quality">{item.contentType.toUpperCase().replace(/-/g, ' ')}</span>
@@ -2490,7 +2491,7 @@ export default function App() {
                 </div>
                 <div className="grid grid-movies">
                   {cartoonMovies.slice(0, cartoonMovieShownCount).map((item) => (
-                    <a key={item.id} className="movie-card" href={item.metadataUrl} target="_blank" rel="noreferrer" style={{ color: 'inherit', textDecoration: 'none' }}>
+                    <a key={item.id} className="movie-card" href={item.metadataUrl} onClick={(event) => { event.preventDefault(); setSelectedCatalogItem(item as unknown as Record<string, any>) }} style={{ color: 'inherit', textDecoration: 'none' }}>
                       <div className="movie-poster-wrap">
                         {item.poster ? <img className="movie-poster" src={item.poster} alt={item.title} loading="lazy" /> : <div className="movie-poster" />}
                         <span className="movie-quality">CARTOON MOVIE</span>
@@ -2519,7 +2520,7 @@ export default function App() {
                 </div>
                 <div className="grid grid-movies">
                   {cartoons.slice(0, cartoonShownCount).map((item) => (
-                    <a key={item.id} className="movie-card" href={item.metadataUrl} target="_blank" rel="noreferrer" style={{ color: 'inherit', textDecoration: 'none' }}>
+                    <a key={item.id} className="movie-card" href={item.metadataUrl} onClick={(event) => { event.preventDefault(); setSelectedCatalogItem(item as unknown as Record<string, any>) }} style={{ color: 'inherit', textDecoration: 'none' }}>
                       <div className="movie-poster-wrap">
                         {item.poster ? <img className="movie-poster" src={item.poster} alt={item.title} loading="lazy" /> : <div className="movie-poster" />}
                         <span className="movie-quality">CARTOON SERIES</span>
@@ -3576,6 +3577,44 @@ export default function App() {
           onClose={() => setOverlay('none')}
           t={t}
         />
+      ) : null}
+
+      {selectedCatalogItem ? (
+        <div className="episodes-modal-backdrop" onClick={() => setSelectedCatalogItem(null)}>
+          <section className="episodes-modal" role="dialog" aria-modal="true" aria-label={String(selectedCatalogItem.title || 'Title details')} onClick={(event) => event.stopPropagation()}>
+            <div className="episodes-modal-header">
+              <div className="episodes-modal-title"><Icon name="clapperboard" size={22} /> {String(selectedCatalogItem.title || 'Title details')}</div>
+              <button className="episodes-modal-close" data-focusable onClick={() => setSelectedCatalogItem(null)} aria-label="Close details"><Icon name="close" size={18} /></button>
+            </div>
+            <div className="episodes-list" style={{ padding: 18, gap: 12 }}>
+              {selectedCatalogItem.poster ? <img src={String(selectedCatalogItem.poster)} alt="" style={{ width: 150, maxHeight: 220, objectFit: 'cover', borderRadius: 10 }} /> : null}
+              {selectedCatalogItem.description ? <p style={{ color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0 }}>{String(selectedCatalogItem.description).replace(/<[^>]*>/g, ' ').slice(0, 1600)}</p> : null}
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: 10 }}>
+                {([
+                  ['Release', selectedCatalogItem.releaseDate || selectedCatalogItem.premiered || selectedCatalogItem.seasonYear || selectedCatalogItem.releaseYear],
+                  ['Type', selectedCatalogItem.contentType || selectedCatalogItem.format],
+                  ['Country', selectedCatalogItem.country || (Array.isArray(selectedCatalogItem.countries) ? selectedCatalogItem.countries.join(', ') : '')],
+                  ['Language', selectedCatalogItem.language],
+                  ['Genre', Array.isArray(selectedCatalogItem.genres) ? selectedCatalogItem.genres.join(', ') : selectedCatalogItem.genre],
+                  ['Status', selectedCatalogItem.status],
+                  ['Episodes', selectedCatalogItem.episodes],
+                  ['Score', selectedCatalogItem.averageScore ? (Number(selectedCatalogItem.averageScore) / 10).toFixed(1) + '/10' : selectedCatalogItem.rating],
+                  ['Network', selectedCatalogItem.network],
+                  ['Source', selectedCatalogItem.source],
+                ] as Array<[string, unknown]>).filter(([, value]) => value !== undefined && value !== null && value !== '').map(([label, value]) => (
+                  <div key={label} style={{ padding: 10, borderRadius: 8, background: 'var(--surface-secondary, rgba(127,127,127,.10))' }}>
+                    <div style={{ fontSize: 11, opacity: .65, marginBottom: 4 }}>{label}</div>
+                    <div style={{ fontSize: 13, overflowWrap: 'anywhere' }}>{String(value)}</div>
+                  </div>
+                ))}
+              </div>
+              <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                {selectedCatalogItem.metadataUrl ? <a className="btn btn-primary" href={String(selectedCatalogItem.metadataUrl)} target="_blank" rel="noreferrer">Open full source details ↗</a> : null}
+                <span className="chip">Metadata only · playback depends on a licensed source</span>
+              </div>
+            </div>
+          </section>
+        </div>
       ) : null}
 
       {selectedSeries ? (
