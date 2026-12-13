@@ -331,7 +331,10 @@ func (pm *ProxyManager) ProxyStream(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	cacheKey := fmt.Sprintf("%s|%s|%s", targetURL, referer, ua)
+	// HLS manifests are rewritten with channel-specific cid parameters. Include cid
+	// in the cache key so one channel cannot receive another channel's rewritten
+	// segment URLs (and misattribute its playback health).
+	cacheKey := fmt.Sprintf("%s|%s|%s|%s", targetURL, referer, ua, cid)
 
 	// Check manifest cache hit (instant sub-millisecond playback)
 	if val, ok := pm.manifestCache.Load(cacheKey); ok {
