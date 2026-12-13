@@ -880,3 +880,37 @@ export async function loadCartoons(refresh = false): Promise<CartoonItem[]> {
     return cachedCartoons
   }
 }
+
+
+/** Wikidata animated feature-film metadata; Commons artwork may carry separate file licenses. */
+export type CartoonMovieItem = {
+  id: string
+  source: 'wikidata'
+  sourceId: string
+  title: string
+  description?: string | null
+  contentType: 'cartoon-movie'
+  format: 'MOVIE'
+  releaseDate?: string | null
+  releaseYear?: number | null
+  country?: string | null
+  imdbId?: string | null
+  genres: string[]
+  poster?: string | null
+  metadataUrl: string
+  playback: { available: boolean; message: string }
+}
+let cachedCartoonMovies: CartoonMovieItem[] | null = null
+
+export async function loadCartoonMovies(refresh = false): Promise<CartoonMovieItem[]> {
+  if (!refresh && cachedCartoonMovies) return cachedCartoonMovies
+  try {
+    const data = await getJSON<{ items: CartoonMovieItem[] }>(`${API}/vod/cartoon-movies`)
+    cachedCartoonMovies = data.items || []
+    return cachedCartoonMovies
+  } catch {
+    const data = await getJSON<{ items: CartoonMovieItem[] }>(`./data/vod/cartoon-movies.json`)
+    cachedCartoonMovies = data.items || []
+    return cachedCartoonMovies
+  }
+}
