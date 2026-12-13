@@ -18,13 +18,35 @@ const SEARCH_TERMS = [
   'Miraculous', 'Winx Club', 'Ben 10', 'Samurai Jack', 'Futurama',
   'Family Guy', 'South Park', 'King of the Hill', 'BoJack Horseman',
 ]
+const INTERNATIONAL_SEARCH_TERMS = [
+  'Crash Landing on You', 'Squid Game', 'The Glory', 'Extraordinary Attorney Woo',
+  'Queen of Tears', 'Goblin', 'Descendants of the Sun', 'Itaewon Class',
+  'Boys Over Flowers', 'My Love from the Star', 'Reply 1988', 'Moving',
+  'Dirilis Ertugrul', 'Kurulus Osman', 'Magnificent Century', 'Love Is in the Air',
+  'The Protector', 'The Gift', 'Black Money Love', 'Fatmagul',
+  'Humsafar', 'Zindagi Gulzar Hai', 'Parizaad', 'Suno Chanda',
+  'Mere Paas Tum Ho', 'Tere Bin', 'Kabhi Main Kabhi Tum',
+  'Anupamaa', 'Yeh Rishta Kya Kehlata Hai', 'Taarak Mehta Ka Ooltah Chashmah',
+  'Sacred Games', 'Panchayat', 'Mirzapur', 'Delhi Crime',
+  'The Untamed', 'Nirvana in Fire', 'Reset', 'Hidden Love',
+  'Three-Body', 'Story of Yanxi Palace', 'Love Between Fairy and Devil',
+  'Planet Earth', 'Blue Planet', 'Cosmos', 'Our Planet', 'The World at War',
+  'Making a Murderer', 'The Last Dance', 'Wild China', 'Life',
+]
 const CATALOGUE = 'server/data/vod/cartoons.json'
+const INTERNATIONAL_CATALOGUE = 'server/data/vod/international-tv.json'
 const STATE = 'server/data/vod/tvmaze-state.json'
 const MIRRORS = [
   CATALOGUE,
   'web/public/data/vod/cartoons.json',
   'web/dist/data/vod/cartoons.json',
   'android/app/assets/data/vod/cartoons.json',
+]
+const INTERNATIONAL_MIRRORS = [
+  INTERNATIONAL_CATALOGUE,
+  'web/public/data/vod/international-tv.json',
+  'web/dist/data/vod/international-tv.json',
+  'android/app/assets/data/vod/international-tv.json',
 ]
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
 const headers = {
@@ -87,10 +109,55 @@ function normalize(show) {
   }
 }
 
+
+function normalizeInternational(show) {
+  const genres = Array.isArray(show.genres) ? show.genres : []
+  if (String(show.type || '').toLowerCase() === 'animation' ||
+      genres.some(g => String(g).toLowerCase() === 'animation')) return null
+  if (!show.name) return null
+  const language = String(show.language || '').trim()
+  const languageLower = language.toLowerCase()
+  const countryCode = String(show.network?.country?.code || show.webChannel?.country?.code || '').toUpperCase()
+  const countryName = show.network?.country?.name || show.webChannel?.country?.name || null
+  let contentType = 'international-series'
+  if (countryCode === 'KR' || languageLower === 'korean') contentType = 'k-drama'
+  else if (countryCode === 'TR' || languageLower === 'turkish') contentType = 'turkish-drama'
+  else if (countryCode === 'PK' || languageLower === 'urdu') contentType = 'pakistani-drama'
+  else if (countryCode === 'IN' || ['hindi','tamil','telugu','bengali','marathi','malayalam','kannada','punjabi'].includes(languageLower)) contentType = 'south-asian-series'
+  else if (['CN','TW','HK'].includes(countryCode) || ['mandarin','chinese','cantonese'].includes(languageLower)) contentType = 'chinese-drama'
+  else if (genres.some(g => String(g).toLowerCase() === 'documentary')) contentType = 'documentary-series'
+  return {
+    id: `tvmaze-${show.id}`,
+    source: 'tvmaze',
+    sourceId: show.id,
+    title: show.name,
+    description: String(show.summary || '').replace(/<[^>]*>/g, ' ').replace(/\\s+/g, ' ').trim().slice(0, 4000),
+    contentType,
+    format: show.type || 'TV',
+    status: show.status || 'UNKNOWN',
+    premiered: show.premiered || null,
+    ended: show.ended || null,
+    releaseYear: show.premiered ? Number(show.premiered.slice(0, 4)) : null,
+    genres,
+    language: language || null,
+    country: countryName,
+    countryCode: countryCode || null,
+    runtime: show.averageRuntime || show.runtime || null,
+    averageScore: show.rating?.average || null,
+    poster: show.image?.original || show.image?.medium || null,
+    network: show.network?.name || show.webChannel?.name || null,
+    metadataUrl: show.url || `https://www.tvmaze.com/shows/${show.id}`,
+    playback: { available: false, message: 'Metadata only; connect a licensed playback source.' },
+    updatedAt: show.updated ? new Date(show.updated * 1000).toISOString() : null,
+  }
+}
+
 async function main() {
   const existing = await readJSON(CATALOGUE, { items: [] })
+  const internationalExisting = await readJSON(INTERNATIONAL_CATALOGUE, { items: [] })
   const state = await readJSON(STATE, { nextPage: 0, maxShowId: 0, scanComplete: false, pendingUpdateIds: [] })
   const byId = new Map((existing.items || []).map(item => [item.id, item]))
+  const internationalById = new Map((internationalExisting.items || []).map(item => [item.id, item]))
   const startPage = START_OVERRIDE === undefined ? (state.nextPage || 0) : Math.max(0, Number.parseInt(START_OVERRIDE, 10) || 0)
   let pagesFetched = 0
   let nextPage = startPage
@@ -99,6 +166,7 @@ async function main() {
   let pendingUpdateIds = Array.isArray(state.pendingUpdateIds) ? state.pendingUpdateIds.map(Number).filter(Number.isFinite) : []
   let updatesFetched = 0
   let searchesFetched = 0
+  let internationalSearchesFetched = 0
 
   // Search a curated set of widely known western animation titles so useful
   // catalogue entries appear before the full ID-ordered index scan reaches them.
@@ -109,6 +177,17 @@ async function main() {
     for (const result of results) {
       const item = normalize(result.show)
       if (item) byId.set(item.id, item)
+      const internationalItem = normalizeInternational(result.show)
+      if (internationalItem) internationalById.set(internationalItem.id, internationalItem)
+    }
+  }
+  for (const term of INTERNATIONAL_SEARCH_TERMS) {
+    await sleep(DELAY_MS)
+    const results = await requestJSON(`${BASE}/search/shows?q=${encodeURIComponent(term)}`) || []
+    internationalSearchesFetched++
+    for (const result of results) {
+      const item = normalizeInternational(result.show)
+      if (item) internationalById.set(item.id, item)
     }
   }
 
@@ -126,6 +205,8 @@ async function main() {
         maxShowId = Math.max(maxShowId, Number(show.id || 0))
         const item = normalize(show)
         if (item) byId.set(item.id, item)
+        const internationalItem = normalizeInternational(show)
+        if (internationalItem) internationalById.set(internationalItem.id, internationalItem)
       }
     }
   } else {
@@ -139,11 +220,15 @@ async function main() {
       const show = await requestJSON(`${BASE}/shows/${id}`)
       if (!show) {
         byId.delete(`tvmaze-${id}`)
+        internationalById.delete(`tvmaze-${id}`)
         continue
       }
       const item = normalize(show)
       if (item) byId.set(item.id, item)
       else byId.delete(`tvmaze-${id}`)
+      const internationalItem = normalizeInternational(show)
+      if (internationalItem) internationalById.set(internationalItem.id, internationalItem)
+      else internationalById.delete(`tvmaze-${id}`)
       updatesFetched++
     }
   }
@@ -180,6 +265,39 @@ async function main() {
     console.log('No matching animation records in this batch; existing catalogue preserved.')
   }
 
+  const internationalItems = [...internationalById.values()].sort((a, b) =>
+    (b.premiered || '').localeCompare(a.premiered || '') ||
+    (b.updatedAt || '').localeCompare(a.updatedAt || '') ||
+    a.title.localeCompare(b.title)
+  )
+  const internationalPayload = {
+    source: 'TVmaze public API',
+    license: 'CC BY-SA; attribution required. Link each title to TVmaze.',
+    generatedAt: new Date().toISOString(),
+    pagesFetchedThisRun: pagesFetched,
+    updatesFetchedThisRun: updatesFetched,
+    searchesFetchedThisRun: internationalSearchesFetched,
+    pendingUpdates: pendingUpdateIds.length,
+    nextPage,
+    scanComplete,
+    total: internationalItems.length,
+    policy: 'Metadata only. No unauthorized playback URLs are created.',
+    categories: Object.fromEntries([...new Set(internationalItems.map(item => item.contentType))].map(category => [category, internationalItems.filter(item => item.contentType === category).length])),
+    items: internationalItems,
+  }
+  if (internationalItems.length > 0 || !internationalExisting.items?.length) {
+    const internationalJSON = JSON.stringify(internationalPayload, null, 2) + '\\n'
+    for (const relative of INTERNATIONAL_MIRRORS) {
+      const target = path.join(ROOT, relative)
+      await fs.mkdir(path.dirname(target), { recursive: true })
+      const temp = target + '.tmp'
+      await fs.writeFile(temp, internationalJSON, 'utf8')
+      await fs.rename(temp, target)
+    }
+  } else {
+    console.log('No international TV records in this batch; existing catalogue preserved.')
+  }
+
   const nextState = {
     nextPage, maxShowId, scanComplete, pendingUpdateIds,
     updatedAt: new Date().toISOString(),
@@ -187,7 +305,7 @@ async function main() {
   const statePath = path.join(ROOT, STATE)
   await fs.mkdir(path.dirname(statePath), { recursive: true })
   await fs.writeFile(statePath, JSON.stringify(nextState, null, 2) + '\n', 'utf8')
-  console.log(`TVMaze sync complete: ${items.length} animated series stored; ${pagesFetched} index pages and ${updatesFetched} show updates and ${searchesFetched} title searches processed; next page ${nextPage}; full index scan ${scanComplete ? 'complete' : 'in progress'}.`)
+  console.log(`TVMaze sync complete: ${items.length} animated series stored; ${pagesFetched} index pages and ${updatesFetched} show updates and ${searchesFetched} animation title searches and ${internationalSearchesFetched} international title searches processed; international catalogue ${internationalItems.length}; next page ${nextPage}; full index scan ${scanComplete ? 'complete' : 'in progress'}.`)
 }
 main().catch(error => {
   console.error('[tvmaze-sync] Failed:', error.message)
