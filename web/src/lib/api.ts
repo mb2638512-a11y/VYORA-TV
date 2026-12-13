@@ -981,7 +981,7 @@ export async function loadGlobalCinema(kind: 'movie' | 'series', refresh = false
   const cached = kind === 'movie' ? cachedGlobalMovies : cachedGlobalSeries
   if (!refresh && cached) return cached
   try {
-    const data = await getJSON<{ items: GlobalCinemaItem[] }>(`${API}/vod/global-cinema?type=${kind}&limit=2000`)
+    const data = await getJSON<{ items: GlobalCinemaItem[] }>(`${API}/vod/global-cinema?type=${kind}&limit=10000`)
     const items = data.items || []
     if (kind === 'movie') cachedGlobalMovies = items
     else cachedGlobalSeries = items
