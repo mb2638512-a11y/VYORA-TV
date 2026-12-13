@@ -65,7 +65,7 @@ async function main() {
     const qid = uri && uri.match(/\/(Q\d+)$/)?.[1]
     const label = field(row, 'itemLabel')
     const originalTitle = field(row, 'originalTitle')
-    const title = label && !/^Q\\d+$/.test(label) ? label : originalTitle
+    const title = label && !/^Q\d+$/.test(label) ? label : originalTitle
     if (!qid || !title) continue
     const releaseDate = field(row, 'releaseDate')
     const fileName = field(row, 'image')
