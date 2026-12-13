@@ -186,35 +186,6 @@ export type CustomPlaylist = {
   addedAt: number
 }
 
-export type PlayerEngineId =
-  | 'internal'
-  | 'turbo'
-  | 'exoplayer'
-  | 'hlsjs'
-  | 'html5'
-  | 'stadium'
-  | 'failover'
-  | 'vlc'
-  | 'mx'
-  | 'nova'
-  | 'just'
-  | 'mpv'
-  | 'potplayer'
-  | 'kodi'
-  | 'vimu'
-  | 'wvc'
-
-export type PlayerInfo = {
-  id: PlayerEngineId
-  name: string
-  badge: string
-  description: string
-  pkg?: string
-  scheme?: string
-  platforms: 'all' | 'android' | 'desktop'
-  icon: string
-}
-
 export type ChannelPanelLayout = 'cards' | 'cable' | 'rails'
 export type VodPanelLayout = 'poster' | 'banner'
 export type StartupScreen = 'home' | 'global' | 'moviebox' | 'movies' | 'series' | 'favorites' | 'browser'
@@ -223,15 +194,3 @@ export type TunnelMode = 'auto' | 'direct' | 'tunnel'
 export type VideoScaling = 'fit' | 'fill' | 'zoom' | '4:3'
 export type AudioMode = 'standard' | 'night' | 'dialog'
 
-export const TOP_STREAMING_PLAYERS: PlayerInfo[] = [
-  { id: 'internal', name: 'VYORA Player', badge: 'Default • Platform built-in', description: 'VYORA’s own player. Default for Live TV, Movies and Series with automatic source recovery.', platforms: 'all', icon: 'play' },
-  { id: 'exoplayer', name: 'ExoPlayer / Media3 Direct', badge: 'Native Android TV • Direct mode', description: 'Direct single-source Media3 playback. VYORA Player remains the managed mode with multi-source racing and automatic failover.', platforms: 'android', icon: 'tv' },
-  { id: 'hlsjs', name: 'HLS.js Player', badge: 'In-app web engine', description: 'Adaptive HLS playback inside VYORA on supported browsers and WebViews.', platforms: 'all', icon: 'signal' },
-  { id: 'html5', name: 'HTML5 Player', badge: 'In-app web engine', description: 'Browser-native video playback for supported direct media URLs.', platforms: 'all', icon: 'monitor' },
-  { id: 'vlc', name: 'VLC Media Player', badge: 'External Android app', description: 'Open streams in VLC when installed on the Android device.', pkg: 'org.videolan.vlc', platforms: 'android', icon: 'play-circle' },
-  { id: 'mx', name: 'MX Player', badge: 'External Android app', description: 'Open compatible streams in MX Player when installed.', pkg: 'com.mxtech.videoplayer.ad', platforms: 'android', icon: 'monitor-play' },
-  { id: 'mpv', name: 'mpv Player', badge: 'External Android app', description: 'Open compatible direct media streams in mpv when installed.', pkg: 'is.xyz.mpv', platforms: 'android', icon: 'film' },
-  { id: 'kodi', name: 'Kodi', badge: 'External Android app', description: 'Send compatible streams to Kodi when installed.', pkg: 'org.xbmc.kodi', platforms: 'android', icon: 'tv' },
-  { id: 'nova', name: 'Nova Video Player', badge: 'External Android app', description: 'Open compatible movie and episode streams in Nova when installed.', pkg: 'org.courville.nova', platforms: 'android', icon: 'clapperboard' },
-  { id: 'just', name: 'Just (Video) Player', badge: 'External Android app', description: 'Open compatible streams in Just Player when installed.', pkg: 'com.brouken.player', platforms: 'android', icon: 'play-square' },
-]
