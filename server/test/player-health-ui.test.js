@@ -17,5 +17,5 @@ test('Online drawer filter includes only explicitly verified online channels', (
 test('unknown channel status is exposed accessibly as not checked', () => {
   assert.match(playerSource, /isUnknown \? 'NOT CHECKED' : 'ONLINE'/)
   assert.match(playerSource, /aria-label=\{isOff \? 'Offline' : isUnknown \? 'Not checked' : 'Online'\}/)
-  assert.match(playerSource, /isUnknown \? 'help-circle' : 'signal'/)
+  assert.match(playerSource, /isUnknown \? 'info' : 'signal'/)
 })
