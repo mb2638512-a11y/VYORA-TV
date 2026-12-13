@@ -490,7 +490,7 @@ func main() {
 			industry := strings.ToLower(strings.TrimSpace(r.URL.Query().Get("industry")))
 			genre := strings.ToLower(strings.TrimSpace(r.URL.Query().Get("genre")))
 			query := strings.ToLower(strings.TrimSpace(r.URL.Query().Get("q")))
-			limit, _ := strconv.Atoi(r.URL.Query().Get("limit")); if limit <= 0 || limit > 2000 { limit = 1000 }
+			limit, _ := strconv.Atoi(r.URL.Query().Get("limit")); if limit <= 0 || limit > 10000 { limit = 10000 }
 			filtered := make([]interface{}, 0, len(items))
 			for _, raw := range items {
 				item, ok := raw.(map[string]interface{}); if !ok { continue }
