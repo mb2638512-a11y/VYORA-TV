@@ -3,6 +3,7 @@ import type { Bootstrap, BrowserEngineId, Channel, Country, CustomPlaylist, Down
 import { TOP_STREAMING_PLAYERS } from './types'
 import {
   currentMode,
+  type AnimeItem,
   deleteDownload,
   fetchDownloads,
   fetchNetwork,
@@ -17,6 +18,7 @@ import {
   loadGlobalChannels,
   loadMovies,
   loadSeries,
+  loadAnime,
   loadSongs,
   loadTop,
   loadVodIndex,
@@ -231,6 +233,7 @@ export default function App() {
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [movies, setMovies] = useState<Movie[]>([])
   const [series, setSeries] = useState<Series[]>([])
+  const [anime, setAnime] = useState<AnimeItem[]>([])
   const [songs, setSongs] = useState<Channel[]>([])
   const [movieGenre, setMovieGenre] = useState('all')
   const [seriesGenre, setSeriesGenre] = useState('all')
@@ -320,6 +323,13 @@ export default function App() {
       loadSongs()
         .then((list) => {
           if (alive && list) setSongs(list)
+        })
+        .catch(() => {})
+    }
+    if (!anime.length) {
+      loadAnime()
+        .then((list) => {
+          if (alive && list) setAnime(list)
         })
         .catch(() => {})
     }
@@ -2273,6 +2283,30 @@ export default function App() {
                     <SeriesCard key={s.id} series={s} onOpen={(sel) => setSelectedSeries(sel)} />
                   ))}
                 </div>
+              </section>
+            ) : null}
+
+            {anime.length > 0 && homeCategoryFilter === 'all' ? (
+              <section className="row">
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
+                  <h2 className="row-title"><Icon name="clapperboard" size={22} /> Anime Movies & Series</h2>
+                  <span className="chip">{anime.length} AniList titles</span>
+                </div>
+                <div className="grid grid-movies">
+                  {anime.slice(0, 12).map((item) => (
+                    <a key={item.id} className="movie-card" href={item.metadataUrl} target="_blank" rel="noreferrer" style={{ color: 'inherit', textDecoration: 'none' }}>
+                      <div className="movie-poster-wrap">
+                        {item.poster ? <img className="movie-poster" src={item.poster} alt={item.title} loading="lazy" /> : <div className="movie-poster" />}
+                        <span className="movie-quality">{item.contentType === 'anime-movie' ? 'ANIME MOVIE' : 'ANIME SERIES'}</span>
+                      </div>
+                      <div className="movie-card-info">
+                        <div className="movie-card-title">{item.title}</div>
+                        <div className="movie-card-meta">{item.seasonYear || 'Anime'} · {item.format || 'ANIME'}{item.averageScore ? ` · ★ ${(item.averageScore / 10).toFixed(1)}` : ''}</div>
+                      </div>
+                    </a>
+                  ))}
+                </div>
+                <p style={{ color: '#94a3b8', fontSize: 12, marginTop: 8 }}>Metadata and artwork from AniList. Playback is shown only when a licensed source is connected.</p>
               </section>
             ) : null}
 
