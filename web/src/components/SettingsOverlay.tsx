@@ -437,7 +437,7 @@ export function SettingsOverlay({
                   <div className="status-overview-details">
                     <h4>Vyora Global Catalog</h4>
                     <p>
-                      14,297 Live Channels • 180 Countries
+                      {totals ? `${totals.channels.toLocaleString()} Live Channels • ${totals.countries.toLocaleString()} Countries` : 'Loading live catalogue totals…'}
                     </p>
                     <span className="status-pill online">Active & Connected</span>
                   </div>
@@ -504,11 +504,11 @@ export function SettingsOverlay({
                   {!isNative ? (
                     <a
                       className="btn btn-primary full-btn"
-                      href="./VyoraTV-1.0.0.apk"
+                      href="https://github.com/mb2638512-a11y/VYORA-TV/actions/workflows/android-build.yml"
                       download
                       data-focusable
                     >
-                      <Icon name="download" size={17} /> Download Android TV APK (VyoraTV-1.0.0.apk)
+                      <Icon name="download" size={17} /> Open latest Phone & Android TV APK builds
                     </a>
                   ) : null}
                 </div>
