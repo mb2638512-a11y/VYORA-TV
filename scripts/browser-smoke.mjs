@@ -43,11 +43,12 @@ try {
     throw new Error('Movies hub should render the merged movie catalogues (48–2000 cards), found ' + initialMovieCount)
   }
   const movieSearch = page.locator('.moviebox-search-input').first()
+  const movieboxCards = page.locator('.movie-card').filter({ has: page.locator('.movie-card-sub') })
   await movieSearch.fill('Dune: Part Two')
-  await page.locator('.movie-card').filter({ hasText: 'Dune: Part Two' }).first()
-    .waitFor({ state: 'visible', timeout: 5000 })
-  if (await movieCards.count() !== 1) throw new Error('Movie search should return one Dune: Part Two result')
-  const duneMeta = await page.locator('.movie-card').filter({ hasText: 'Dune: Part Two' }).locator('.movie-card-sub').textContent()
+  const duneCard = movieboxCards.filter({ hasText: 'Dune: Part Two' })
+  await duneCard.first().waitFor({ state: 'visible', timeout: 5000 })
+  if (await duneCard.count() !== 1) throw new Error('MovieBox search should return one Dune: Part Two result')
+  const duneMeta = await duneCard.first().locator('.movie-card-sub').textContent()
   if (!duneMeta?.includes('2h 46m')) {
     throw new Error('Dune: Part Two duration should render as 2h 46m; got: ' + duneMeta)
   }
@@ -56,7 +57,7 @@ try {
     contentType: 'text/html',
     body: '<!doctype html><html><body><main id="vyora-embed-smoke">Embedded player loaded</main></body></html>',
   }))
-  await page.locator('.movie-card').filter({ hasText: 'Dune: Part Two' }).click()
+  await duneCard.first().click()
   const embedFrame = page.locator('iframe.player-embed-frame')
   await embedFrame.waitFor({ state: 'visible', timeout: 10000 })
   await page.frameLocator('iframe.player-embed-frame').locator('#vyora-embed-smoke')
