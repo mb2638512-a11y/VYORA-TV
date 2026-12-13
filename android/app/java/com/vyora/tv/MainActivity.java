@@ -36,6 +36,8 @@ public class MainActivity extends Activity {
     private TextToSpeech tts;
     private String defaultWebUserAgent;
     private boolean ttsReady = false;
+    // Preserve live playback across transient app background/foreground changes.
+    private boolean resumePlaybackOnForeground = false;
     private final Handler ui = new Handler(Looper.getMainLooper());
 
     @Override
@@ -405,6 +407,9 @@ public class MainActivity extends Activity {
     protected void onPause() {
         super.onPause();
         if (web != null) web.onPause();
+        // Remember only playback that was active before Android backgrounded us.
+        // Do not auto-start a player that the user had already exited.
+        resumePlaybackOnForeground = player != null && player.isActive();
         if (player != null) player.pause();
     }
 
@@ -412,6 +417,10 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         if (web != null) web.onResume();
+        if (resumePlaybackOnForeground && player != null) {
+            resumePlaybackOnForeground = false;
+            player.resume();
+        }
     }
 
     @Override
